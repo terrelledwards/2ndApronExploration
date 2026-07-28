@@ -109,9 +109,22 @@ python3 -m venv .venv
 .venv/bin/python scrape/build_roster_archetypes.py   # player archetypes + team stages
 .venv/bin/python parity_analysis.py
 
-# 3. Consolidate for the dashboard
-.venv/bin/python scrape/build_dashboard_data.py
+# 3. Consolidate + render the dashboard
+.venv/bin/python scrape/build_dashboard_data.py     # -> data/dashboard_data.json
+.venv/bin/python scrape/render_dashboard.py         # inject data into template -> nba_apron_dashboard.html
 ```
+
+## Viewing / serving the dashboard
+
+`nba_apron_dashboard.html` is a **self-contained static file** (data inlined, no
+external requests) — the simplest "deploy" is to serve the folder and open it:
+
+```bash
+python3 -m http.server 8000     # from the repo root; needs no dependencies
+```
+
+Then open <http://localhost:8000/nba_apron_dashboard.html>. To host it publicly, drop
+that single HTML file on any static host (GitHub Pages, Netlify, S3, …).
 
 Every fetched page is cached under `scrape/cache/` (git-ignored), so re-runs never re-hit
 Basketball-Reference. The dashboard's data is embedded at build time, so the published HTML

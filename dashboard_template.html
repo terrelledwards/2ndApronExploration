@@ -1,0 +1,984 @@
+<title>The Second Apron &mdash; How the 2023 CBA Reshaped the NBA</title>
+<style>
+:root{
+  color-scheme: light;
+  --plane:#eef0f3; --surface:#fbfcfd; --surface-2:#f4f6f8;
+  --ink:#10151c; --ink-2:#4a5460; --muted:#8a94a1;
+  --grid:#e3e7ec; --axis:#c7cdd6; --border:rgba(16,21,28,.10);
+  --accent:#2a78d6; --accent-soft:rgba(42,120,214,.12);
+  --line:#e34948; --line-soft:rgba(227,73,72,.10);
+  /* categorical (dataviz-validated, light) */
+  --s1:#2a78d6; --s2:#1baf7a; --s3:#eb6834; --s4:#4a3aa7;
+  /* diverging surplus poles */
+  --neg:#d03b3b; --pos:#2a78d6; --mid:#b7bcc4;
+  --era1:rgba(138,148,161,.05); --era2:rgba(138,148,161,.10);
+  --era3:rgba(138,148,161,.15); --era4:rgba(227,73,72,.09);
+  --shadow:0 1px 2px rgba(16,21,28,.04),0 4px 16px rgba(16,21,28,.06);
+}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){
+  color-scheme: dark;
+  --plane:#0c0e11; --surface:#16191e; --surface-2:#1c2026;
+  --ink:#f2f5f8; --ink-2:#aab4c0; --muted:#7c8794;
+  --grid:#262b32; --axis:#39404a; --border:rgba(255,255,255,.10);
+  --accent:#3987e5; --accent-soft:rgba(57,135,229,.16);
+  --line:#e66767; --line-soft:rgba(230,103,103,.14);
+  --s1:#3987e5; --s2:#199e70; --s3:#d95926; --s4:#9085e9;
+  --neg:#e66767; --pos:#3987e5; --mid:#4a515b;
+  --era1:rgba(160,170,185,.05); --era2:rgba(160,170,185,.09);
+  --era3:rgba(160,170,185,.14); --era4:rgba(230,103,103,.13);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 22px rgba(0,0,0,.35);
+}}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --plane:#0c0e11; --surface:#16191e; --surface-2:#1c2026;
+  --ink:#f2f5f8; --ink-2:#aab4c0; --muted:#7c8794;
+  --grid:#262b32; --axis:#39404a; --border:rgba(255,255,255,.10);
+  --accent:#3987e5; --accent-soft:rgba(57,135,229,.16);
+  --line:#e66767; --line-soft:rgba(230,103,103,.14);
+  --s1:#3987e5; --s2:#199e70; --s3:#d95926; --s4:#9085e9;
+  --neg:#e66767; --pos:#3987e5; --mid:#4a515b;
+  --era1:rgba(160,170,185,.05); --era2:rgba(160,170,185,.09);
+  --era3:rgba(160,170,185,.14); --era4:rgba(230,103,103,.13);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 22px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0}
+.wrap{
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--plane); color:var(--ink);
+  min-height:100vh; padding:clamp(16px,3vw,40px);
+  -webkit-font-smoothing:antialiased;
+}
+.mono{font-family:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+  font-variant-numeric:tabular-nums;}
+.inner{max-width:1080px;margin:0 auto}
+.eyebrow{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 10px}
+h1{font-size:clamp(26px,4.2vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;
+  text-wrap:balance;font-weight:680}
+.lede{font-size:clamp(15px,1.6vw,18px);line-height:1.55;color:var(--ink-2);max-width:64ch;margin:0}
+.lede b{color:var(--ink);font-weight:640}
+header{margin-bottom:28px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:12px;color:var(--muted)}
+.meta .mono{color:var(--ink-2)}
+
+/* KPI tiles */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:30px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 18px 16px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi .cap{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  font-weight:600;margin:0 0 10px;font-family:ui-monospace,Menlo,monospace}
+.kpi .fig{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1;display:flex;
+  align-items:center;gap:7px;white-space:nowrap}
+.kpi .fig .arrow{font-size:15px;opacity:.85}
+.kpi .sub{font-size:12.5px;color:var(--ink-2);margin:10px 0 0;line-height:1.4}
+.kpi.up .fig{color:var(--accent)} .kpi.down .fig{color:var(--line)}
+.kpi .stripe{position:absolute;left:0;top:0;bottom:0;width:3px}
+.kpi.up .stripe{background:var(--accent)} .kpi.down .stripe{background:var(--line)}
+
+/* tabs */
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:18px;border-bottom:1px solid var(--border);padding-bottom:0}
+.tab{appearance:none;border:0;background:none;font:inherit;cursor:pointer;padding:10px 16px 12px;
+  color:var(--muted);font-weight:560;font-size:14px;border-bottom:2px solid transparent;margin-bottom:-1px;
+  transition:color .15s}
+.tab:hover{color:var(--ink-2)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+.panel{display:none;animation:fade .25s ease}
+.panel[data-active]{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:22px clamp(14px,2.4vw,26px);box-shadow:var(--shadow);margin-bottom:20px}
+.card h2{font-size:18px;margin:0 0 4px;letter-spacing:-.01em;font-weight:640}
+.card .desc{font-size:13.5px;color:var(--ink-2);margin:0 0 18px;line-height:1.5;max-width:70ch}
+.card .desc b{color:var(--ink);font-weight:620}
+.readout{font-size:13px;color:var(--ink-2);margin:16px 0 0;padding:12px 14px;background:var(--surface-2);
+  border-radius:10px;line-height:1.5;border:1px solid var(--border)}
+.readout b{color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+
+.chart{width:100%;position:relative}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 12px;font-size:12.5px;color:var(--ink-2)}
+.legend .key{display:inline-flex;align-items:center;gap:6px}
+.legend .swatch{width:12px;height:3px;border-radius:2px;display:inline-block}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.controls label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;
+  font-weight:600;font-family:ui-monospace,Menlo,monospace}
+.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:3px}
+.seg button{appearance:none;border:0;background:none;font:inherit;font-size:12.5px;cursor:pointer;
+  padding:5px 12px;border-radius:6px;color:var(--ink-2);font-weight:540}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+select{font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);
+  background:var(--surface-2);color:var(--ink);font-variant-numeric:tabular-nums}
+
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--surface);
+  padding:7px 10px;border-radius:8px;font-size:12px;line-height:1.35;opacity:0;transition:opacity .1s;
+  z-index:5;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25);transform:translate(-50%,-115%)}
+.tip .mono{font-size:11.5px;color:var(--surface)}
+.tip .t-title{font-weight:640;margin-bottom:3px}
+.tip .t-row{display:flex;justify-content:space-between;gap:14px}
+.tip .t-row .v{font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.chip{font-size:12px;padding:5px 9px;border-radius:8px;border:1px solid var(--border);
+  background:var(--surface-2);display:inline-flex;gap:7px;align-items:center;color:var(--ink-2)}
+.chip .yr{font-family:ui-monospace,Menlo,monospace;color:var(--muted);font-size:11px}
+.chip .tm{color:var(--ink);font-weight:560}
+.chip .rk{font-family:ui-monospace,Menlo,monospace;font-size:11px;padding:1px 5px;border-radius:5px;
+  background:var(--accent-soft);color:var(--accent)}
+.chip.apron{border-color:rgba(227,73,72,.4);background:var(--line-soft)}
+
+.foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--border);font-size:12px;
+  color:var(--muted);line-height:1.6}
+.foot a{color:var(--accent)}
+.eratag{display:inline-block;padding:1px 7px;border-radius:6px;font-size:11px;
+  font-family:ui-monospace,Menlo,monospace;background:var(--surface-2);border:1px solid var(--border);color:var(--ink-2)}
+
+/* data-table disclosure */
+.dtable{margin-top:14px;border-top:1px solid var(--border);padding-top:10px}
+.dtable summary{cursor:pointer;font-size:12px;color:var(--muted);font-family:ui-monospace,Menlo,monospace;
+  letter-spacing:.04em;list-style:none;user-select:none;display:inline-flex;align-items:center;gap:6px}
+.dtable summary::-webkit-details-marker{display:none}
+.dtable summary::before{content:"+";display:inline-block;width:13px;text-align:center;
+  border:1px solid var(--border);border-radius:4px;font-size:12px;line-height:12px}
+.dtable[open] summary::before{content:"\2212"}
+.dtable summary:hover{color:var(--ink-2)}
+.dtable summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.dtable-body{margin-top:12px;overflow-x:auto}
+table.dt{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+table.dt th,table.dt td{text-align:right;padding:6px 12px;border-bottom:1px solid var(--border);white-space:nowrap}
+table.dt th:first-child,table.dt td:first-child{text-align:left;font-family:ui-monospace,Menlo,monospace}
+table.dt th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em;
+  position:sticky;top:0;background:var(--surface)}
+table.dt tbody tr:hover{background:var(--surface-2)}
+
+/* verdict badges + counterfactual table */
+.verdict{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;
+  padding:2px 9px;border-radius:999px;white-space:nowrap;font-family:ui-monospace,Menlo,monospace}
+.verdict::before{content:"";width:7px;height:7px;border-radius:50%}
+.v-legal{background:rgba(12,163,12,.13);color:var(--good,#0a7d0a)} .v-legal::before{background:#0ca30c}
+.v-ruinous{background:rgba(250,178,25,.16);color:#9a6b00} .v-ruinous::before{background:#eda100}
+.v-illegal{background:var(--line-soft);color:var(--line)} .v-illegal::before{background:var(--line)}
+:root[data-theme="dark"] .v-legal,:root:where(:not([data-theme="light"])) .v-legal{color:#4cc24c}
+:root[data-theme="dark"] .v-ruinous,:root:where(:not([data-theme="light"])) .v-ruinous{color:#f0b53c}
+.cf-controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:2px 0 16px}
+table.cf{border-collapse:collapse;width:100%;font-size:13px}
+table.cf th,table.cf td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+table.cf th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;white-space:nowrap}
+table.cf th:hover{color:var(--ink-2)}
+table.cf .yr,table.cf .tiercell{font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap}
+table.cf .tradename{font-weight:560;color:var(--ink)}
+table.cf .reason{font-size:12px;color:var(--muted);line-height:1.4}
+table.cf tbody tr:hover{background:var(--surface-2)}
+
+/* roster stage tab */
+.stage-badge{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:680;
+  padding:6px 16px;border-radius:999px;letter-spacing:-.01em}
+.stage-badge .dot{width:10px;height:10px;border-radius:50%}
+.stagehead{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:2px 0 14px}
+.stagehead .tm{font-size:15px;font-weight:600;color:var(--ink-2);font-family:ui-monospace,Menlo,monospace}
+.statstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:10px;margin:14px 0 4px}
+.stat{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.stat .k{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  font-family:ui-monospace,Menlo,monospace;margin:0 0 5px}
+.stat .val{font-size:17px;font-weight:640;font-variant-numeric:tabular-nums}
+.stat .val.sm{font-size:12.5px;font-weight:560}
+.archleg{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px;font-size:12px;color:var(--ink-2)}
+.archleg .k{display:inline-flex;align-items:center;gap:6px}
+.archleg .sw{width:11px;height:11px;border-radius:50%;display:inline-block}
+.blockers{font-size:12.5px;color:var(--ink-2);margin:10px 0 0}
+.blockers b{color:var(--line)}
+.timeline{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tl-cell{display:flex;flex-direction:column;align-items:center;gap:3px;font-family:ui-monospace,Menlo,monospace}
+.tl-cell .box{width:26px;height:26px;border-radius:6px;border:1px solid var(--border)}
+.tl-cell .yr{font-size:9px;color:var(--muted)}
+.tl-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:11.5px;color:var(--ink-2)}
+.tl-legend .k{display:inline-flex;align-items:center;gap:5px}
+.tl-legend .sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+@media (max-width:600px){
+  .wrap{padding:14px}
+  h1{font-size:26px}
+  .kpis{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{padding:14px 12px 12px} .kpi .fig{font-size:22px} .kpi .cap{font-size:10px}
+  .tabs{gap:0;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
+  .tab{padding:9px 12px;font-size:13px;white-space:nowrap}
+  .card{padding:16px 13px;border-radius:13px}
+  .tip{font-size:11px;max-width:60vw;white-space:normal}
+  table.cf .reason{display:none}
+  table.cf th,table.cf td{padding:7px 8px;font-size:12px}
+}
+@media (max-width:380px){ .kpis{grid-template-columns:1fr} }
+</style>
+
+<div class="wrap"><div class="inner">
+<header>
+  <p class="eyebrow">NBA CBA Analysis &middot; 2005&ndash;06 &rarr; 2025&ndash;26</p>
+  <h1>The Second Apron and the Reshaped NBA</h1>
+  <p class="lede">The 2023 CBA drew a hard line &mdash; the <b>second apron</b> &mdash; that punishes the biggest spenders with basketball penalties, not just tax dollars. Two seasons in, the league looks different: <b>competitive balance has rebounded</b>, teams route deals through <b>third parties</b> to move salary, free agency has <b>compressed to a 72-hour sprint</b>, and <b>fewer stars change teams</b>. Explore the evidence below.</p>
+  <div class="meta">
+    <span>Data: <span class="mono">Basketball-Reference</span> &middot; odds <span class="mono">sportsoddshistory</span></span>
+    <span>Player-seasons: <span class="mono">11,178</span></span>
+    <span>Transactions parsed: <span class="mono">20,604</span></span>
+  </div>
+</header>
+
+<section class="kpis" id="kpis"></section>
+
+<nav class="tabs" id="tabs" role="tablist">
+  <button class="tab" role="tab" data-tab="parity" aria-selected="true">Parity</button>
+  <button class="tab" role="tab" data-tab="trades" aria-selected="false">Trades</button>
+  <button class="tab" role="tab" data-tab="fa" aria-selected="false">Free Agency</button>
+  <button class="tab" role="tab" data-tab="comp" aria-selected="false">Compensation</button>
+  <button class="tab" role="tab" data-tab="apron" aria-selected="false">Apron Rules</button>
+  <button class="tab" role="tab" data-tab="leagues" aria-selected="false">Leagues</button>
+  <button class="tab" role="tab" data-tab="roster" aria-selected="false">Roster Stage</button>
+</nav>
+
+<!-- PARITY -->
+<section class="panel" data-tab="parity" data-active>
+  <div class="card">
+    <h2>Competitive balance by season</h2>
+    <p class="desc">How many teams realistically contend, from preseason title odds (vig removed). <b>Effective contenders</b> = inverse-HHI of championship probability &mdash; higher means a more open field. The superteam era crushed it to ~3; the apron era brought it back near mid-2000s levels.</p>
+    <div class="controls">
+      <label>Metric</label>
+      <div class="seg" id="parity-metric" role="group">
+        <button data-m="eff_contenders" aria-pressed="true">Effective contenders</button>
+        <button data-m="top3_share" aria-pressed="false">Top-3 title share</button>
+      </div>
+    </div>
+    <div class="chart" id="c-parity"></div>
+    <p class="readout" id="r-parity"></p>
+    <details class="dtable"><summary>Show data table</summary><div class="dtable-body" id="t-parity"></div></details>
+  </div>
+  <div class="card">
+    <h2>Champions, by preseason rank</h2>
+    <p class="desc">The apron era has produced a <b>different champion every year</b> &mdash; and one (2023 Nuggets, then more) rising from outside the preseason favorites. The chip shows each season's winner and where they ranked in preseason title odds.</p>
+    <div class="chips" id="champ-chips"></div>
+  </div>
+</section>
+
+<!-- TRADES -->
+<section class="panel" data-tab="trades">
+  <div class="card">
+    <h2>Trade activity by season</h2>
+    <p class="desc">The apron bans <b>salary aggregation</b> for the biggest spenders &mdash; so instead of freezing the market, it rerouted it. Total trades are up, and the tools that get around the ban &mdash; <b>multi-team deals</b> and the <b>deadline-week scramble</b> &mdash; are at all-time highs.</p>
+    <div class="legend" id="l-trades"></div>
+    <div class="chart" id="c-trades"></div>
+    <p class="readout" id="r-trades"></p>
+    <details class="dtable"><summary>Show data table</summary><div class="dtable-body" id="t-trades"></div></details>
+  </div>
+</section>
+
+<!-- FREE AGENCY -->
+<section class="panel" data-tab="fa">
+  <div class="card">
+    <h2>How fast free agents sign</h2>
+    <p class="desc">Median days after free agency opens (July 1 = day 0) before a deal is signed, split by <b>big contracts</b> (&ge;15% of the cap) vs. everyone else. The window has collapsed &mdash; the market now clears in days, not weeks.</p>
+    <div class="legend" id="l-fa"></div>
+    <div class="chart" id="c-fa"></div>
+    <p class="readout" id="r-fa"></p>
+    <details class="dtable"><summary>Show data table</summary><div class="dtable-body" id="t-fa"></div></details>
+  </div>
+  <div class="card">
+    <h2>Star movement rate</h2>
+    <p class="desc">Share of <b>All-Star-level players</b> (BPM &ge; 2, 500+ minutes) who changed teams from the prior season. Player empowerment peaked in the 2017 CBA; the apron era has pulled it back down.</p>
+    <div class="chart" id="c-move"></div>
+    <p class="readout" id="r-move"></p>
+    <details class="dtable"><summary>Show data table</summary><div class="dtable-body" id="t-move"></div></details>
+  </div>
+</section>
+
+<!-- COMPENSATION -->
+<section class="panel" data-tab="comp">
+  <div class="card">
+    <h2>Pay vs. production &mdash; the surplus-value map</h2>
+    <p class="desc">Every rotation player (500+ min): <b>impact</b> (BPM, horizontal) against <b>cost</b> (% of cap, vertical). Blue = bargain (produces above pay grade), red = paid above production. Pick a <b>team</b> to see just the players whose salary counted against that club's cap that season.</p>
+    <div class="controls">
+      <label for="season-sel">Season</label>
+      <select id="season-sel"></select>
+      <label for="team-sel">Team</label>
+      <select id="team-sel"></select>
+    </div>
+    <div class="chart" id="c-scatter"></div>
+    <p class="readout" id="r-scatter"></p>
+  </div>
+  <div class="card">
+    <h2>Do stars make less now?</h2>
+    <p class="desc">The top salary and the average of the top 5, as a share of the cap. In share terms the answer is <b>yes</b> &mdash; the 2016 cap spike raised the denominator, so today's max stars take a <b>smaller slice</b> than Kobe or KG did.</p>
+    <div class="legend" id="l-pay"></div>
+    <div class="chart" id="c-pay"></div>
+    <p class="readout" id="r-pay"></p>
+    <details class="dtable"><summary>Show data table</summary><div class="dtable-body" id="t-pay"></div></details>
+  </div>
+</section>
+
+<!-- APRON RULES -->
+<section class="panel" data-tab="apron">
+  <div class="card">
+    <h2>Would these blockbusters be legal today?</h2>
+    <p class="desc">Twenty franchise-altering trades, 2007&ndash;2025, re-judged under the 2023 CBA. Each is classed by whether an <b>apron-level</b> version of the acquiring team could still make it. <span class="verdict v-legal">legal</span> <span class="verdict v-ruinous">legal but ruinous</span> <span class="verdict v-illegal">illegal</span> &mdash; illegal deals hit the second-apron bans on salary aggregation, salary step-ups, or sign-and-trades.</p>
+    <div class="chart" id="c-cf-timeline"></div>
+    <p class="readout" id="r-cf"></p>
+  </div>
+  <div class="card">
+    <h2>The counterfactual ledger</h2>
+    <p class="desc">Sort by any column. <b>Agg</b> = salaries the acquirer combined to match the star; <b>Picks</b> = first-rounders surrendered; <b>Tier</b> = the team's spending level that season.</p>
+    <div class="cf-controls" id="cf-filter">
+      <label style="font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em">Filter</label>
+      <div class="seg" role="group">
+        <button data-f="all" aria-pressed="true">All</button>
+        <button data-f="ILLEGAL" aria-pressed="false">Illegal</button>
+        <button data-f="LEGAL BUT RUINOUS" aria-pressed="false">Ruinous</button>
+        <button data-f="LEGAL" aria-pressed="false">Legal</button>
+      </div>
+    </div>
+    <div style="overflow-x:auto"><table class="cf" id="cf-table"></table></div>
+  </div>
+  <div class="card">
+    <h2>Do the biggest spenders actually aggregate less?</h2>
+    <p class="desc">Share of a team's trades in which it <b>combined two or more salaries</b> to match an incoming player &mdash; the exact move the second apron bans. Shown for <b>big spenders</b> (first/second-apron-level payroll) vs. the <b>league</b>. Historically the rich aggregated most; under the apron they aggregate least.</p>
+    <div class="legend" id="l-agg"></div>
+    <div class="chart" id="c-agg"></div>
+    <p class="readout" id="r-agg"></p>
+    <details class="dtable"><summary>Show data table</summary><div class="dtable-body" id="t-agg"></div></details>
+  </div>
+</section>
+
+<!-- LEAGUES -->
+<section class="panel" data-tab="leagues">
+  <div class="card">
+    <h2>How the NBA's cap compares</h2>
+    <p class="desc">The apron is one point on a spectrum of cost controls. The <b>NFL</b> runs a hard cap; the <b>NBA</b> a soft cap with two aprons; <b>MLB</b> no cap, just a luxury tax; the <b>Premier League</b> no cap at all, only profit-and-sustainability rules enforced with <b>points deductions</b>. The two charts below test what each system actually delivers, over the last 20 seasons.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h2>Competitive balance</h2>
+      <p class="desc">Distinct champions in 20 seasons (of 20 possible). Higher = more teams win.</p>
+      <div class="chart" id="c-lg-balance"></div>
+      <p class="readout" id="r-lg-balance"></p>
+    </div>
+    <div class="card">
+      <h2>Spending inequality</h2>
+      <p class="desc">Richest team's payroll &divide; poorest, most recent season. Higher = the cap does less to level spending.</p>
+      <div class="chart" id="c-lg-pay"></div>
+      <p class="readout" id="r-lg-pay"></p>
+    </div>
+  </div>
+  <div class="card">
+    <h2>The takeaway: a cap controls spending, structure controls balance</h2>
+    <p class="desc">Plotting the two together: spending inequality (how hard the cap is) against title concentration. If a hard cap alone bought parity, the dots would line up. They don't &mdash; <b>MLB has no cap yet is as balanced as the NFL</b> (playoff variance), while the <b>Premier League has no cap and no playoff</b>, so money runs the table.</p>
+    <div class="chart" id="c-lg-scatter"></div>
+    <p class="readout" id="r-lg-scatter"></p>
+  </div>
+  <div class="card">
+    <h2>The penalty ledger &amp; how players move</h2>
+    <p class="desc">What each league actually does to over-spenders, and how that shapes player movement.</p>
+    <div style="overflow-x:auto"><table class="cf" id="lg-table"></table></div>
+  </div>
+</section>
+
+<!-- ROSTER STAGE -->
+<section class="panel" data-tab="roster">
+  <div class="card">
+    <h2>Roster construction: archetypes &amp; team stage</h2>
+    <p class="desc">Every rotation player falls into one of six <b>archetypes</b> (the clusters that emerge from the pay-vs-production map). The <b>mix</b> of archetypes &mdash; and which player is the best vs. the highest-paid &mdash; places a team in one of six <b>stages</b>. Validated: <b>Contender</b> rosters average <b>51 wins</b> and produced <b>15 of the last 21 champions</b>; <b>Rebuilding</b> rosters average <b>26</b>.</p>
+    <div class="controls">
+      <label for="rseason-sel">Season</label>
+      <select id="rseason-sel"></select>
+      <label for="rteam-sel">Team</label>
+      <select id="rteam-sel"></select>
+    </div>
+    <div class="stagehead" id="stage-head"></div>
+    <div class="archleg" id="arch-legend"></div>
+    <div class="chart" id="c-roster"></div>
+    <div class="statstrip" id="roster-stats"></div>
+    <p class="blockers" id="roster-blockers"></p>
+  </div>
+  <div class="card">
+    <h2>The window: this franchise's stage, season by season</h2>
+    <p class="desc">Each season colored by roster stage. The contention <b>window</b> is the run of <b>Ascending &rarr; Contender</b> seasons; it closes when a team slides into <b>Top-Heavy</b> (paying up, thin support) or <b>Aging</b>.</p>
+    <div class="timeline" id="roster-timeline"></div>
+    <div class="tl-legend" id="tl-legend"></div>
+  </div>
+  <div class="card">
+    <h2>Does the stage predict winning?</h2>
+    <p class="desc">Mean regular-season wins by roster stage, 2005-06&ndash;2024-25. The heuristic is built only from salary and impact &mdash; yet it orders the standings.</p>
+    <div class="chart" id="c-stagewins"></div>
+    <p class="readout" id="r-stagewins"></p>
+  </div>
+</section>
+
+<footer class="foot">
+  Eras shaded by CBA:
+  <span class="eratag">2005</span> <span class="eratag">2011</span>
+  <span class="eratag">2017</span> <span class="eratag">2023 &middot; apron</span>.
+  Impact = Box Plus/Minus &amp; VORP (Basketball-Reference). Preseason odds converted to
+  vig-free implied probabilities. Lockout (2011-12) and COVID (2020-21) free-agency periods
+  omitted from FA timing (opened Dec/Nov, not July). Post-apron = early evidence: ~2 seasons vs. ~18 prior.
+  <br>Cross-league: champions verified vs. Wikipedia (last 20 seasons each). Payroll ratios are most-recent-season and use each league's reported basis (NFL cap, NBA cap-sheet, MLB opening-day payroll, EPL playing wages) &mdash; comparable in magnitude, not to the dollar.
+  <br>Source &amp; reproducible pipeline: <a href="https://github.com/terrelledwards/2ndApronExploration">github.com/terrelledwards/2ndApronExploration</a>
+</footer>
+
+</div></div>
+
+<script>
+const DATA = __DATA__;
+const NS="http://www.w3.org/2000/svg";
+const $=(s,r=document)=>r.querySelector(s);
+const seasons = DATA.parity.map(d=>d.season);
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function E(tag,attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e;}
+const fmtPct=v=>v==null?"&ndash;":(v*100).toFixed(0)+"%";
+const fmtPct1=v=>v==null?"&ndash;":(v).toFixed(1)+"%";
+const fmt1=v=>v==null?"&ndash;":(+v).toFixed(1);
+const fmt0=v=>v==null?"&ndash;":Math.round(v);
+
+// ---------- KPI tiles ----------
+const kpis=[
+  {cap:"Effective contenders",fig:"7.9 &rarr; 10.0",dir:"up",arrow:"&uarr;",
+   sub:"Field of realistic title contenders, 2017 CBA &rarr; apron era. Parity rebounded toward mid-2000s levels."},
+  {cap:"Multi-team trades / yr",fig:"6.7 &rarr; 9.3",dir:"up",arrow:"&uarr;",
+   sub:"3+ team deals rose as teams route salary around the aggregation ban."},
+  {cap:"FA signing speed",fig:"&asymp; day 7",dir:"down",arrow:"&darr;",
+   sub:"Median day a big contract signs after July 1 &mdash; down from ~27 in the 2005 CBA."},
+  {cap:"Star movement rate",fig:"25% &rarr; 14%",dir:"down",arrow:"&darr;",
+   sub:"All-Stars changing teams. The 2017-era peak has reversed under the apron."},
+];
+const kw=$("#kpis");
+kpis.forEach(k=>{
+  const d=document.createElement("div");d.className="kpi "+k.dir;
+  d.innerHTML=`<span class="stripe"></span><p class="cap">${k.cap}</p>
+    <div class="fig mono"><span class="arrow">${k.arrow}</span>${k.fig}</div>
+    <p class="sub">${k.sub}</p>`;
+  kw.appendChild(d);
+});
+
+// ---------- shared line-chart engine ----------
+const VW=760, VH=340, P={l:46,r:20,t:22,b:38};
+const plotW=VW-P.l-P.r, plotH=VH-P.t-P.b;
+const xAt=i=>P.l + (seasons.length<2?0:i*plotW/(seasons.length-1));
+const eraColors={"2005 CBA":"--era1","2011 CBA":"--era2","2017 CBA":"--era3","2023 CBA (apron)":"--era4","2023 CBA (2nd apron)":"--era4"};
+
+function baseSVG(mount){
+  mount.innerHTML="";
+  const svg=E("svg",{viewBox:`0 0 ${VW} ${VH}`,role:"img"});
+  mount.appendChild(svg);
+  const tip=document.createElement("div");tip.className="tip";mount.appendChild(tip);
+  return {svg,tip};
+}
+function drawEras(svg){
+  const step = seasons.length<2?plotW:plotW/(seasons.length-1);
+  DATA.eras.forEach(er=>{
+    let a=seasons.indexOf(er.start), b=seasons.indexOf(er.end);
+    if(a<0)a=0; if(b<0)b=seasons.length-1;
+    const x0=Math.max(P.l, xAt(a)-step/2), x1=Math.min(P.l+plotW, xAt(b)+step/2);
+    const col=eraColors[er.name]||"--era1";
+    svg.appendChild(E("rect",{x:x0,y:P.t,width:Math.max(0,x1-x0),height:plotH,fill:cssv(col)}));
+    const lab=E("text",{x:(x0+x1)/2,y:P.t+12,"text-anchor":"middle","font-size":9.5,
+      fill:cssv("--muted"),"font-family":"ui-monospace,Menlo,monospace","letter-spacing":".04em"});
+    lab.textContent=er.name.replace(" (apron)","").replace("2023 CBA","'23 apron").replace(" CBA","");
+    svg.appendChild(lab);
+  });
+}
+function yScale(min,max){const pad=(max-min)*0.08||1;const lo=min-pad,hi=max+pad;
+  return v=>P.t+plotH-(v-lo)/(hi-lo)*plotH;}
+function drawAxes(svg,yS,ticks,yfmt){
+  ticks.forEach(t=>{
+    const y=yS(t);
+    svg.appendChild(E("line",{x1:P.l,y1:y,x2:P.l+plotW,y2:y,stroke:cssv("--grid"),"stroke-width":1}));
+    const tx=E("text",{x:P.l-8,y:y+3.5,"text-anchor":"end","font-size":10.5,fill:cssv("--muted"),
+      "font-family":"ui-monospace,Menlo,monospace"});tx.textContent=yfmt(t);svg.appendChild(tx);
+  });
+  seasons.forEach((s,i)=>{
+    if(i%3!==0 && i!==seasons.length-1)return;
+    const tx=E("text",{x:xAt(i),y:P.t+plotH+16,"text-anchor":"middle","font-size":10,
+      fill:cssv("--muted"),"font-family":"ui-monospace,Menlo,monospace"});
+    tx.textContent="'"+s.slice(2,4);svg.appendChild(tx);
+  });
+}
+function linePath(vals,yS){
+  let d="",pen=false;
+  vals.forEach((v,i)=>{ if(v==null){pen=false;return;}
+    d+=(pen?"L":"M")+xAt(i).toFixed(1)+" "+yS(v).toFixed(1)+" ";pen=true;});
+  return d.trim();
+}
+// generic multi-series line chart with crosshair tooltip
+function lineChart(mountSel, cfg){
+  const mount=$(mountSel); const {svg,tip}=baseSVG(mount);
+  drawEras(svg);
+  const all=[].concat(...cfg.series.map(s=>s.data.filter(v=>v!=null)));
+  const yS=yScale(Math.min(...all,cfg.ymin!=null?cfg.ymin:Infinity),Math.max(...all));
+  drawAxes(svg,yS,cfg.ticks,cfg.yfmt);
+  cfg.series.forEach(s=>{
+    svg.appendChild(E("path",{d:linePath(s.data,yS),fill:"none",stroke:cssv(s.color),
+      "stroke-width":2.4,"stroke-linejoin":"round","stroke-linecap":"round"}));
+    // endpoint dot + direct label
+    let li=-1; s.data.forEach((v,i)=>{if(v!=null)li=i;});
+    if(li>=0){svg.appendChild(E("circle",{cx:xAt(li),cy:yS(s.data[li]),r:3.6,fill:cssv(s.color),
+      stroke:cssv("--surface"),"stroke-width":1.5}));}
+  });
+  // annotations: callout on a key point of the first series
+  (cfg.annotations||[]).forEach(a=>{
+    const s0=cfg.series[a.series||0]; const v=s0.data[a.i]; if(v==null)return;
+    const x=xAt(a.i), y=yS(v), ty=y+(a.dy||-16);
+    svg.appendChild(E("circle",{cx:x,cy:y,r:4.5,fill:"none",stroke:cssv(s0.color),"stroke-width":1.6}));
+    svg.appendChild(E("line",{x1:x,y1:y,x2:x,y2:ty+(a.dy<0?4:-4),stroke:cssv("--axis"),"stroke-width":1}));
+    const t=E("text",{x:x+(a.dx||0),y:ty,"text-anchor":a.anchor||"middle","font-size":10.5,
+      fill:cssv("--ink-2"),"font-weight":600,"font-family":"system-ui,-apple-system,sans-serif"});
+    t.textContent=a.text; svg.appendChild(t);
+  });
+  // crosshair
+  const cross=E("line",{y1:P.t,y2:P.t+plotH,stroke:cssv("--axis"),"stroke-width":1,opacity:0});
+  svg.appendChild(cross);
+  const dots=cfg.series.map(s=>{const c=E("circle",{r:4,fill:cssv(s.color),stroke:cssv("--surface"),
+    "stroke-width":1.5,opacity:0});svg.appendChild(c);return c;});
+  const hit=E("rect",{x:P.l,y:P.t,width:plotW,height:plotH,fill:"transparent"});svg.appendChild(hit);
+  const move=ev=>{
+    const r=svg.getBoundingClientRect();const sx=(ev.clientX-r.left)/r.width*VW;
+    let i=Math.round((sx-P.l)/(plotW/(seasons.length-1)));i=Math.max(0,Math.min(seasons.length-1,i));
+    cross.setAttribute("x1",xAt(i));cross.setAttribute("x2",xAt(i));cross.setAttribute("opacity",1);
+    let rows="";cfg.series.forEach((s,k)=>{const v=s.data[i];
+      if(v==null){dots[k].setAttribute("opacity",0);return;}
+      dots[k].setAttribute("cx",xAt(i));dots[k].setAttribute("cy",yS(v));dots[k].setAttribute("opacity",1);
+      rows+=`<div class="t-row"><span style="color:${cssv(s.color)}">${s.label}</span><span class="v">${cfg.yfmt(v)}</span></div>`;});
+    tip.innerHTML=`<div class="t-title mono">${seasons[i]}</div>${rows}`;
+    const px=xAt(i)/VW*r.width, py=yS(cfg.series[0].data[i]??cfg.series.find(s=>s.data[i]!=null)?.data[i]??P.t)/VH*r.height;
+    tip.style.left=px+"px";tip.style.top=py+"px";tip.style.opacity=1;
+  };
+  hit.addEventListener("mousemove",move);
+  hit.addEventListener("mouseleave",()=>{tip.style.opacity=0;cross.setAttribute("opacity",0);dots.forEach(d=>d.setAttribute("opacity",0));});
+}
+function legend(sel,items){$(sel).innerHTML=items.map(it=>
+  `<span class="key"><span class="swatch" style="background:${cssv(it.color)}"></span>${it.label}</span>`).join("");}
+// build an accessible data table into #id from headers + rows (array of arrays)
+function fillTable(id, headers, rows){
+  const el=$("#"+id); if(!el)return;
+  const th="<tr>"+headers.map(h=>`<th scope="col">${h}</th>`).join("")+"</tr>";
+  const tb=rows.map(r=>"<tr>"+r.map((c,j)=>`<td>${c==null?"&ndash;":c}</td>`).join("")+"</tr>").join("");
+  el.innerHTML=`<table class="dt"><thead>${th}</thead><tbody>${tb}</tbody></table>`;
+}
+
+// ---------- PARITY ----------
+let parityMetric="eff_contenders";
+function renderParity(){
+  const vals=DATA.parity.map(d=>d[parityMetric]);
+  const iGSW=seasons.indexOf("2016-17"), iEnd=seasons.length-1;
+  if(parityMetric==="eff_contenders"){
+    lineChart("#c-parity",{series:[{label:"Effective contenders",color:"--accent",data:vals}],
+      ticks:[3,6,9,12,15],yfmt:fmt1,ymin:2,annotations:[
+        {i:iGSW,text:"Warriors superteam",dy:18,dx:6,anchor:"start"},
+        {i:iEnd,text:"apron rebound",dy:-14,anchor:"end"}]});
+    $("#r-parity").innerHTML=`The field collapsed to <b>3.3 contenders</b> in 2016-17 (Warriors at 51% preseason title probability), the least open race in 20 years. Under the apron it has rebounded to <b>~10</b> &mdash; close to the 11.5 average of the 2005 CBA.`;
+  }else{
+    lineChart("#c-parity",{series:[{label:"Top-3 title share",color:"--accent",data:vals}],
+      ticks:[0.3,0.45,0.6,0.75],yfmt:fmtPct,ymin:0.28,annotations:[
+        {i:iGSW,text:"79% - superteam peak",dy:-14,anchor:"middle"}]});
+    $("#r-parity").innerHTML=`The three preseason favorites held <b>79%</b> of title probability at the 2016-18 peak. In the apron era that's back down to the <b>~45%</b> of the mid-2000s &mdash; a far more open top of the league.`;
+  }
+  fillTable("t-parity",["Season","Era","Eff. contenders","Top-3 share","Champion","Champ rank"],
+    DATA.parity.map(d=>[d.season,d.era.replace(" (apron)",""),fmt1(d.eff_contenders),fmtPct(d.top3_share),d.champ,"#"+d.champ_rank]));
+}
+$("#parity-metric").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  parityMetric=b.dataset.m;
+  [...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));
+  renderParity();
+});
+// champion chips
+$("#champ-chips").innerHTML=DATA.parity.map(d=>{
+  const apron=d.era==="2023 CBA (apron)";
+  return `<span class="chip${apron?" apron":""}"><span class="yr">${d.season}</span>
+    <span class="tm">${d.champ}</span><span class="rk">#${d.champ_rank}</span></span>`;
+}).join("");
+
+// ---------- TRADES ----------
+function renderTrades(){
+  legend("#l-trades",[{label:"Total trades",color:"--s1"},{label:"Multi-team (3+)",color:"--s3"},{label:"Deadline week",color:"--s4"}]);
+  lineChart("#c-trades",{series:[
+    {label:"Total trades",color:"--s1",data:DATA.trades.map(d=>d.total)},
+    {label:"Multi-team (3+)",color:"--s3",data:DATA.trades.map(d=>d.multiteam)},
+    {label:"Deadline week",color:"--s4",data:DATA.trades.map(d=>d.deadline_week)},
+  ],ticks:[0,20,40,60,80],yfmt:fmt0,ymin:0,annotations:[
+    {i:seasons.indexOf("2021-22"),series:0,text:"76",dy:-12}]});
+  $("#r-trades").innerHTML=`Multi-team deals averaged <b>2.8/yr</b> in the 2005 CBA and <b>9.3/yr</b> under the apron. Deadline-week trades hit <b>22/yr</b> &mdash; the busiest ever. The market didn't freeze; it got more complex.`;
+  fillTable("t-trades",["Season","Total","Multi-team","Deadline wk","Aggreg. share"],
+    DATA.trades.map(d=>[d.season,d.total,d.multiteam,d.deadline_week,fmtPct(d.agg_share)]));
+}
+
+// ---------- FREE AGENCY ----------
+function renderFA(){
+  legend("#l-fa",[{label:"Big contracts (&ge;15% cap)",color:"--s1"},{label:"Everyone else",color:"--s2"}]);
+  lineChart("#c-fa",{series:[
+    {label:"Big contracts",color:"--s1",data:DATA.fa.map(d=>d.median_day_big)},
+    {label:"Everyone else",color:"--s2",data:DATA.fa.map(d=>d.median_day_rest)},
+  ],ticks:[0,20,40,60],yfmt:v=>"d"+fmt0(v),ymin:0});
+  $("#r-fa").innerHTML=`Big deals took a median <b>27 days</b> to sign in the 2005 CBA; now it's <b>~7</b>. Role players used to wait even longer &mdash; today both tiers clear within a week of the opening bell.`;
+  fillTable("t-fa",["Season","Big-contract day","Rest day","Big deals (n)"],
+    DATA.fa.map(d=>[d.season,d.median_day_big==null?null:"d"+fmt0(d.median_day_big),d.median_day_rest==null?null:"d"+fmt0(d.median_day_rest),d.n_big]));
+  lineChart("#c-move",{series:[{label:"Star movement rate",color:"--line",data:DATA.fa.map(d=>d.star_move_rate)}],
+    ticks:[0,0.1,0.2,0.3],yfmt:fmtPct,ymin:0,annotations:[
+      {i:seasons.indexOf("2017-18"),text:"empowerment peak",dy:-14,anchor:"middle"}]});
+  $("#r-move").innerHTML=`All-Star movement peaked at <b>~25%</b> in the 2017 player-empowerment era and has fallen to <b>~14%</b> under the apron &mdash; stars are harder to pry loose when acquiring teams can't stack salary.`;
+  fillTable("t-move",["Season","Era","Star movement rate"],
+    DATA.fa.map(d=>[d.season,d.era.replace(" (apron)",""),fmtPct(d.star_move_rate)]));
+}
+
+// ---------- COMPENSATION scatter ----------
+const SX={l:52,r:16,t:18,b:40}, sPlotW=VW-SX.l-SX.r, sPlotH=VH-SX.t-SX.b;
+function renderScatter(season, team){
+  const mount=$("#c-scatter");const{svg,tip}=baseSVG(mount);
+  const pts=(team&&team!=="ALL")?((DATA.scatter_team[season]||{})[team]||[]):(DATA.scatter[season]||[]);
+  const xs=pts.map(p=>p.bpm).filter(v=>v!=null);
+  const xmin=Math.min(-6,...xs),xmax=Math.max(12,...xs),ymax=Math.max(40,...pts.map(p=>p.cap));
+  const xS=v=>SX.l+(v-xmin)/(xmax-xmin)*sPlotW;
+  const yS=v=>SX.t+sPlotH-(v/ymax)*sPlotH;
+  // grid + quadrant refs
+  [0,10,20,30,40].forEach(t=>{if(t>ymax)return;const y=yS(t);
+    svg.appendChild(E("line",{x1:SX.l,y1:y,x2:SX.l+sPlotW,y2:y,stroke:cssv("--grid"),"stroke-width":1}));
+    const tx=E("text",{x:SX.l-8,y:y+3.5,"text-anchor":"end","font-size":10.5,fill:cssv("--muted"),
+      "font-family":"ui-monospace,Menlo,monospace"});tx.textContent=t+"%";svg.appendChild(tx);});
+  [-5,0,5,10].forEach(t=>{const x=xS(t);
+    svg.appendChild(E("line",{x1:x,y1:SX.t,x2:x,y2:SX.t+sPlotH,stroke:cssv("--grid"),"stroke-width":t===0?1.4:1,
+      "stroke-dasharray":t===0?"":"2 3"}));
+    const tx=E("text",{x:x,y:SX.t+sPlotH+16,"text-anchor":"middle","font-size":10,fill:cssv("--muted"),
+      "font-family":"ui-monospace,Menlo,monospace"});tx.textContent=t;svg.appendChild(tx);});
+  // axis labels
+  const xl=E("text",{x:SX.l+sPlotW/2,y:VH-4,"text-anchor":"middle","font-size":10.5,fill:cssv("--ink-2"),
+    "font-family":"ui-monospace,Menlo,monospace"});xl.textContent="BPM (impact) \u2192";svg.appendChild(xl);
+  const yl=E("text",{x:14,y:SX.t+sPlotH/2,"text-anchor":"middle","font-size":10.5,fill:cssv("--ink-2"),
+    "font-family":"ui-monospace,Menlo,monospace",transform:`rotate(-90 14 ${SX.t+sPlotH/2})`});
+  yl.textContent="% of cap (cost) \u2192";svg.appendChild(yl);
+  // diverging color by surplus (-4..+4)
+  const col=sv=>{if(sv==null)return cssv("--mid");
+    if(sv>0)return cssv("--pos"); if(sv<0)return cssv("--neg"); return cssv("--mid");};
+  const op=sv=>{if(sv==null)return .4;return Math.min(1,.42+Math.abs(sv)*0.16);};
+  pts.forEach(p=>{
+    if(p.bpm==null)return;
+    const c=E("circle",{cx:xS(p.bpm).toFixed(1),cy:yS(p.cap).toFixed(1),
+      r:p.cap>=25?5.5:(p.sv&&Math.abs(p.sv)>=3?4.6:3.6),
+      fill:col(p.sv),"fill-opacity":op(p.sv),stroke:cssv("--surface"),"stroke-width":1});
+    c.style.cursor="pointer";
+    c.addEventListener("mouseenter",()=>{
+      const r=svg.getBoundingClientRect();
+      tip.innerHTML=`<div class="t-title">${p.p}</div>
+        <div class="t-row"><span>BPM</span><span class="v">${fmt1(p.bpm)}</span></div>
+        <div class="t-row"><span>% of cap</span><span class="v">${fmt1(p.cap)}%</span></div>
+        <div class="t-row"><span>surplus</span><span class="v">${p.sv>0?"+":""}${p.sv??"&ndash;"}</span></div>`;
+      tip.style.left=xS(p.bpm)/VW*r.width+"px";tip.style.top=yS(p.cap)/VH*r.height+"px";tip.style.opacity=1;
+    });
+    c.addEventListener("mouseleave",()=>tip.style.opacity=0);
+    svg.appendChild(c);
+  });
+  // readout: top bargain + top overpay
+  const withSv=pts.filter(p=>p.sv!=null);
+  const barg=withSv.filter(p=>p.sv>0).sort((a,b)=>b.bpm-a.bpm)[0];
+  const over=withSv.filter(p=>p.sv<0).sort((a,b)=>b.cap-a.cap)[0];
+  const who=(team&&team!=="ALL")?(TEAM_NAMES[team]||team):"League";
+  const noun=(team&&team!=="ALL")?"players on the cap sheet (500+ min)":"rotation players";
+  $("#r-scatter").innerHTML=`<b>${who} &middot; ${season}</b> &mdash; ${pts.length} ${noun}. Best value: <b>${barg?barg.p:"&ndash;"}</b> (${barg?fmt1(barg.bpm)+" BPM at "+fmt1(barg.cap)+"% cap":""}). Priciest for the production: <b>${over?over.p:"&ndash;"}</b> (${over?fmt1(over.cap)+"% cap, "+fmt1(over.bpm)+" BPM":""}).`;
+}
+// season + team selectors
+const sel=$("#season-sel"), tsel=$("#team-sel");
+const TEAM_NAMES={ATL:"Atlanta Hawks",BOS:"Boston Celtics",BRK:"Brooklyn Nets",NJN:"New Jersey Nets",
+  CHA:"Charlotte Bobcats",CHO:"Charlotte Hornets",CHI:"Chicago Bulls",CLE:"Cleveland Cavaliers",
+  DAL:"Dallas Mavericks",DEN:"Denver Nuggets",DET:"Detroit Pistons",GSW:"Golden State Warriors",
+  HOU:"Houston Rockets",IND:"Indiana Pacers",LAC:"LA Clippers",LAL:"Los Angeles Lakers",
+  MEM:"Memphis Grizzlies",MIA:"Miami Heat",MIL:"Milwaukee Bucks",MIN:"Minnesota Timberwolves",
+  NOH:"New Orleans Hornets",NOK:"NO/OKC Hornets",NOP:"New Orleans Pelicans",NYK:"New York Knicks",
+  OKC:"Oklahoma City Thunder",ORL:"Orlando Magic",PHI:"Philadelphia 76ers",PHO:"Phoenix Suns",
+  POR:"Portland Trail Blazers",SAC:"Sacramento Kings",SAS:"San Antonio Spurs",SEA:"Seattle SuperSonics",
+  TOR:"Toronto Raptors",UTA:"Utah Jazz",WAS:"Washington Wizards"};
+seasons.forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent=s;sel.appendChild(o);});
+sel.value="2024-25";
+function refreshTeams(){
+  const season=sel.value, cur=tsel.value;
+  const teams=Object.keys(DATA.scatter_team[season]||{}).sort();
+  tsel.innerHTML='<option value="ALL">All teams (league)</option>'+
+    teams.map(t=>`<option value="${t}">${TEAM_NAMES[t]||t}</option>`).join("");
+  tsel.value=teams.includes(cur)?cur:"ALL";
+}
+function drawScatter(){ renderScatter(sel.value, tsel.value); }
+sel.addEventListener("change",()=>{refreshTeams();drawScatter();});
+tsel.addEventListener("change",drawScatter);
+refreshTeams();
+
+// star pay
+function renderPay(){
+  legend("#l-pay",[{label:"Top salary",color:"--s1"},{label:"Top-5 average",color:"--s4"}]);
+  lineChart("#c-pay",{series:[
+    {label:"Top salary",color:"--s1",data:DATA.star_pay.map(d=>d.top1_pct)},
+    {label:"Top-5 average",color:"--s4",data:DATA.star_pay.map(d=>d.top5_mean_pct)},
+  ],ticks:[25,35,45,55],yfmt:v=>fmt0(v)+"%",ymin:25,annotations:[
+    {i:seasons.indexOf("2013-14"),text:"Kobe 51.9%",dy:-12,anchor:"middle"}]});
+  $("#r-pay").innerHTML=`Kobe Bryant's 2013-14 deal ate <b>51.9%</b> of the cap; today's top salary sits near <b>38%</b>. The 2016 national-TV cap spike inflated the denominator &mdash; so in share terms, <b>stars already take less</b>.`;
+  fillTable("t-pay",["Season","Top salary %","Top-5 avg %","Top earner"],
+    DATA.star_pay.map(d=>[d.season,fmt1(d.top1_pct)+"%",fmt1(d.top5_mean_pct)+"%",d.top1_player]));
+}
+
+// ---------- APRON RULES ----------
+const V_CLASS={"LEGAL":"--good2","LEGAL BUT RUINOUS":"--warn2","ILLEGAL":"--line"};
+const V_LABEL={"LEGAL":"legal","LEGAL BUT RUINOUS":"ruinous","ILLEGAL":"illegal"};
+const V_COLOR=v=>v==="ILLEGAL"?cssv("--line"):v==="LEGAL BUT RUINOUS"?"#eda100":"#0ca30c";
+let cfFilter="all", cfSort={key:"year",dir:1};
+
+function renderCfTimeline(){
+  const mount=$("#c-cf-timeline");const{svg,tip}=baseSVG(mount);
+  const T={l:20,r:20,t:24,b:34}, w=VW-T.l-T.r, h=VH-T.t-T.b;
+  const y0=2006, y1=2026;
+  const xF=y=>T.l+(y-y0)/(y1-y0)*w;
+  // x-axis year ticks
+  for(let y=2007;y<=2025;y+=3){
+    const x=xF(y);
+    svg.appendChild(E("line",{x1:x,y1:T.t,x2:x,y2:T.t+h,stroke:cssv("--grid"),"stroke-width":1}));
+    const tx=E("text",{x:x,y:T.t+h+18,"text-anchor":"middle","font-size":10.5,fill:cssv("--muted"),
+      "font-family":"ui-monospace,Menlo,monospace"});tx.textContent=y;svg.appendChild(tx);
+  }
+  // apron-era band from 2023
+  svg.appendChild(E("rect",{x:xF(2023),y:T.t,width:xF(2026)-xF(2023),height:h,fill:cssv("--era4")}));
+  const el=E("text",{x:(xF(2023)+xF(2026))/2,y:T.t+12,"text-anchor":"middle","font-size":9.5,
+    fill:cssv("--muted"),"font-family":"ui-monospace,Menlo,monospace"});el.textContent="apron era";svg.appendChild(el);
+  // stack trades within each year
+  const byYear={};
+  DATA.counterfactual.forEach(t=>{(byYear[t.year]=byYear[t.year]||[]).push(t);});
+  const midY=T.t+h/2;
+  Object.entries(byYear).forEach(([yr,arr])=>{
+    arr.forEach((t,k)=>{
+      const x=xF(+yr);
+      const off=(k-(arr.length-1)/2)*26;
+      const y=midY+off;
+      const r=5+Math.min(t.picks,7)*1.4;
+      const c=E("circle",{cx:x.toFixed(1),cy:y.toFixed(1),r:r.toFixed(1),fill:V_COLOR(t.verdict),
+        "fill-opacity":.85,stroke:cssv("--surface"),"stroke-width":1.5});
+      c.style.cursor="pointer";
+      c.addEventListener("mouseenter",()=>{
+        const rc=svg.getBoundingClientRect();
+        tip.innerHTML=`<div class="t-title">${t.trade}</div>
+          <div class="t-row"><span>verdict</span><span class="v">${V_LABEL[t.verdict]}</span></div>
+          <div class="t-row"><span>tier</span><span class="v">${t.tier}</span></div>
+          <div class="t-row"><span>aggregated</span><span class="v">${t.agg} salaries</span></div>
+          <div class="t-row"><span>picks out</span><span class="v">${t.picks}</span></div>`;
+        tip.style.left=x/VW*rc.width+"px";tip.style.top=y/VH*rc.height+"px";tip.style.opacity=1;
+      });
+      c.addEventListener("mouseleave",()=>tip.style.opacity=0);
+      svg.appendChild(c);
+    });
+  });
+  const nIll=DATA.counterfactual.filter(t=>t.verdict==="ILLEGAL").length;
+  const nRes=DATA.counterfactual.filter(t=>t.restricted).length;
+  $("#r-cf").innerHTML=`<b>${nIll} of ${DATA.counterfactual.length}</b> would be outright illegal for a team at that spending level. And <b>${nRes} of ${DATA.counterfactual.length}</b> lean on a mechanism the second apron now restricts &mdash; bubble size = first-round picks surrendered.`;
+}
+function renderCfTable(){
+  const rows=DATA.counterfactual.filter(t=>cfFilter==="all"||t.verdict===cfFilter)
+    .slice().sort((a,b)=>{const k=cfSort.key;let av=a[k],bv=b[k];
+      if(typeof av==="string")return cfSort.dir*av.localeCompare(bv);return cfSort.dir*(av-bv);});
+  const cols=[["year","Yr"],["trade","Trade"],["tier","Tier"],["agg","Agg"],["picks","Picks"],["verdict","Verdict"]];
+  const head="<tr>"+cols.map(([k,l])=>`<th data-k="${k}">${l}${cfSort.key===k?(cfSort.dir>0?" &uarr;":" &darr;"):""}</th>`).join("")+"</tr>";
+  const body=rows.map(t=>`<tr>
+    <td class="yr">${t.year}</td>
+    <td><span class="tradename">${t.trade}</span><div class="reason">${t.reason}</div></td>
+    <td class="tiercell">${t.tier}</td>
+    <td class="tiercell">${t.agg}</td>
+    <td class="tiercell">${t.picks}</td>
+    <td><span class="verdict v-${V_LABEL[t.verdict]}">${V_LABEL[t.verdict]}</span></td></tr>`).join("");
+  $("#cf-table").innerHTML=`<thead>${head}</thead><tbody>${body}</tbody>`;
+}
+function renderAgg(){
+  legend("#l-agg",[{label:"Big spenders (apron-level)",color:"--line"},{label:"League average",color:"--s1"}]);
+  const big=DATA.apron_agg.map(d=>d.big), all=DATA.apron_agg.map(d=>d.all);
+  lineChart("#c-agg",{series:[
+    {label:"Big spenders",color:"--line",data:big},
+    {label:"League average",color:"--s1",data:all},
+  ],ticks:[0,0.1,0.2,0.3],yfmt:fmtPct,ymin:0,annotations:[
+    {i:seasons.indexOf("2023-24"),series:0,text:"apron ban bites",dy:20,anchor:"middle"}]});
+  $("#r-agg").innerHTML=`Through 2022 the biggest spenders aggregated <b>more</b> than the league. Under the apron they aggregate <b>least</b> &mdash; their rate fell from ~24% to <b>14%</b> while unconstrained teams picked up the slack. The ban binds exactly the teams it targets.`;
+  fillTable("t-agg",["Season","Era","Big-spender agg %","League agg %"],
+    DATA.apron_agg.map(d=>[d.season,d.era.replace(" (apron)",""),fmtPct(d.big),fmtPct(d.all)]));
+}
+function renderApron(){ renderCfTimeline(); renderCfTable(); renderAgg(); }
+$("#cf-filter").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  cfFilter=b.dataset.f;[...b.parentElement.children].forEach(x=>x.setAttribute("aria-pressed",x===b));renderCfTable();});
+$("#cf-table").addEventListener("click",e=>{const th=e.target.closest("th");if(!th)return;
+  const k=th.dataset.k; cfSort.dir=(cfSort.key===k)?-cfSort.dir:1; cfSort.key=k; renderCfTable();});
+
+// ---------- LEAGUES (cross-league) ----------
+const LG_COLOR={NBA:"--s1",NFL:"--s2",MLB:"--s3",EPL:"--s4"};
+function hBar(mountSel,{items,max,fmt}){
+  const mount=$(mountSel);mount.innerHTML="";
+  const bh=30,gap=26,top=8, H=items.length*(bh+gap)+6;
+  const svg=E("svg",{viewBox:`0 0 ${VW} ${H}`,role:"img"});mount.appendChild(svg);
+  const L=58,R=64,w=VW-L-R;
+  items.forEach((it,i)=>{
+    const y=top+i*(bh+gap), bw=Math.max(3,it.value/max*w);
+    const lab=E("text",{x:L-10,y:y+bh/2+4,"text-anchor":"end","font-size":13,"font-weight":600,
+      fill:cssv("--ink"),"font-family":"ui-monospace,Menlo,monospace"});lab.textContent=it.label;svg.appendChild(lab);
+    svg.appendChild(E("rect",{x:L,y:y,width:w,height:bh,rx:6,fill:cssv("--surface-2")}));
+    svg.appendChild(E("rect",{x:L,y:y,width:bw,height:bh,rx:6,fill:cssv(it.color)}));
+    const v=E("text",{x:L+bw+9,y:y+bh/2+4,"font-size":12.5,"font-weight":600,fill:cssv("--ink-2"),
+      "font-family":"ui-monospace,Menlo,monospace"});v.textContent=fmt(it.value);svg.appendChild(v);
+  });
+}
+function leagueScatter(){
+  const mount=$("#c-lg-scatter");const{svg,tip}=baseSVG(mount);
+  const X={l:52,r:80,t:16,b:42},w=VW-X.l-X.r,h=VH-X.t-X.b;
+  const xmax=9,ymax=15;
+  const xS=v=>X.l+(v-1)/(xmax-1)*w, yS=v=>X.t+h-(v/ymax)*h;
+  [1,3,5,7,9].forEach(t=>{const x=xS(t);svg.appendChild(E("line",{x1:x,y1:X.t,x2:x,y2:X.t+h,stroke:cssv("--grid"),"stroke-width":1}));
+    const tx=E("text",{x:x,y:X.t+h+16,"text-anchor":"middle","font-size":10,fill:cssv("--muted"),"font-family":"ui-monospace,Menlo,monospace"});tx.textContent=t+"x";svg.appendChild(tx);});
+  [4,8,12].forEach(t=>{const y=yS(t);svg.appendChild(E("line",{x1:X.l,y1:y,x2:X.l+w,y2:y,stroke:cssv("--grid"),"stroke-width":1}));
+    const tx=E("text",{x:X.l-8,y:y+3.5,"text-anchor":"end","font-size":10,fill:cssv("--muted"),"font-family":"ui-monospace,Menlo,monospace"});tx.textContent=t;svg.appendChild(tx);});
+  const xl=E("text",{x:X.l+w/2,y:VH-4,"text-anchor":"middle","font-size":10.5,fill:cssv("--ink-2"),"font-family":"ui-monospace,Menlo,monospace"});xl.textContent="spending inequality (pay ratio) \u2192";svg.appendChild(xl);
+  const yl=E("text",{x:13,y:X.t+h/2,"text-anchor":"middle","font-size":10.5,fill:cssv("--ink-2"),"font-family":"ui-monospace,Menlo,monospace",transform:`rotate(-90 13 ${X.t+h/2})`});yl.textContent="distinct champions / 20 \u2192";svg.appendChild(yl);
+  DATA.cross.leagues.forEach(d=>{
+    const x=xS(Math.min(d.pay_ratio,xmax)),y=yS(d.distinct);
+    svg.appendChild(E("circle",{cx:x,cy:y,r:8,fill:cssv(LG_COLOR[d.league]),"fill-opacity":.9,stroke:cssv("--surface"),"stroke-width":2}));
+    const t=E("text",{x:x+13,y:y+4,"font-size":12,"font-weight":600,fill:cssv("--ink"),"font-family":"ui-monospace,Menlo,monospace"});t.textContent=d.league;svg.appendChild(t);
+  });
+}
+function renderLgTable(){
+  const rows=[...DATA.cross.leagues].sort((a,b)=>b.hardness-a.hardness);
+  const head=`<tr><th>League</th><th>Cap</th><th>Penalty for over-spending</th><th>How players move</th></tr>`;
+  const body=rows.map(d=>`<tr>
+    <td class="tradename">${d.league}</td>
+    <td class="tiercell">${d.cap_type}</td>
+    <td class="reason" style="font-size:12.5px;color:var(--ink-2)">${d.penalty_currency}</td>
+    <td class="reason" style="font-size:12.5px;color:var(--ink-2)">${d.movement}</td></tr>`).join("");
+  $("#lg-table").innerHTML=`<thead>${head}</thead><tbody>${body}</tbody>`;
+}
+function renderLeagues(){
+  const L=DATA.cross.leagues;
+  const bal=[...L].sort((a,b)=>b.distinct-a.distinct);
+  hBar("#c-lg-balance",{items:bal.map(d=>({label:d.league,value:d.distinct,color:LG_COLOR[d.league]})),max:20,fmt:v=>v+" / 20"});
+  $("#r-lg-balance").innerHTML=`The <b>Premier League</b> produced just <b>5</b> different champions in 20 seasons &mdash; Man City alone won 8. The <b>NFL and MLB</b> each produced <b>13</b>. The apron-era <b>NBA</b> sits at <b>11</b>, nearer the balanced end.`;
+  const pay=[...L].sort((a,b)=>b.pay_ratio-a.pay_ratio);
+  hBar("#c-lg-pay",{items:pay.map(d=>({label:d.league,value:d.pay_ratio,color:LG_COLOR[d.league]})),max:9,fmt:v=>v.toFixed(2)+"x"});
+  $("#r-lg-pay").innerHTML=`Spending inequality lines up with cap hardness exactly: <b>NFL 1.2x</b> (hard cap) &rarr; <b>NBA 1.5x</b> (apron) &rarr; <b>MLB 5.0x</b> (luxury tax) &rarr; <b>EPL 8.4x</b> (no cap). The apron keeps the NBA near the tight end.`;
+  leagueScatter();
+  $("#r-lg-scatter").innerHTML=`No straight line: <b>MLB</b> spends 5&times; more unevenly than the NFL yet crowns just as many champions &mdash; October variance breaks the money&rarr;title link. The <b>EPL</b>, with no cap and no playoff, is the one league where spending and titles move together. The NBA's apron nudges it toward the balanced cluster.`;
+  renderLgTable();
+}
+
+// ---------- ROSTER STAGE ----------
+const ARCH={anchor:{c:"--s4",l:"Max Anchor"},young:{c:"--s2",l:"Young Bargain"},
+  fair:{c:"--s1",l:"Fair-Value Starter"},vet:{c:"--s3",l:"Veteran Filler"},
+  prospect:{c:"--mid",l:"Unproven Prospect"},neg:{c:"--line",l:"Negative-Value"}};
+const STAGE={Contender:{c:"--s2",d:"elite now"},Ascending:{c:"--s1",d:"young, rising"},
+  Retooling:{c:"--mid",d:"middling"},"Top-Heavy":{c:"--s3",d:"paying up, thin support"},
+  Aging:{c:"--s4",d:"old core, past peak"},Rebuilding:{c:"--line",d:"tearing it down"}};
+
+function rosterScatter(season,team){
+  const mount=$("#c-roster");const{svg,tip}=baseSVG(mount);
+  const pts=(DATA.scatter_team[season]||{})[team]||[];
+  const xs=pts.map(p=>p.bpm),ymax=Math.max(40,...pts.map(p=>p.cap));
+  const xmin=Math.min(-6,...xs),xmax=Math.max(12,...xs);
+  const xS=v=>SX.l+(v-xmin)/(xmax-xmin)*sPlotW, yS=v=>SX.t+sPlotH-(v/ymax)*sPlotH;
+  [0,10,20,30,40].forEach(t=>{if(t>ymax)return;const y=yS(t);
+    svg.appendChild(E("line",{x1:SX.l,y1:y,x2:SX.l+sPlotW,y2:y,stroke:cssv("--grid"),"stroke-width":1}));
+    const tx=E("text",{x:SX.l-8,y:y+3.5,"text-anchor":"end","font-size":10.5,fill:cssv("--muted"),"font-family":"ui-monospace,Menlo,monospace"});tx.textContent=t+"%";svg.appendChild(tx);});
+  [-5,0,5,10].forEach(t=>{const x=xS(t);
+    svg.appendChild(E("line",{x1:x,y1:SX.t,x2:x,y2:SX.t+sPlotH,stroke:cssv("--grid"),"stroke-width":t===0?1.4:1,"stroke-dasharray":t===0?"":"2 3"}));
+    const tx=E("text",{x:x,y:SX.t+sPlotH+16,"text-anchor":"middle","font-size":10,fill:cssv("--muted"),"font-family":"ui-monospace,Menlo,monospace"});tx.textContent=t;svg.appendChild(tx);});
+  const xl=E("text",{x:SX.l+sPlotW/2,y:VH-4,"text-anchor":"middle","font-size":10.5,fill:cssv("--ink-2"),"font-family":"ui-monospace,Menlo,monospace"});xl.textContent="BPM (impact) \u2192";svg.appendChild(xl);
+  const yl=E("text",{x:14,y:SX.t+sPlotH/2,"text-anchor":"middle","font-size":10.5,fill:cssv("--ink-2"),"font-family":"ui-monospace,Menlo,monospace",transform:`rotate(-90 14 ${SX.t+sPlotH/2})`});yl.textContent="% of cap (cost) \u2192";svg.appendChild(yl);
+  pts.forEach(p=>{
+    const col=cssv((ARCH[p.a]||ARCH.neg).c);
+    const c=E("circle",{cx:xS(p.bpm).toFixed(1),cy:yS(p.cap).toFixed(1),r:p.cap>=20?6:4.5,
+      fill:col,"fill-opacity":.82,stroke:p.op?cssv("--line"):cssv("--surface"),"stroke-width":p.op?2.2:1.2});
+    c.style.cursor="pointer";
+    c.addEventListener("mouseenter",()=>{const r=svg.getBoundingClientRect();
+      tip.innerHTML=`<div class="t-title">${p.p}</div>
+        <div class="t-row"><span>type</span><span class="v">${(ARCH[p.a]||ARCH.neg).l}${p.op?" (overpaid)":""}</span></div>
+        <div class="t-row"><span>BPM</span><span class="v">${fmt1(p.bpm)}</span></div>
+        <div class="t-row"><span>% of cap</span><span class="v">${fmt1(p.cap)}%</span></div>`;
+      tip.style.left=xS(p.bpm)/VW*r.width+"px";tip.style.top=yS(p.cap)/VH*r.height+"px";tip.style.opacity=1;});
+    c.addEventListener("mouseleave",()=>tip.style.opacity=0);
+    svg.appendChild(c);
+  });
+  $("#arch-legend").innerHTML=Object.values(ARCH).map(a=>
+    `<span class="k"><span class="sw" style="background:${cssv(a.c)}"></span>${a.l}</span>`).join("")
+    +`<span class="k"><span class="sw" style="background:transparent;border:2px solid ${cssv("--line")}"></span>overpaid anchor</span>`;
+}
+function renderRoster(){
+  const season=rsel.value, team=rtsel.value;
+  rosterScatter(season,team);
+  const st=(DATA.stages[season]||{})[team];
+  const head=$("#stage-head");
+  if(!st){head.innerHTML=`<span class="tm">No qualified roster data.</span>`;
+    $("#roster-stats").innerHTML="";$("#roster-blockers").innerHTML="";}
+  else{
+    const sc=STAGE[st.stage]||STAGE.Retooling;
+    head.innerHTML=`<span class="stage-badge" style="background:${cssv(sc.c)}22;color:${cssv(sc.c)}">
+      <span class="dot" style="background:${cssv(sc.c)}"></span>${st.stage}</span>
+      <span class="tm">${TEAM_NAMES[team]||team} &middot; ${season} &mdash; ${sc.d}</span>`;
+    $("#roster-stats").innerHTML=[
+      ["Genuine stars",st.stars,""],["Net surplus",(st.surplus>0?"+":"")+st.surplus,""],
+      ["Below replacement",Math.round(st.below*100)+"%",""],["Core experience",st.age+" yr",""],
+      ["Best player",st.best+" ("+(st.best_bpm>0?"+":"")+st.best_bpm+" BPM)","sm"],
+      ["Highest paid",st.rich+" ("+st.rich_cap+"% cap)","sm"],
+    ].map(([k,v,cl])=>`<div class="stat"><p class="k">${k}</p><div class="val ${cl}">${v}</div></div>`).join("");
+    const blockers=(DATA.scatter_team[season][team]||[]).filter(p=>p.op)
+      .sort((a,b)=>b.cap-a.cap).map(p=>`${p.p} (${fmt1(p.cap)}% cap, ${fmt1(p.bpm)} BPM)`);
+    $("#roster-blockers").innerHTML=blockers.length
+      ? `<b>Contract blockers:</b> ${blockers.join(" &middot; ")} &mdash; max money producing below its pay grade; under the apron these are the hardest deals to move.`
+      : `No albatross max contracts &mdash; the books are clean.`;
+  }
+  // franchise timeline
+  $("#roster-timeline").innerHTML=seasons.map(s=>{
+    const r=(DATA.stages[s]||{})[team];
+    const bg=r?cssv((STAGE[r.stage]||STAGE.Retooling).c):"transparent";
+    const bd=r?bg:cssv("--border");
+    return `<div class="tl-cell"><div class="box" title="${s}: ${r?r.stage:'n/a'}" style="background:${bg};border-color:${bd}"></div><span class="yr">'${s.slice(2,4)}</span></div>`;
+  }).join("");
+  $("#tl-legend").innerHTML=Object.entries(STAGE).map(([k,v])=>
+    `<span class="k"><span class="sw" style="background:${cssv(v.c)}"></span>${k}</span>`).join("");
+}
+function renderStageWins(){
+  hBar("#c-stagewins",{items:DATA.stage_wins.map(d=>({label:d.stage,value:d.wins,
+    color:(STAGE[d.stage]||STAGE.Retooling).c})),max:55,fmt:v=>v.toFixed(0)+" W"});
+  const cw=DATA.stage_wins.find(d=>d.stage==="Contender"),rw=DATA.stage_wins.find(d=>d.stage==="Rebuilding");
+  $("#r-stagewins").innerHTML=`<b>Contender</b> rosters average <b>${cw.wins} wins</b>; <b>Rebuilding</b> average <b>${rw.wins}</b> &mdash; a ${Math.round(cw.wins-rw.wins)}-win gap from roster shape alone. 15 of the last 21 champions were built as Contenders.`;
+}
+const rsel=$("#rseason-sel"), rtsel=$("#rteam-sel");
+seasons.forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent=s;rsel.appendChild(o);});
+rsel.value="2024-25";
+function refreshRTeams(){
+  const season=rsel.value, cur=rtsel.value;
+  const teams=Object.keys(DATA.scatter_team[season]||{}).sort();
+  rtsel.innerHTML=teams.map(t=>`<option value="${t}">${TEAM_NAMES[t]||t}</option>`).join("");
+  rtsel.value=teams.includes(cur)?cur:(teams.includes("OKC")?"OKC":teams[0]);
+}
+rsel.addEventListener("change",()=>{refreshRTeams();renderRoster();});
+rtsel.addEventListener("change",renderRoster);
+refreshRTeams();
+
+// ---------- tabs ----------
+const rendered={};
+function activate(tab){
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.tab===tab));
+  document.querySelectorAll(".panel").forEach(p=>{p.toggleAttribute("data-active",p.dataset.tab===tab);});
+  if(!rendered[tab]){
+    if(tab==="parity")renderParity();
+    if(tab==="trades")renderTrades();
+    if(tab==="fa")renderFA();
+    if(tab==="comp"){drawScatter();renderPay();}
+    if(tab==="apron")renderApron();
+    if(tab==="leagues")renderLeagues();
+    if(tab==="roster"){refreshRTeams();renderRoster();renderStageWins();}
+    rendered[tab]=true;
+  }
+}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)activate(b.dataset.tab);});
+activate("parity");
+// re-render on theme / resize so cssv() picks up new tokens
+let rt;const rerender=()=>{clearTimeout(rt);rt=setTimeout(()=>{
+  for(const k in rendered)rendered[k]=false;
+  activate(document.querySelector('.tab[aria-selected="true"]').dataset.tab);},120);};
+window.addEventListener("resize",rerender);
+new MutationObserver(rerender).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",rerender);
+</script>
