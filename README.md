@@ -9,6 +9,8 @@ research design (treatment timeline, three-axis player-grouping framework, and w
 
 ## Interactive dashboard
 
+**Live:** <https://terrelledwards.github.io/2ndApronExploration/>
+
 [`nba_apron_dashboard.html`](nba_apron_dashboard.html) — a self-contained page (open in any
 browser; no server needed) with six era-shaded, tabbed, interactive views:
 
