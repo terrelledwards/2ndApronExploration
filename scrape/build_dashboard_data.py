@@ -118,15 +118,59 @@ def impact_tier(bpm):
     return 1
 
 
+# archetype code lookup (season, team, player_id) -> (code, overpaid)
+ARCH = {"Max Anchor": "anchor", "Young Bargain": "young", "Unproven Prospect": "prospect",
+        "Veteran Filler": "vet", "Fair-Value Starter": "fair", "Negative-Value": "neg"}
+pa = pd.read_csv(os.path.join(DATA, "player_archetypes.csv"))
+arch_of = {(r.season, r.team, r.player_id): (ARCH.get(r.archetype, "neg"), bool(r.overpaid_star))
+           for r in pa.itertuples()}
+
 scatter_team = {}
 for (s, team), g in tp.groupby(["season", "team"]):
     pts = []
     for r in g.itertuples():
         pt, it = pay_tier(r.pct_of_cap), impact_tier(r.bpm)
+        a, op = arch_of.get((s, team, r.player_id), ("neg", False))
         pts.append({"p": r.player, "cap": round(r.pct_of_cap, 1),
-                    "bpm": round(r.bpm, 1), "sv": it - pt})
+                    "bpm": round(r.bpm, 1), "sv": it - pt, "a": a, "op": op})
     scatter_team.setdefault(s, {})[team] = pts
 out["scatter_team"] = scatter_team
+
+# ---- ROSTER STAGES ----
+ts = pd.read_csv(os.path.join(DATA, "team_stages.csv"))
+stages = {}
+for r in ts.itertuples():
+    stages.setdefault(r.season, {})[r.team] = {
+        "stage": r.stage, "stars": int(r.n_stars), "surplus": round(r.net_surplus, 1),
+        "below": round(r.below_repl_share, 2), "age": round(r.core_age, 1),
+        "best": r.best_player, "best_bpm": round(r.best_bpm, 1),
+        "rich": r.richest_player, "rich_cap": round(r.richest_cap, 1),
+        "ratio": nn(r.payroll_cap_ratio),
+    }
+out["stages"] = stages
+
+# stage -> mean actual wins (validation)
+NAMES = {"ATL": "Atlanta Hawks", "BOS": "Boston Celtics", "BRK": "Brooklyn Nets",
+    "NJN": "New Jersey Nets", "CHA": "Charlotte Bobcats", "CHO": "Charlotte Hornets",
+    "CHI": "Chicago Bulls", "CLE": "Cleveland Cavaliers", "DAL": "Dallas Mavericks",
+    "DEN": "Denver Nuggets", "DET": "Detroit Pistons", "GSW": "Golden State Warriors",
+    "HOU": "Houston Rockets", "IND": "Indiana Pacers", "LAC": "Los Angeles Clippers",
+    "LAL": "Los Angeles Lakers", "MEM": "Memphis Grizzlies", "MIA": "Miami Heat",
+    "MIL": "Milwaukee Bucks", "MIN": "Minnesota Timberwolves", "NOH": "New Orleans Hornets",
+    "NOK": "New Orleans/Oklahoma City Hornets", "NOP": "New Orleans Pelicans",
+    "NYK": "New York Knicks", "OKC": "Oklahoma City Thunder", "ORL": "Orlando Magic",
+    "PHI": "Philadelphia 76ers", "PHO": "Phoenix Suns", "POR": "Portland Trail Blazers",
+    "SAC": "Sacramento Kings", "SAS": "San Antonio Spurs", "SEA": "Seattle SuperSonics",
+    "TOR": "Toronto Raptors", "UTA": "Utah Jazz", "WAS": "Washington Wizards"}
+wt = pd.read_csv(os.path.join(ROOT, "win_totals.csv"))
+tsw = ts.copy()
+tsw["team_name"] = tsw.team.map(NAMES)
+tsw = tsw.merge(wt[["season", "team", "actual_wins"]], left_on=["season", "team_name"],
+                right_on=["season", "team"], how="inner")
+sw = tsw.groupby("stage").actual_wins.agg(["mean", "count"]).round(1)
+order = ["Contender", "Aging", "Top-Heavy", "Retooling", "Ascending", "Rebuilding"]
+out["stage_wins"] = [{"stage": s, "wins": float(sw.loc[s, "mean"]), "n": int(sw.loc[s, "count"])}
+                     for s in order if s in sw.index]
 
 # (c) middle-class squeeze: count of 5-15%-of-cap contracts (impact_tier>=3) per season
 mc = []

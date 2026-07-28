@@ -1,0 +1,631 @@
+season,era,team,stage,n_stars,net_surplus,below_repl_share,core_age,payroll_cap_ratio,best_player,best_bpm,richest_player,richest_cap,best_is_richest,overpaid_anchor,spend_tier
+2005-06,2005 CBA,ATL,Rebuilding,0,1.0,0.44,2.8,0.868,Josh Childress,1.2,Joe Johnson,24.2,False,False,under
+2005-06,2005 CBA,BOS,Ascending,1,3.0,0.38,4.2,1.15,Paul Pierce,4.8,Paul Pierce,28.0,True,False,tax
+2005-06,2005 CBA,CHA,Ascending,1,5.0,0.38,3.5,0.676,Gerald Wallace,4.9,Gerald Wallace,10.1,True,False,under
+2005-06,2005 CBA,CHI,Rebuilding,0,2.0,0.42,2.0,1.155,Kirk Hinrich,1.8,Tim Thomas,28.2,False,True,tax
+2005-06,2005 CBA,CLE,Retooling,1,3.0,0.3,5.9,1.036,LeBron James,9.1,Larry Hughes,20.9,False,False,under
+2005-06,2005 CBA,DAL,Contender,2,5.0,0.08,5.9,1.989,Dirk Nowitzki,8.1,Michael Finley,32.2,False,True,apron2
+2005-06,2005 CBA,DEN,Ascending,1,7.0,0.18,5.0,1.141,Marcus Camby,3.5,Kenyon Martin,21.5,False,False,tax
+2005-06,2005 CBA,DET,Contender,3,9.0,0.1,6.6,1.204,Chauncey Billups,6.2,Rasheed Wallace,21.9,False,False,tax
+2005-06,2005 CBA,GSW,Ascending,1,4.0,0.27,4.7,1.154,Jason Richardson,3.1,Baron Davis,27.7,False,False,tax
+2005-06,2005 CBA,HOU,Top-Heavy,2,1.0,0.3,7.1,1.399,Tracy McGrady,5.4,Tracy McGrady,31.7,True,False,apron2
+2005-06,2005 CBA,IND,Retooling,0,8.0,0.08,5.0,1.592,Jermaine O'Neal,2.3,Jermaine O'Neal,33.2,True,True,apron2
+2005-06,2005 CBA,LAC,Contender,1,5.0,0.2,5.0,1.038,Elton Brand,6.7,Elton Brand,26.6,True,False,under
+2005-06,2005 CBA,LAL,Contender,1,3.0,0.22,4.6,1.493,Kobe Bryant,7.6,Kobe Bryant,32.2,True,False,apron2
+2005-06,2005 CBA,MEM,Top-Heavy,2,5.0,0.36,6.3,1.364,Pau Gasol,5.5,Eddie Jones,29.4,False,False,apron1
+2005-06,2005 CBA,MIA,Contender,1,4.0,0.2,7.5,1.227,Dwyane Wade,7.7,Shaquille O'Neal,40.4,False,True,tax
+2005-06,2005 CBA,MIL,Ascending,1,7.0,0.18,3.7,1.273,Michael Redd,3.8,Michael Redd,24.2,True,False,apron1
+2005-06,2005 CBA,MIN,Retooling,1,-2.0,0.5,5.4,1.249,Kevin Garnett,7.8,Kevin Garnett,36.4,True,False,tax
+2005-06,2005 CBA,NJN,Top-Heavy,3,0.0,0.58,6.9,1.342,Jason Kidd,5.4,Jason Kidd,33.2,True,False,apron1
+2005-06,2005 CBA,NOK,Ascending,1,7.0,0.2,3.8,0.834,Chris Paul,5.2,P.J. Brown,16.2,False,False,under
+2005-06,2005 CBA,NYK,Rebuilding,0,-5.0,0.53,4.5,2.558,Jamal Crawford,0.5,Stephon Marbury,33.2,False,True,apron2
+2005-06,2005 CBA,ORL,Rebuilding,0,1.0,0.22,4.7,1.531,Hedo Turkoglu,2.0,Grant Hill,31.7,False,True,apron2
+2005-06,2005 CBA,PHI,Top-Heavy,1,-4.0,0.4,5.4,1.713,Allen Iverson,4.8,Chris Webber,38.6,False,True,apron2
+2005-06,2005 CBA,PHO,Contender,2,8.0,0.11,5.4,1.083,Steve Nash,5.0,Shawn Marion,27.7,False,False,under
+2005-06,2005 CBA,POR,Rebuilding,0,-3.0,0.46,3.6,1.212,Ruben Patterson,-0.5,Theo Ratliff,23.6,False,False,tax
+2005-06,2005 CBA,SAC,Retooling,0,5.0,0.2,6.0,1.269,Brad Miller,2.5,Mike Bibby,23.2,False,False,apron1
+2005-06,2005 CBA,SAS,Contender,4,8.0,0.0,7.6,1.284,Manu Ginobili,6.8,Tim Duncan,32.0,False,False,apron1
+2005-06,2005 CBA,SEA,Ascending,1,3.0,0.55,4.1,0.995,Ray Allen,4.4,Ray Allen,26.7,True,False,under
+2005-06,2005 CBA,TOR,Rebuilding,0,3.0,0.46,3.7,1.261,Chris Bosh,2.9,Jalen Rose,31.7,False,True,apron1
+2005-06,2005 CBA,UTA,Ascending,1,1.0,0.5,3.5,1.159,Andrei Kirilenko,6.6,Carlos Boozer,23.4,False,False,tax
+2005-06,2005 CBA,WAS,Ascending,1,5.0,0.1,5.0,1.102,Gilbert Arenas,5.4,Antawn Jamison,28.0,False,True,tax
+2006-07,2005 CBA,ATL,Rebuilding,0,1.0,0.62,3.5,0.914,Joe Johnson,2.5,Joe Johnson,24.0,True,False,under
+2006-07,2005 CBA,BOS,Ascending,1,6.0,0.46,2.5,1.185,Paul Pierce,4.2,Paul Pierce,28.4,True,False,tax
+2006-07,2005 CBA,CHA,Ascending,1,7.0,0.33,3.3,0.79,Gerald Wallace,3.7,Gerald Wallace,10.4,True,False,under
+2006-07,2005 CBA,CHI,Ascending,2,7.0,0.27,4.1,1.03,Ben Wallace,3.4,Ben Wallace,30.1,True,True,under
+2006-07,2005 CBA,CLE,Contender,1,5.0,0.1,6.2,1.186,LeBron James,8.1,Larry Hughes,25.2,False,True,tax
+2006-07,2005 CBA,DAL,Contender,3,6.0,0.0,7.0,1.666,Dirk Nowitzki,8.3,Michael Finley,30.4,False,True,apron2
+2006-07,2005 CBA,DEN,Top-Heavy,1,3.0,0.3,5.0,1.233,Marcus Camby,4.7,Allen Iverson,32.3,False,True,tax
+2006-07,2005 CBA,DET,Retooling,1,6.0,0.09,7.3,1.111,Chauncey Billups,4.7,Rasheed Wallace,21.9,False,False,tax
+2006-07,2005 CBA,GSW,Ascending,1,7.0,0.09,4.4,1.224,Baron Davis,3.6,Baron Davis,28.4,True,False,tax
+2006-07,2005 CBA,HOU,Contender,2,13.0,0.09,6.3,1.201,Tracy McGrady,6.1,Tracy McGrady,31.8,True,False,tax
+2006-07,2005 CBA,IND,Rebuilding,0,3.0,0.36,5.4,1.188,Darrell Armstrong,1.8,Jermaine O'Neal,34.0,False,True,tax
+2006-07,2005 CBA,LAC,Retooling,1,4.0,0.2,6.4,1.114,Elton Brand,4.2,Elton Brand,26.8,True,False,tax
+2006-07,2005 CBA,LAL,Ascending,1,6.0,0.17,4.4,1.47,Kobe Bryant,5.9,Kobe Bryant,33.4,True,False,apron2
+2006-07,2005 CBA,MEM,Top-Heavy,1,4.0,0.38,5.3,1.166,Pau Gasol,3.6,Eddie Jones,28.0,False,True,tax
+2006-07,2005 CBA,MIA,Top-Heavy,1,0.0,0.31,7.8,1.212,Dwyane Wade,8.2,Shaquille O'Neal,37.6,False,True,tax
+2006-07,2005 CBA,MIL,Ascending,1,5.0,0.36,4.4,1.195,Michael Redd,3.0,Michael Redd,25.0,True,False,tax
+2006-07,2005 CBA,MIN,Top-Heavy,1,1.0,0.3,5.7,1.258,Kevin Garnett,5.4,Kevin Garnett,39.5,True,False,apron1
+2006-07,2005 CBA,NJN,Top-Heavy,2,3.0,0.42,7.1,1.214,Jason Kidd,4.7,Jason Kidd,34.0,True,True,tax
+2006-07,2005 CBA,NOK,Ascending,1,8.0,0.33,4.4,1.012,Chris Paul,5.0,Tyson Chandler,17.2,False,False,under
+2006-07,2005 CBA,NYK,Ascending,1,3.0,0.25,4.9,2.209,David Lee,3.0,Stephon Marbury,32.3,False,True,apron2
+2006-07,2005 CBA,ORL,Retooling,0,5.0,0.09,4.9,1.156,Dwight Howard,2.8,Grant Hill,31.8,False,True,tax
+2006-07,2005 CBA,PHI,Rebuilding,0,-2.0,0.33,5.6,1.301,Andre Iguodala,2.4,Chris Webber,33.1,False,True,apron1
+2006-07,2005 CBA,PHO,Contender,2,7.0,0.11,5.7,1.239,Steve Nash,5.9,Shawn Marion,28.4,False,False,tax
+2006-07,2005 CBA,POR,Retooling,0,4.0,0.17,2.4,1.412,Brandon Roy,2.0,Zach Randolph,22.6,False,False,apron2
+2006-07,2005 CBA,SAC,Retooling,0,5.0,0.27,6.3,1.21,Kevin Martin,2.8,Mike Bibby,23.5,False,False,tax
+2006-07,2005 CBA,SAS,Contender,4,8.0,0.17,7.6,1.236,Manu Ginobili,7.8,Tim Duncan,32.8,False,False,tax
+2006-07,2005 CBA,SEA,Ascending,2,3.0,0.3,4.2,1.072,Rashard Lewis,4.1,Ray Allen,27.5,False,False,under
+2006-07,2005 CBA,TOR,Retooling,0,11.0,0.08,3.6,0.96,Chris Bosh,2.7,Rasho Nesterovic,13.7,False,False,under
+2006-07,2005 CBA,UTA,Contender,2,8.0,0.1,4.5,1.174,Carlos Boozer,4.6,Andrei Kirilenko,23.3,False,False,tax
+2006-07,2005 CBA,WAS,Top-Heavy,1,1.0,0.3,5.6,1.181,Gilbert Arenas,4.7,Antawn Jamison,28.4,False,True,tax
+2007-08,2005 CBA,ATL,Ascending,1,3.0,0.25,3.4,0.998,Josh Smith,3.0,Mike Bibby,24.3,False,False,under
+2007-08,2005 CBA,BOS,Contender,3,10.0,0.18,6.9,1.339,Kevin Garnett,8.2,Kevin Garnett,42.7,True,False,apron1
+2007-08,2005 CBA,CHA,Ascending,1,1.0,0.5,4.9,0.966,Jason Richardson,3.0,Jason Richardson,20.0,True,False,under
+2007-08,2005 CBA,CHI,Rebuilding,0,-1.0,0.27,3.6,1.134,Ben Gordon,0.9,Larry Hughes,21.6,False,False,tax
+2007-08,2005 CBA,CLE,Top-Heavy,1,-1.0,0.27,6.8,1.478,LeBron James,10.9,Ben Wallace,27.9,False,True,apron2
+2007-08,2005 CBA,DAL,Top-Heavy,3,0.0,0.25,8.5,1.828,Dirk Nowitzki,6.6,Jason Kidd,35.5,False,True,apron2
+2007-08,2005 CBA,DEN,Retooling,1,5.0,0.2,7.0,1.491,Marcus Camby,3.4,Allen Iverson,34.2,False,True,apron2
+2007-08,2005 CBA,DET,Contender,2,9.0,0.17,6.9,1.185,Chauncey Billups,7.7,Rasheed Wallace,22.5,False,False,tax
+2007-08,2005 CBA,GSW,Ascending,1,4.0,0.0,5.3,1.117,Baron Davis,3.6,Baron Davis,29.6,True,False,tax
+2007-08,2005 CBA,HOU,Ascending,1,14.0,0.0,5.4,1.256,Yao Ming,3.4,Tracy McGrady,34.2,False,True,apron1
+2007-08,2005 CBA,IND,Rebuilding,0,2.0,0.27,5.0,1.191,Mike Dunleavy,1.7,Jermaine O'Neal,35.5,False,True,tax
+2007-08,2005 CBA,LAC,Rebuilding,0,0.0,0.4,6.7,1.166,Corey Maggette,1.9,Chris Kaman,15.5,False,False,tax
+2007-08,2005 CBA,LAL,Contender,3,13.0,0.0,6.6,1.324,Kobe Bryant,5.8,Kobe Bryant,35.0,True,False,apron1
+2007-08,2005 CBA,MEM,Rebuilding,0,-2.0,0.69,3.1,0.973,Mike Miller,1.1,Kwame Brown,16.3,False,False,under
+2007-08,2005 CBA,MIA,Top-Heavy,1,1.0,0.46,5.7,1.344,Shawn Marion,3.3,Shawn Marion,29.6,True,False,apron1
+2007-08,2005 CBA,MIL,Rebuilding,0,-3.0,0.64,3.8,1.125,Michael Redd,1.5,Michael Redd,26.1,True,True,tax
+2007-08,2005 CBA,MIN,Rebuilding,0,5.0,0.46,2.4,1.241,Al Jefferson,1.6,Antoine Walker,15.0,False,False,tax
+2007-08,2005 CBA,NJN,Rebuilding,0,3.0,0.5,4.8,1.112,Vince Carter,2.4,Vince Carter,23.9,True,False,tax
+2007-08,2005 CBA,NOH,Ascending,1,6.0,0.31,5.5,1.125,Chris Paul,10.4,Peja Stojakovic,21.0,False,False,tax
+2007-08,2005 CBA,NYK,Rebuilding,0,-2.0,0.38,5.1,1.729,David Lee,0.4,Stephon Marbury,34.2,False,True,apron2
+2007-08,2005 CBA,ORL,Retooling,1,8.0,0.1,5.7,1.046,Rashard Lewis,3.1,Rashard Lewis,26.8,True,False,under
+2007-08,2005 CBA,PHI,Top-Heavy,1,3.0,0.36,3.8,1.331,Andre Iguodala,4.0,Samuel Dalembert,18.4,False,False,apron1
+2007-08,2005 CBA,PHO,Contender,2,1.0,0.12,8.0,1.282,Amar'e Stoudemire,4.8,Shaquille O'Neal,36.0,False,True,apron1
+2007-08,2005 CBA,POR,Ascending,1,6.0,0.1,2.8,1.317,Brandon Roy,3.3,Joel Przybilla,10.4,False,False,apron1
+2007-08,2005 CBA,SAC,Rebuilding,0,6.0,0.33,5.8,1.14,Metta World Peace,2.8,Brad Miller,18.9,False,False,tax
+2007-08,2005 CBA,SAS,Contender,2,5.0,0.17,8.1,1.259,Manu Ginobili,8.3,Tim Duncan,34.2,False,False,apron1
+2007-08,2005 CBA,SEA,Retooling,1,-3.0,0.55,2.8,1.094,Brent Barry,3.6,Chris Wilcox,11.7,False,False,under
+2007-08,2005 CBA,TOR,Ascending,2,10.0,0.3,3.2,1.187,Jose Calderon,4.5,Chris Bosh,22.4,False,False,tax
+2007-08,2005 CBA,UTA,Contender,3,12.0,0.15,4.8,1.168,Andrei Kirilenko,5.2,Andrei Kirilenko,24.7,True,False,tax
+2007-08,2005 CBA,WAS,Top-Heavy,1,4.0,0.3,5.8,1.173,Caron Butler,4.1,Antawn Jamison,29.4,False,True,tax
+2008-09,2005 CBA,ATL,Rebuilding,0,3.0,0.3,5.2,1.162,Mike Bibby,2.0,Mike Bibby,25.5,True,False,tax
+2008-09,2005 CBA,BOS,Contender,5,8.0,0.1,7.0,1.35,Kevin Garnett,5.7,Kevin Garnett,42.2,True,True,apron1
+2008-09,2005 CBA,CHA,Ascending,1,2.0,0.12,4.9,1.071,Gerald Wallace,3.5,Emeka Okafor,16.2,False,False,under
+2008-09,2005 CBA,CHI,Retooling,0,4.0,0.1,4.3,1.161,Ben Gordon,1.1,Brad Miller,19.4,False,False,tax
+2008-09,2005 CBA,CLE,Contender,1,4.0,0.2,5.8,1.556,LeBron James,13.2,Ben Wallace,24.7,False,False,apron2
+2008-09,2005 CBA,DAL,Retooling,2,1.0,0.27,7.9,1.62,Jason Kidd,3.6,Jason Kidd,36.4,True,True,apron2
+2008-09,2005 CBA,DEN,Retooling,1,12.0,0.17,7.2,1.195,Chauncey Billups,3.4,Kenyon Martin,24.6,False,False,tax
+2008-09,2005 CBA,DET,Retooling,0,4.0,0.17,7.3,1.217,Rasheed Wallace,2.0,Allen Iverson,35.5,False,True,tax
+2008-09,2005 CBA,GSW,Retooling,0,4.0,0.25,4.3,1.149,Andris Biedrins,1.3,Monta Ellis,18.8,False,False,tax
+2008-09,2005 CBA,HOU,Ascending,1,12.0,0.0,4.5,1.249,Yao Ming,3.1,Tracy McGrady,34.7,False,True,tax
+2008-09,2005 CBA,IND,Ascending,2,8.0,0.27,4.5,1.187,Danny Granger,4.8,Troy Murphy,17.3,False,False,tax
+2008-09,2005 CBA,LAC,Rebuilding,0,0.0,0.62,4.8,1.07,Marcus Camby,2.2,Zach Randolph,25.0,False,False,under
+2008-09,2005 CBA,LAL,Retooling,2,6.0,0.27,7.4,1.35,Kobe Bryant,5.9,Kobe Bryant,36.2,True,False,apron1
+2008-09,2005 CBA,MEM,Rebuilding,0,0.0,0.4,1.8,0.954,Marc Gasol,-0.1,Darko Milicic,12.0,False,False,under
+2008-09,2005 CBA,MIA,Top-Heavy,1,1.0,0.5,3.3,1.198,Dwyane Wade,10.6,Jermaine O'Neal,36.4,False,True,tax
+2008-09,2005 CBA,MIL,Rebuilding,0,6.0,0.31,3.9,1.216,Michael Redd,2.2,Michael Redd,26.9,True,False,tax
+2008-09,2005 CBA,MIN,Rebuilding,0,2.0,0.42,3.1,1.132,Al Jefferson,2.6,Al Jefferson,18.8,True,False,tax
+2008-09,2005 CBA,NJN,Rebuilding,0,3.0,0.36,4.9,1.068,Devin Harris,2.8,Vince Carter,25.1,False,False,under
+2008-09,2005 CBA,NOH,Retooling,1,-1.0,0.5,6.3,1.151,Chris Paul,11.0,Peja Stojakovic,21.4,False,False,tax
+2008-09,2005 CBA,NYK,Rebuilding,0,2.0,0.22,5.2,1.647,Nate Robinson,2.4,Larry Hughes,21.9,False,False,apron2
+2008-09,2005 CBA,OKC,Ascending,1,1.0,0.36,2.8,1.165,Kevin Durant,3.3,Nick Collison,10.8,False,False,tax
+2008-09,2005 CBA,ORL,Contender,3,13.0,0.0,6.8,1.187,Jameer Nelson,5.1,Rashard Lewis,28.0,False,False,tax
+2008-09,2005 CBA,PHI,Ascending,1,1.0,0.36,4.7,1.164,Andre Iguodala,3.2,Elton Brand,23.4,False,False,tax
+2008-09,2005 CBA,PHO,Aging,0,4.0,0.27,8.5,1.297,Steve Nash,2.4,Shaquille O'Neal,35.8,False,True,apron1
+2008-09,2005 CBA,POR,Contender,2,12.0,0.18,2.8,1.368,Brandon Roy,6.2,Joel Przybilla,10.8,False,False,apron1
+2008-09,2005 CBA,SAC,Rebuilding,0,2.0,0.42,4.1,1.179,Kevin Martin,0.5,Kevin Martin,14.9,True,False,tax
+2008-09,2005 CBA,SAS,Contender,3,6.0,0.18,8.0,1.159,Manu Ginobili,6.1,Tim Duncan,35.1,False,False,tax
+2008-09,2005 CBA,TOR,Rebuilding,0,0.0,0.38,4.4,1.252,Jose Calderon,2.8,Shawn Marion,30.4,False,True,apron1
+2008-09,2005 CBA,UTA,Ascending,1,8.0,0.17,4.4,1.122,Deron Williams,4.0,Andrei Kirilenko,25.7,False,False,tax
+2008-09,2005 CBA,WAS,Rebuilding,0,0.0,0.55,4.5,1.206,Antawn Jamison,1.6,Antawn Jamison,16.9,True,False,tax
+2009-10,2005 CBA,ATL,Retooling,1,5.0,0.3,6.0,1.142,Josh Smith,5.1,Joe Johnson,26.0,False,False,tax
+2009-10,2005 CBA,BOS,Contender,3,4.0,0.18,8.8,1.448,Rajon Rondo,3.6,Paul Pierce,34.3,False,True,apron2
+2009-10,2005 CBA,CHA,Retooling,0,7.0,0.09,6.7,1.19,Gerald Wallace,2.7,Tyson Chandler,20.5,False,False,tax
+2009-10,2005 CBA,CHI,Rebuilding,0,2.0,0.36,4.4,1.208,Derrick Rose,1.7,Brad Miller,21.2,False,False,tax
+2009-10,2005 CBA,CLE,Contender,1,5.0,0.17,6.6,1.445,LeBron James,11.8,Shaquille O'Neal,34.7,False,True,apron2
+2009-10,2005 CBA,DAL,Top-Heavy,2,0.0,0.18,9.8,1.541,Dirk Nowitzki,4.2,Dirk Nowitzki,34.3,True,True,apron2
+2009-10,2005 CBA,DEN,Contender,2,6.0,0.09,6.9,1.299,Chauncey Billups,3.7,Carmelo Anthony,27.4,False,True,apron1
+2009-10,2005 CBA,DET,Rebuilding,0,-2.0,0.46,5.0,1.043,Ben Wallace,1.9,Richard Hamilton,20.2,False,False,under
+2009-10,2005 CBA,GSW,Retooling,0,5.0,0.17,3.2,1.133,Stephen Curry,0.7,Monta Ellis,19.1,False,False,tax
+2009-10,2005 CBA,HOU,Retooling,0,8.0,0.18,4.0,1.194,Shane Battier,1.5,Kevin Martin,17.6,False,False,tax
+2009-10,2005 CBA,IND,Ascending,1,2.0,0.43,4.7,1.157,Danny Granger,3.1,Troy Murphy,19.2,False,False,tax
+2009-10,2005 CBA,LAC,Rebuilding,0,-1.0,0.4,5.6,1.068,Baron Davis,1.5,Baron Davis,21.1,True,False,under
+2009-10,2005 CBA,LAL,Contender,2,4.0,0.1,8.5,1.601,Pau Gasol,4.9,Kobe Bryant,39.9,False,True,apron2
+2009-10,2005 CBA,MEM,Rebuilding,0,5.0,0.38,2.7,0.993,Marc Gasol,2.8,Zach Randolph,27.7,False,True,under
+2009-10,2005 CBA,MIA,Contender,1,2.0,0.17,6.3,1.286,Dwyane Wade,9.2,Jermaine O'Neal,39.9,False,True,apron1
+2009-10,2005 CBA,MIL,Ascending,1,9.0,0.2,4.1,1.157,Andrew Bogut,3.1,Andrew Bogut,17.3,True,False,tax
+2009-10,2005 CBA,MIN,Rebuilding,0,-2.0,0.58,2.5,1.079,Kevin Love,1.5,Al Jefferson,20.8,False,False,under
+2009-10,2005 CBA,NJN,Rebuilding,0,-1.0,0.67,3.1,1.029,Brook Lopez,1.2,Devin Harris,14.6,False,False,under
+2009-10,2005 CBA,NOH,Ascending,1,1.0,0.3,5.4,1.216,Chris Paul,6.2,Chris Paul,23.4,True,False,tax
+2009-10,2005 CBA,NYK,Rebuilding,0,1.0,0.3,4.2,1.485,David Lee,2.5,Tracy McGrady,40.3,False,True,apron2
+2009-10,2005 CBA,OKC,Contender,1,9.0,0.09,2.9,1.013,Kevin Durant,7.1,Earl Watson,11.4,False,False,under
+2009-10,2005 CBA,ORL,Retooling,1,10.0,0.0,6.9,1.425,Dwight Howard,4.4,Rashard Lewis,32.7,False,True,apron2
+2009-10,2005 CBA,PHI,Rebuilding,0,0.0,0.46,4.8,1.124,Andre Iguodala,2.4,Elton Brand,25.8,False,True,tax
+2009-10,2005 CBA,PHO,Retooling,1,10.0,0.17,7.9,1.305,Steve Nash,4.3,Amar'e Stoudemire,28.4,False,True,apron1
+2009-10,2005 CBA,POR,Contender,4,17.0,0.08,6.0,0.987,Brandon Roy,4.7,Marcus Camby,13.3,False,False,under
+2009-10,2005 CBA,SAC,Retooling,0,6.0,0.25,2.5,1.17,Tyreke Evans,1.3,Larry Hughes,23.7,False,False,tax
+2009-10,2005 CBA,SAS,Contender,2,7.0,0.0,6.9,1.375,Manu Ginobili,6.7,Tim Duncan,38.4,False,False,apron2
+2009-10,2005 CBA,TOR,Ascending,1,4.0,0.2,4.2,1.175,Chris Bosh,3.6,Chris Bosh,27.4,True,False,tax
+2009-10,2005 CBA,UTA,Contender,3,7.0,0.0,4.8,1.246,Andrei Kirilenko,5.1,Andrei Kirilenko,28.5,True,False,tax
+2009-10,2005 CBA,WAS,Rebuilding,0,-4.0,0.62,5.5,1.273,Gilbert Arenas,1.7,Gilbert Arenas,28.1,True,True,apron1
+2010-11,2005 CBA,ATL,Retooling,1,1.0,0.27,6.3,1.231,Al Horford,3.6,Joe Johnson,28.1,False,True,tax
+2010-11,2005 CBA,BOS,Contender,3,4.0,0.11,8.7,1.414,Kevin Garnett,4.7,Kevin Garnett,32.4,True,True,apron2
+2010-11,2005 CBA,CHA,Rebuilding,0,4.0,0.38,5.0,1.146,Boris Diaw,0.6,Boris Diaw,15.5,True,False,tax
+2010-11,2005 CBA,CHI,Contender,1,12.0,0.0,5.3,0.94,Derrick Rose,6.8,Carlos Boozer,24.8,False,False,under
+2010-11,2005 CBA,CLE,Rebuilding,0,1.0,0.6,5.6,0.93,Baron Davis,1.9,Antawn Jamison,23.0,False,False,under
+2010-11,2005 CBA,DAL,Aging,1,6.0,0.0,10.6,1.471,Dirk Nowitzki,5.1,Dirk Nowitzki,29.8,True,False,apron2
+2010-11,2005 CBA,DEN,Contender,2,10.0,0.17,5.1,1.172,Nene,3.6,Kenyon Martin,28.5,False,True,tax
+2010-11,2005 CBA,DET,Retooling,0,4.0,0.17,6.3,1.129,Tracy McGrady,0.6,Richard Hamilton,21.5,False,False,tax
+2010-11,2005 CBA,GSW,Rebuilding,0,0.0,0.4,4.2,1.179,Stephen Curry,2.3,Monta Ellis,19.0,False,False,tax
+2010-11,2005 CBA,HOU,Ascending,1,11.0,0.18,3.9,1.246,Kevin Martin,3.4,Kevin Martin,19.1,True,False,tax
+2010-11,2005 CBA,IND,Retooling,0,9.0,0.21,3.4,1.121,Josh McRoberts,2.3,Danny Granger,18.9,False,False,tax
+2010-11,2005 CBA,LAC,Rebuilding,0,2.0,0.42,2.4,0.917,Blake Griffin,2.6,Chris Kaman,20.3,False,False,under
+2010-11,2005 CBA,LAL,Contender,4,5.0,0.11,9.9,1.575,Kobe Bryant,5.2,Kobe Bryant,42.7,True,True,apron2
+2010-11,2005 CBA,MEM,Ascending,1,8.0,0.25,4.5,1.21,Tony Allen,3.6,Zach Randolph,30.4,False,True,tax
+2010-11,2005 CBA,MIA,Contender,2,9.0,0.25,6.8,1.141,LeBron James,8.1,LeBron James,25.0,True,False,tax
+2010-11,2005 CBA,MIL,Retooling,0,9.0,0.15,5.2,1.19,Earl Boykins,2.4,Andrew Bogut,19.0,False,False,tax
+2010-11,2005 CBA,MIN,Ascending,1,2.0,0.5,3.0,0.921,Kevin Love,4.4,Michael Beasley,8.6,False,False,under
+2010-11,2005 CBA,NJN,Ascending,1,1.0,0.33,4.6,1.008,Deron Williams,3.0,Deron Williams,25.7,True,False,under
+2010-11,2005 CBA,NOH,Ascending,1,2.0,0.36,5.1,1.176,Chris Paul,7.1,Chris Paul,25.7,True,False,tax
+2010-11,2005 CBA,NYK,Retooling,0,5.0,0.2,5.3,1.155,Chauncey Billups,2.6,Carmelo Anthony,29.6,False,True,tax
+2010-11,2005 CBA,OKC,Ascending,2,7.0,0.27,3.4,0.963,Kevin Durant,4.9,Nick Collison,22.8,False,False,under
+2010-11,2005 CBA,ORL,Contender,2,3.0,0.2,6.9,1.564,Dwight Howard,5.3,Gilbert Arenas,30.6,False,True,apron2
+2010-11,2005 CBA,PHI,Top-Heavy,1,5.0,0.3,4.1,1.187,Andre Iguodala,3.2,Elton Brand,27.5,False,True,tax
+2010-11,2005 CBA,PHO,Retooling,1,3.0,0.18,8.0,1.137,Steve Nash,3.2,Vince Carter,29.8,False,True,tax
+2010-11,2005 CBA,POR,Retooling,0,7.0,0.0,5.5,1.285,LaMarcus Aldridge,2.1,Brandon Roy,23.3,False,False,apron1
+2010-11,2005 CBA,SAC,Rebuilding,0,6.0,0.42,3.0,0.78,Marcus Thornton,1.0,Samuel Dalembert,23.1,False,False,under
+2010-11,2005 CBA,SAS,Contender,2,7.0,0.09,7.0,1.198,Manu Ginobili,5.4,Tim Duncan,32.2,False,True,tax
+2010-11,2005 CBA,TOR,Retooling,0,6.0,0.21,3.2,1.206,Peja Stojakovic,2.1,Peja Stojakovic,25.7,True,False,tax
+2010-11,2005 CBA,UTA,Rebuilding,0,-2.0,0.55,5.7,1.307,Andrei Kirilenko,2.2,Andrei Kirilenko,30.7,True,True,apron1
+2010-11,2005 CBA,WAS,Rebuilding,0,0.0,0.43,5.1,1.005,JaVale McGee,-0.4,Rashard Lewis,33.7,False,True,under
+2011-12,2011 CBA,ATL,Retooling,1,8.0,0.25,6.8,1.269,Josh Smith,3.8,Joe Johnson,31.1,False,True,apron1
+2011-12,2011 CBA,BOS,Retooling,2,3.0,0.27,9.0,1.375,Kevin Garnett,4.3,Kevin Garnett,36.6,True,True,apron2
+2011-12,2011 CBA,CHA,Rebuilding,0,-4.0,0.75,2.6,0.998,Kemba Walker,-0.8,Corey Maggette,17.7,False,False,under
+2011-12,2011 CBA,CHI,Contender,2,11.0,0.0,5.2,1.198,Derrick Rose,6.4,Carlos Boozer,23.3,False,False,tax
+2011-12,2011 CBA,CLE,Top-Heavy,1,-2.0,0.5,4.4,1.118,Kyrie Irving,4.1,Antawn Jamison,26.0,False,True,tax
+2011-12,2011 CBA,DAL,Aging,1,3.0,0.11,11.4,1.283,Dirk Nowitzki,3.7,Dirk Nowitzki,32.9,True,True,apron1
+2011-12,2011 CBA,DEN,Retooling,1,11.0,0.09,5.9,1.009,Ty Lawson,3.2,Nene,22.4,False,False,under
+2011-12,2011 CBA,DET,Rebuilding,0,-1.0,0.42,4.8,1.222,Greg Monroe,2.9,Richard Hamilton,21.5,False,False,tax
+2011-12,2011 CBA,GSW,Ascending,1,3.0,0.25,4.0,1.061,Stephen Curry,4.3,David Lee,20.0,False,False,under
+2011-12,2011 CBA,HOU,Ascending,1,13.0,0.09,3.6,0.982,Kyle Lowry,4.1,Kevin Martin,19.8,False,False,under
+2011-12,2011 CBA,IND,Ascending,1,13.0,0.1,4.1,0.888,Paul George,3.4,Danny Granger,20.7,False,False,under
+2011-12,2011 CBA,LAC,Contender,2,5.0,0.22,6.1,1.16,Chris Paul,9.2,Chris Paul,28.2,True,False,tax
+2011-12,2011 CBA,LAL,Contender,2,1.0,0.2,10.3,1.521,Pau Gasol,3.4,Kobe Bryant,43.5,False,True,apron2
+2011-12,2011 CBA,MEM,Ascending,1,6.0,0.11,4.0,1.222,Marc Gasol,3.1,Zach Randolph,26.2,False,True,tax
+2011-12,2011 CBA,MIA,Contender,2,5.0,0.2,6.6,1.277,LeBron James,10.9,LeBron James,27.6,True,True,apron1
+2011-12,2011 CBA,MIL,Retooling,0,6.0,0.18,5.9,1.037,Brandon Jennings,2.7,Stephen Jackson,16.0,False,False,under
+2011-12,2011 CBA,MIN,Ascending,1,2.0,0.42,3.0,0.979,Kevin Love,5.2,Michael Beasley,10.8,False,False,under
+2011-12,2011 CBA,NJN,Rebuilding,0,2.0,0.54,4.9,1.125,Deron Williams,2.3,Deron Williams,28.2,True,False,tax
+2011-12,2011 CBA,NOH,Rebuilding,0,5.0,0.31,3.8,1.127,Gustavo Ayon,2.5,Chris Kaman,24.2,False,False,tax
+2011-12,2011 CBA,NYK,Contender,3,10.0,0.14,5.6,1.313,Steve Novak,4.1,Carmelo Anthony,31.9,False,True,apron1
+2011-12,2011 CBA,OKC,Ascending,3,9.0,0.27,4.3,1.025,Kevin Durant,7.0,Kevin Durant,26.7,True,False,under
+2011-12,2011 CBA,ORL,Contender,2,3.0,0.2,6.9,1.498,Dwight Howard,4.3,Dwight Howard,31.2,True,True,apron2
+2011-12,2011 CBA,PHI,Contender,2,9.0,0.1,4.5,1.149,Andre Iguodala,4.0,Elton Brand,29.4,False,True,tax
+2011-12,2011 CBA,PHO,Retooling,1,6.0,0.36,7.9,1.143,Steve Nash,3.4,Steve Nash,20.1,True,False,tax
+2011-12,2011 CBA,POR,Retooling,1,6.0,0.22,6.5,1.354,LaMarcus Aldridge,3.0,LaMarcus Aldridge,21.3,True,False,apron1
+2011-12,2011 CBA,SAC,Rebuilding,0,0.0,0.5,2.6,0.843,Marcus Thornton,1.1,John Salmons,14.6,False,False,under
+2011-12,2011 CBA,SAS,Contender,4,13.0,0.09,5.8,1.27,Manu Ginobili,6.9,Tim Duncan,36.5,False,True,apron1
+2011-12,2011 CBA,TOR,Retooling,0,5.0,0.18,4.2,0.949,Jose Calderon,1.7,Jose Calderon,16.8,True,False,under
+2011-12,2011 CBA,UTA,Ascending,2,5.0,0.27,4.9,0.981,Paul Millsap,3.9,Al Jefferson,24.1,False,False,under
+2011-12,2011 CBA,WAS,Rebuilding,0,0.0,0.5,1.4,0.954,John Wall,0.7,Rashard Lewis,36.4,False,True,under
+2012-13,2011 CBA,ATL,Rebuilding,0,6.0,0.31,6.7,1.15,Al Horford,1.9,Josh Smith,22.7,False,False,tax
+2012-13,2011 CBA,BOS,Aging,1,6.0,0.09,8.2,1.258,Paul Pierce,3.6,Paul Pierce,28.9,True,False,apron1
+2012-13,2011 CBA,BRK,Top-Heavy,2,1.0,0.3,8.0,1.452,Deron Williams,3.8,Joe Johnson,34.0,False,True,apron2
+2012-13,2011 CBA,CHA,Rebuilding,0,-3.0,0.64,2.6,0.99,Kemba Walker,1.4,Ben Gordon,21.4,False,False,under
+2012-13,2011 CBA,CHI,Top-Heavy,1,5.0,0.3,6.6,1.303,Joakim Noah,3.4,Carlos Boozer,25.8,False,True,apron1
+2012-13,2011 CBA,CLE,Ascending,2,5.0,0.43,2.5,1.179,Kyrie Irving,3.7,Anderson Varejao,14.4,False,False,tax
+2012-13,2011 CBA,DAL,Top-Heavy,2,1.0,0.42,8.7,1.161,Vince Carter,3.1,Dirk Nowitzki,36.0,False,True,tax
+2012-13,2011 CBA,DEN,Retooling,0,10.0,0.0,5.3,1.181,Danilo Gallinari,2.8,Andre Iguodala,25.8,False,False,tax
+2012-13,2011 CBA,DET,Ascending,1,5.0,0.3,3.5,1.086,Jose Calderon,3.1,Jose Calderon,19.0,True,False,under
+2012-13,2011 CBA,GSW,Ascending,1,5.0,0.2,3.5,1.201,Stephen Curry,5.4,Andrew Bogut,22.4,False,False,tax
+2012-13,2011 CBA,HOU,Contender,2,12.0,0.17,3.1,0.988,James Harden,5.6,Jeremy Lin,14.4,False,False,under
+2012-13,2011 CBA,IND,Contender,3,8.0,0.18,4.1,1.149,David West,4.0,Roy Hibbert,23.6,False,False,tax
+2012-13,2011 CBA,LAC,Contender,3,9.0,0.09,7.4,1.281,Chris Paul,8.8,Chris Paul,30.6,True,False,apron1
+2012-13,2011 CBA,LAL,Top-Heavy,1,0.0,0.18,10.9,1.731,Kobe Bryant,4.6,Kobe Bryant,48.0,True,True,apron2
+2012-13,2011 CBA,MEM,Contender,2,8.0,0.1,6.1,1.085,Marc Gasol,5.2,Zach Randolph,28.4,False,True,under
+2012-13,2011 CBA,MIA,Top-Heavy,2,-2.0,0.25,8.9,1.405,LeBron James,11.7,LeBron James,30.2,True,True,apron2
+2012-13,2011 CBA,MIL,Retooling,0,7.0,0.23,5.2,1.076,Ersan Ilyasova,2.0,Monta Ellis,19.0,False,False,under
+2012-13,2011 CBA,MIN,Ascending,1,8.0,0.08,4.6,1.189,Andrei Kirilenko,3.5,Kevin Love,23.6,False,False,tax
+2012-13,2011 CBA,NOH,Rebuilding,0,5.0,0.36,2.6,1.101,Anthony Davis,2.5,Rashard Lewis,23.6,False,False,tax
+2012-13,2011 CBA,NYK,Contender,2,7.0,0.0,8.0,1.343,Carmelo Anthony,4.3,Amar'e Stoudemire,34.4,False,True,apron1
+2012-13,2011 CBA,OKC,Contender,2,11.0,0.09,5.6,1.169,Kevin Durant,9.3,Kevin Durant,28.7,True,False,tax
+2012-13,2011 CBA,ORL,Rebuilding,0,3.0,0.42,3.2,1.501,Nikola Vucevic,-0.5,Jameer Nelson,14.8,False,False,apron2
+2012-13,2011 CBA,PHI,Rebuilding,0,1.0,0.38,5.0,1.448,Dorell Wright,2.6,Elton Brand,27.7,False,True,apron2
+2012-13,2011 CBA,PHO,Retooling,0,3.0,0.25,3.6,1.048,Goran Dragic,1.4,Goran Dragic,12.9,True,False,under
+2012-13,2011 CBA,POR,Rebuilding,0,4.0,0.55,2.7,1.271,Nicolas Batum,2.8,LaMarcus Aldridge,23.3,False,False,apron1
+2012-13,2011 CBA,SAC,Rebuilding,0,5.0,0.33,3.9,0.936,Tyreke Evans,1.8,John Salmons,13.9,False,False,under
+2012-13,2011 CBA,SAS,Contender,4,16.0,0.08,7.1,1.202,Tim Duncan,5.3,Manu Ginobili,24.3,False,False,tax
+2012-13,2011 CBA,TOR,Retooling,0,3.0,0.25,4.1,1.154,Kyle Lowry,2.9,Rudy Gay,28.4,False,True,tax
+2012-13,2011 CBA,UTA,Rebuilding,0,5.0,0.3,5.1,1.115,Paul Millsap,2.7,Al Jefferson,25.8,False,False,tax
+2012-13,2011 CBA,WAS,Retooling,1,11.0,0.35,5.7,1.143,John Wall,3.9,Emeka Okafor,23.2,False,False,tax
+2013-14,2011 CBA,ATL,Retooling,1,7.0,0.1,6.2,0.942,Al Horford,3.0,Al Horford,20.4,True,False,under
+2013-14,2011 CBA,BOS,Rebuilding,0,1.0,0.0,5.1,1.087,Kris Humphries,0.9,Kris Humphries,20.4,True,False,under
+2013-14,2011 CBA,BRK,Top-Heavy,1,-1.0,0.23,8.6,1.749,Brook Lopez,3.7,Joe Johnson,36.6,False,True,apron2
+2013-14,2011 CBA,CHA,Retooling,0,8.0,0.18,4.3,1.036,Al Jefferson,2.7,Al Jefferson,23.0,True,False,under
+2013-14,2011 CBA,CHI,Top-Heavy,1,2.0,0.3,7.1,1.45,Joakim Noah,5.3,Carlos Boozer,26.1,False,True,apron2
+2013-14,2011 CBA,CLE,Retooling,1,0.0,0.6,4.2,0.811,Kyrie Irving,3.4,Anderson Varejao,15.4,False,False,under
+2013-14,2011 CBA,DAL,Contender,2,8.0,0.0,10.0,1.159,Dirk Nowitzki,5.0,Dirk Nowitzki,38.7,True,False,tax
+2013-14,2011 CBA,DEN,Retooling,0,9.0,0.23,4.0,1.147,Ty Lawson,2.3,Ty Lawson,18.4,True,False,tax
+2013-14,2011 CBA,DET,Rebuilding,0,3.0,0.33,3.7,1.017,Andre Drummond,1.4,Josh Smith,23.0,False,False,under
+2013-14,2011 CBA,GSW,Contender,2,10.0,0.18,4.4,1.138,Stephen Curry,7.4,Andrew Bogut,23.9,False,False,tax
+2013-14,2011 CBA,HOU,Ascending,1,9.0,0.09,3.9,1.09,James Harden,5.6,Dwight Howard,35.0,False,True,under
+2013-14,2011 CBA,IND,Ascending,1,6.0,0.12,5.2,0.938,Paul George,4.9,Roy Hibbert,24.3,False,False,under
+2013-14,2011 CBA,LAC,Contender,2,5.0,0.11,6.9,1.246,Chris Paul,8.6,Chris Paul,31.8,True,False,tax
+2013-14,2011 CBA,LAL,Retooling,0,3.0,0.1,5.3,1.316,Pau Gasol,1.2,Pau Gasol,32.9,True,True,apron1
+2013-14,2011 CBA,MEM,Contender,2,2.0,0.18,7.3,1.267,Mike Conley,3.8,Zach Randolph,30.3,False,True,apron1
+2013-14,2011 CBA,MIA,Contender,1,1.0,0.18,9.8,1.401,LeBron James,8.8,LeBron James,32.5,True,True,apron2
+2013-14,2011 CBA,MIL,Rebuilding,0,-2.0,0.62,3.1,0.847,Brandon Knight,-0.5,O.J. Mayo,13.6,False,False,under
+2013-14,2011 CBA,MIN,Contender,1,4.0,0.25,4.5,1.15,Kevin Love,8.9,Kevin Love,25.0,True,False,tax
+2013-14,2011 CBA,NOP,Ascending,1,7.0,0.23,2.9,1.069,Anthony Davis,4.8,Eric Gordon,24.3,False,False,under
+2013-14,2011 CBA,NYK,Retooling,1,2.0,0.09,7.0,1.515,Carmelo Anthony,5.0,Carmelo Anthony,38.2,True,True,apron2
+2013-14,2011 CBA,OKC,Contender,2,8.0,0.18,6.2,1.213,Kevin Durant,10.2,Kevin Durant,30.4,True,False,tax
+2013-14,2011 CBA,ORL,Rebuilding,0,4.0,0.33,3.4,1.375,Nikola Vucevic,0.1,Jameer Nelson,14.7,False,False,apron2
+2013-14,2011 CBA,PHI,Rebuilding,0,-1.0,0.43,3.8,1.005,Spencer Hawes,0.6,Danny Granger,23.9,False,False,under
+2013-14,2011 CBA,PHO,Contender,2,14.0,0.17,4.0,1.098,Goran Dragic,3.9,Caron Butler,13.6,False,False,under
+2013-14,2011 CBA,POR,Contender,2,7.0,0.22,4.8,1.368,Nicolas Batum,3.4,LaMarcus Aldridge,24.1,False,False,apron1
+2013-14,2011 CBA,SAC,Contender,2,6.0,0.21,4.3,1.342,DeMarcus Cousins,5.2,Rudy Gay,30.5,False,True,apron1
+2013-14,2011 CBA,SAS,Contender,5,18.0,0.08,8.0,1.085,Kawhi Leonard,5.1,Tony Parker,21.3,False,False,under
+2013-14,2011 CBA,TOR,Ascending,1,8.0,0.0,4.3,0.905,Kyle Lowry,4.7,DeMar DeRozan,16.2,False,False,under
+2013-14,2011 CBA,UTA,Rebuilding,0,3.0,0.33,4.1,0.937,Gordon Hayward,0.8,Richard Jefferson,18.8,False,False,under
+2013-14,2011 CBA,WAS,Retooling,0,5.0,0.27,5.4,1.1,John Wall,2.7,Nene,22.2,False,False,tax
+2014-15,2011 CBA,ATL,Contender,2,13.0,0.17,5.5,0.925,Al Horford,4.1,Al Horford,19.0,True,False,under
+2014-15,2011 CBA,BOS,Ascending,1,12.0,0.17,3.2,0.969,Isaiah Thomas,3.2,Isaiah Thomas,11.5,True,False,under
+2014-15,2011 CBA,BRK,Rebuilding,0,-1.0,0.17,6.6,1.457,Brook Lopez,1.2,Joe Johnson,36.8,False,True,apron2
+2014-15,2011 CBA,CHI,Contender,2,8.0,0.08,7.8,1.288,Jimmy Butler,4.6,Derrick Rose,29.9,False,True,apron1
+2014-15,2011 CBA,CHO,Retooling,0,3.0,0.25,5.6,1.204,Kemba Walker,2.3,Al Jefferson,21.7,False,False,tax
+2014-15,2011 CBA,CLE,Contender,2,4.0,0.23,5.8,1.301,LeBron James,7.1,LeBron James,32.7,True,False,apron1
+2014-15,2011 CBA,DAL,Aging,0,7.0,0.0,9.4,1.331,Tyson Chandler,2.6,Chandler Parsons,23.3,False,False,apron1
+2014-15,2011 CBA,DEN,Retooling,0,5.0,0.27,5.5,0.892,Danilo Gallinari,2.4,Ty Lawson,18.4,False,False,under
+2014-15,2011 CBA,DET,Ascending,1,9.0,0.0,5.0,1.058,Brandon Jennings,3.3,Josh Smith,22.2,False,False,under
+2014-15,2011 CBA,GSW,Contender,3,15.0,0.0,5.6,1.167,Stephen Curry,9.9,David Lee,23.8,False,False,tax
+2014-15,2011 CBA,HOU,Contender,1,5.0,0.18,5.9,1.384,James Harden,8.8,Dwight Howard,34.0,False,True,apron2
+2014-15,2011 CBA,IND,Retooling,1,8.0,0.23,6.5,1.192,George Hill,5.3,Roy Hibbert,23.6,False,False,tax
+2014-15,2011 CBA,LAC,Top-Heavy,2,3.0,0.33,7.6,1.283,Chris Paul,8.0,Chris Paul,31.8,True,False,apron1
+2014-15,2011 CBA,LAL,Rebuilding,0,0.0,0.5,5.6,1.124,Ed Davis,1.5,Kobe Bryant,37.3,False,True,tax
+2014-15,2011 CBA,MEM,Aging,1,8.0,0.09,8.4,1.195,Marc Gasol,5.1,Zach Randolph,26.2,False,True,tax
+2014-15,2011 CBA,MIA,Top-Heavy,1,5.0,0.36,7.1,1.306,Hassan Whiteside,4.1,Chris Bosh,32.7,False,True,apron1
+2014-15,2011 CBA,MIL,Retooling,0,11.0,0.07,4.9,0.974,Khris Middleton,1.6,Larry Sanders,17.4,False,False,under
+2014-15,2011 CBA,MIN,Rebuilding,0,1.0,0.47,3.4,1.026,Kevin Garnett,0.7,Nikola Pekovic,19.2,False,False,under
+2014-15,2011 CBA,NOP,Ascending,1,5.0,0.33,4.4,1.1,Anthony Davis,8.9,Eric Gordon,23.6,False,False,tax
+2014-15,2011 CBA,NYK,Top-Heavy,1,-3.0,0.69,4.7,1.316,Carmelo Anthony,3.0,Amar'e Stoudemire,37.1,False,True,apron1
+2014-15,2011 CBA,OKC,Contender,2,8.0,0.23,3.7,1.249,Kevin Durant,10.0,Kevin Durant,30.1,True,False,tax
+2014-15,2011 CBA,ORL,Rebuilding,0,4.0,0.5,3.3,0.846,Nikola Vucevic,0.9,Channing Frye,13.0,False,False,under
+2014-15,2011 CBA,PHI,Rebuilding,0,4.0,0.5,1.5,0.895,Robert Covington,0.7,Luc Mbah a Moute,7.0,False,False,under
+2014-15,2011 CBA,PHO,Ascending,1,10.0,0.23,3.7,1.055,Brandan Wright,3.7,Eric Bledsoe,19.3,False,False,under
+2014-15,2011 CBA,POR,Contender,2,13.0,0.14,6.2,1.462,Damian Lillard,4.7,LaMarcus Aldridge,25.4,False,False,apron2
+2014-15,2011 CBA,SAC,Top-Heavy,1,1.0,0.54,4.3,1.168,DeMarcus Cousins,4.3,Rudy Gay,30.6,False,True,tax
+2014-15,2011 CBA,SAS,Contender,3,15.0,0.0,8.6,1.104,Kawhi Leonard,5.9,Tony Parker,19.8,False,False,tax
+2014-15,2011 CBA,TOR,Ascending,1,9.0,0.0,5.4,1.198,Kyle Lowry,3.0,Kyle Lowry,19.0,True,False,tax
+2014-15,2011 CBA,UTA,Contender,2,7.0,0.25,2.6,0.937,Rudy Gobert,4.2,Gordon Hayward,23.4,False,False,under
+2014-15,2011 CBA,WAS,Retooling,1,4.0,0.17,7.3,1.318,John Wall,3.6,John Wall,23.4,True,False,apron1
+2015-16,2011 CBA,ATL,Contender,2,9.0,0.08,6.8,1.021,Paul Millsap,4.2,Paul Millsap,27.1,True,False,under
+2015-16,2011 CBA,BOS,Ascending,1,10.0,0.09,4.3,1.103,Isaiah Thomas,4.3,David Lee,22.1,False,False,tax
+2015-16,2011 CBA,BRK,Rebuilding,0,-1.0,0.43,7.2,1.198,Brook Lopez,1.3,Joe Johnson,35.6,False,True,tax
+2015-16,2011 CBA,CHI,Top-Heavy,2,2.0,0.54,5.3,1.22,Pau Gasol,4.9,Derrick Rose,28.7,False,True,tax
+2015-16,2011 CBA,CHO,Ascending,1,6.0,0.0,5.5,1.109,Kemba Walker,4.0,Al Jefferson,19.8,False,False,tax
+2015-16,2011 CBA,CLE,Contender,2,6.0,0.0,7.3,1.514,LeBron James,9.0,LeBron James,32.8,True,False,apron2
+2015-16,2011 CBA,DAL,Aging,0,6.0,0.08,9.4,1.058,Dirk Nowitzki,2.5,Wesley Matthews,23.4,False,False,under
+2015-16,2011 CBA,DEN,Ascending,1,9.0,0.38,2.9,1.037,Nikola Jokic,3.9,Danilo Gallinari,20.0,False,False,under
+2015-16,2011 CBA,DET,Rebuilding,0,5.0,0.3,3.8,1.095,Reggie Jackson,2.7,Tobias Harris,22.9,False,False,under
+2015-16,2011 CBA,GSW,Contender,2,9.0,0.08,6.5,1.339,Stephen Curry,11.9,Klay Thompson,22.1,False,False,apron1
+2015-16,2011 CBA,HOU,Top-Heavy,1,1.0,0.42,7.6,1.288,James Harden,6.6,Dwight Howard,31.9,False,True,apron1
+2015-16,2011 CBA,IND,Retooling,1,9.0,0.07,6.4,1.018,Paul George,4.9,Paul George,24.5,True,False,under
+2015-16,2011 CBA,LAC,Contender,2,7.0,0.25,8.8,1.366,Chris Paul,7.9,Chris Paul,30.7,True,False,apron1
+2015-16,2011 CBA,LAL,Rebuilding,0,-2.0,0.58,5.7,1.035,Lou Williams,1.3,Kobe Bryant,35.7,False,True,under
+2015-16,2011 CBA,MEM,Retooling,1,2.0,0.2,7.9,1.189,Mike Conley,3.0,Marc Gasol,28.1,False,True,tax
+2015-16,2011 CBA,MIA,Contender,2,2.0,0.23,8.0,1.226,Hassan Whiteside,4.1,Chris Bosh,31.7,False,True,tax
+2015-16,2011 CBA,MIL,Rebuilding,0,8.0,0.33,3.2,1.014,Giannis Antetokounmpo,2.1,Greg Monroe,23.4,False,False,under
+2015-16,2011 CBA,MIN,Rebuilding,0,5.0,0.36,3.0,1.035,Karl-Anthony Towns,2.2,Ricky Rubio,17.7,False,False,under
+2015-16,2011 CBA,NOP,Retooling,1,2.0,0.5,5.6,1.205,Anthony Davis,3.9,Eric Gordon,22.2,False,False,tax
+2015-16,2011 CBA,NYK,Top-Heavy,1,2.0,0.33,5.7,1.076,Carmelo Anthony,3.3,Carmelo Anthony,32.7,True,True,under
+2015-16,2011 CBA,OKC,Top-Heavy,2,5.0,0.33,5.2,1.352,Kevin Durant,9.9,Kevin Durant,28.8,True,False,apron1
+2015-16,2011 CBA,ORL,Rebuilding,0,3.0,0.31,3.1,0.905,Nikola Vucevic,1.9,Nikola Vucevic,16.1,True,False,under
+2015-16,2011 CBA,PHI,Rebuilding,0,6.0,0.42,1.7,0.909,Carl Landry,1.2,Carl Landry,9.3,True,False,under
+2015-16,2011 CBA,PHO,Ascending,1,3.0,0.23,4.5,0.996,Eric Bledsoe,3.3,Eric Bledsoe,18.7,True,False,under
+2015-16,2011 CBA,POR,Ascending,1,12.0,0.09,3.3,0.871,Damian Lillard,4.4,Al-Farouq Aminu,10.7,False,False,under
+2015-16,2011 CBA,SAC,Retooling,1,6.0,0.31,6.7,1.026,DeMarcus Cousins,3.3,DeMarcus Cousins,21.0,True,False,under
+2015-16,2011 CBA,SAS,Contender,4,17.0,0.15,8.9,1.248,Kawhi Leonard,9.1,LaMarcus Aldridge,27.9,False,False,tax
+2015-16,2011 CBA,TOR,Retooling,1,10.0,0.0,5.6,1.028,Kyle Lowry,5.8,DeMarre Carroll,19.3,False,False,under
+2015-16,2011 CBA,UTA,Ascending,1,17.0,0.0,2.6,0.925,Derrick Favors,3.3,Gordon Hayward,22.0,False,False,under
+2015-16,2011 CBA,WAS,Ascending,1,5.0,0.25,5.4,1.203,John Wall,3.5,John Wall,22.6,True,False,tax
+2016-17,2011 CBA,ATL,Retooling,0,10.0,0.15,6.2,1.02,Paul Millsap,2.1,Dwight Howard,24.6,False,False,under
+2016-17,2011 CBA,BOS,Ascending,2,6.0,0.33,4.8,0.993,Isaiah Thomas,6.7,Al Horford,28.2,False,False,under
+2016-17,2011 CBA,BRK,Rebuilding,0,7.0,0.44,4.6,0.893,Brook Lopez,2.3,Brook Lopez,22.5,True,False,under
+2016-17,2011 CBA,CHI,Retooling,1,7.0,0.5,5.7,0.983,Jimmy Butler,7.3,Dwyane Wade,24.6,False,False,under
+2016-17,2011 CBA,CHO,Retooling,1,5.0,0.11,6.0,0.958,Kemba Walker,4.1,Nicolas Batum,22.2,False,False,under
+2016-17,2011 CBA,CLE,Top-Heavy,2,-2.0,0.42,9.2,1.352,LeBron James,7.6,LeBron James,32.9,True,False,apron1
+2016-17,2011 CBA,DAL,Retooling,0,8.0,0.2,6.0,1.105,Nerlens Noel,2.4,Dirk Nowitzki,26.6,False,True,tax
+2016-17,2011 CBA,DEN,Contender,1,14.0,0.15,4.5,0.877,Nikola Jokic,7.3,Danilo Gallinari,16.0,False,False,under
+2016-17,2011 CBA,DET,Retooling,0,3.0,0.2,4.3,1.157,Tobias Harris,1.6,Andre Drummond,23.5,False,False,tax
+2016-17,2011 CBA,GSW,Contender,3,14.0,0.17,8.2,1.081,Kevin Durant,8.9,Kevin Durant,28.2,True,False,under
+2016-17,2011 CBA,HOU,Contender,2,11.0,0.09,7.7,0.961,James Harden,8.7,James Harden,28.2,True,False,under
+2016-17,2011 CBA,IND,Retooling,1,7.0,0.33,7.0,0.999,Paul George,3.1,Paul George,19.4,True,False,under
+2016-17,2011 CBA,LAC,Contender,3,9.0,0.18,9.1,1.235,Chris Paul,8.7,Chris Paul,24.3,True,False,tax
+2016-17,2011 CBA,LAL,Rebuilding,0,-5.0,0.64,4.0,1.012,Larry Nance Jr.,0.6,Luol Deng,19.1,False,False,under
+2016-17,2011 CBA,MEM,Retooling,2,6.0,0.33,8.1,1.181,Mike Conley,6.8,Mike Conley,28.2,True,False,tax
+2016-17,2011 CBA,MIA,Retooling,0,9.0,0.17,4.3,1.082,James Johnson,2.8,Hassan Whiteside,23.5,False,False,under
+2016-17,2011 CBA,MIL,Contender,1,9.0,0.14,4.2,1.131,Giannis Antetokounmpo,7.3,Greg Monroe,18.2,False,False,tax
+2016-17,2011 CBA,MIN,Ascending,1,9.0,0.33,2.6,0.867,Karl-Anthony Towns,4.7,Ricky Rubio,14.4,False,False,under
+2016-17,2011 CBA,NOP,Ascending,2,6.0,0.45,4.7,1.08,DeMarcus Cousins,6.8,Anthony Davis,23.5,False,False,under
+2016-17,2011 CBA,NYK,Rebuilding,0,2.0,0.25,5.7,1.1,Kyle O'Quinn,1.9,Carmelo Anthony,26.1,False,True,tax
+2016-17,2011 CBA,OKC,Ascending,1,4.0,0.27,4.0,0.97,Russell Westbrook,11.1,Russell Westbrook,28.2,True,False,under
+2016-17,2011 CBA,ORL,Rebuilding,0,-3.0,0.45,4.7,1.106,Nikola Vucevic,1.4,Evan Fournier,18.1,False,False,tax
+2016-17,2011 CBA,PHI,Ascending,1,4.0,0.62,2.1,0.91,Joel Embiid,4.5,Andrew Bogut,11.7,False,False,under
+2016-17,2011 CBA,PHO,Ascending,1,5.0,0.5,4.1,0.904,Eric Bledsoe,3.6,Eric Bledsoe,14.9,True,False,under
+2016-17,2011 CBA,POR,Ascending,1,1.0,0.36,3.8,1.188,Damian Lillard,5.0,Damian Lillard,25.8,True,False,tax
+2016-17,2011 CBA,SAC,Rebuilding,0,2.0,0.33,6.5,1.02,Rudy Gay,1.9,Rudy Gay,14.2,True,False,under
+2016-17,2011 CBA,SAS,Contender,2,13.0,0.17,8.3,1.154,Kawhi Leonard,9.4,LaMarcus Aldridge,21.9,False,False,tax
+2016-17,2011 CBA,TOR,Contender,2,9.0,0.17,6.0,1.154,Kyle Lowry,6.1,DeMar DeRozan,28.2,False,False,tax
+2016-17,2011 CBA,UTA,Retooling,3,9.0,0.42,5.9,0.856,Gordon Hayward,5.0,Gordon Hayward,17.1,True,False,under
+2016-17,2011 CBA,WAS,Ascending,3,2.0,0.42,5.0,1.087,John Wall,4.7,Bradley Beal,23.5,False,False,under
+2017-18,2017 CBA,ATL,Rebuilding,0,2.0,0.38,5.6,1.006,Kent Bazemore,0.6,Kent Bazemore,17.1,True,False,under
+2017-18,2017 CBA,BOS,Contender,2,11.0,0.23,3.7,1.161,Kyrie Irving,7.3,Al Horford,28.0,False,False,tax
+2017-18,2017 CBA,BRK,Retooling,0,9.0,0.25,3.8,0.968,Spencer Dinwiddie,0.6,Allen Crabbe,19.5,False,False,under
+2017-18,2017 CBA,CHI,Rebuilding,0,6.0,0.38,4.6,0.91,Bobby Portis,0.8,Dwyane Wade,15.7,False,False,under
+2017-18,2017 CBA,CHO,Retooling,1,4.0,0.33,6.8,1.183,Kemba Walker,4.0,Dwight Howard,23.7,False,False,tax
+2017-18,2017 CBA,CLE,Contender,2,5.0,0.25,9.1,1.392,LeBron James,8.7,LeBron James,33.6,True,False,apron2
+2017-18,2017 CBA,DAL,Retooling,0,7.0,0.2,5.6,0.869,Dirk Nowitzki,2.3,Harrison Barnes,23.3,False,False,under
+2017-18,2017 CBA,DEN,Top-Heavy,1,9.0,0.33,5.0,1.08,Nikola Jokic,6.9,Paul Millsap,31.6,False,True,under
+2017-18,2017 CBA,DET,Contender,2,7.0,0.17,4.9,1.2,Blake Griffin,3.4,Blake Griffin,30.0,True,True,tax
+2017-18,2017 CBA,GSW,Contender,3,12.0,0.2,9.3,1.366,Stephen Curry,7.7,Stephen Curry,35.0,True,False,apron1
+2017-18,2017 CBA,HOU,Contender,3,11.0,0.17,9.1,1.194,James Harden,9.9,James Harden,28.6,True,False,tax
+2017-18,2017 CBA,IND,Ascending,1,8.0,0.1,5.4,0.945,Victor Oladipo,5.8,Victor Oladipo,21.2,True,False,under
+2017-18,2017 CBA,LAC,Retooling,1,3.0,0.47,6.3,1.203,Montrezl Harrell,3.3,DeAndre Jordan,22.8,False,False,tax
+2017-18,2017 CBA,LAL,Retooling,0,4.0,0.25,3.2,1.032,Lonzo Ball,1.0,Brook Lopez,22.8,False,False,under
+2017-18,2017 CBA,MEM,Ascending,1,5.0,0.54,4.2,1.117,Tyreke Evans,4.5,Chandler Parsons,23.3,False,False,tax
+2017-18,2017 CBA,MIA,Retooling,0,7.0,0.17,5.5,1.306,Hassan Whiteside,2.6,Hassan Whiteside,24.0,True,False,apron1
+2017-18,2017 CBA,MIL,Ascending,1,6.0,0.43,5.0,1.164,Giannis Antetokounmpo,6.2,Giannis Antetokounmpo,22.7,True,False,tax
+2017-18,2017 CBA,MIN,Contender,2,6.0,0.22,5.7,1.061,Jimmy Butler,5.8,Jimmy Butler,19.5,True,False,under
+2017-18,2017 CBA,NOP,Contender,2,8.0,0.17,5.8,1.2,Anthony Davis,6.7,Jrue Holiday,25.9,False,True,tax
+2017-18,2017 CBA,NYK,Retooling,1,8.0,0.36,6.0,1.054,Kyle O'Quinn,3.1,Enes Kanter,20.8,False,False,under
+2017-18,2017 CBA,OKC,Contender,1,3.0,0.17,7.7,1.35,Russell Westbrook,6.3,Russell Westbrook,28.8,True,True,apron1
+2017-18,2017 CBA,ORL,Rebuilding,0,2.0,0.36,4.4,0.964,Nikola Vucevic,2.7,Evan Fournier,17.2,False,False,under
+2017-18,2017 CBA,PHI,Contender,2,11.0,0.14,5.0,1.011,Ben Simmons,4.5,J.J. Redick,23.2,False,False,under
+2017-18,2017 CBA,PHO,Rebuilding,0,6.0,0.46,2.1,0.934,Greg Monroe,2.2,Greg Monroe,16.5,True,False,under
+2017-18,2017 CBA,POR,Contender,1,6.0,0.2,4.8,1.204,Damian Lillard,7.2,Damian Lillard,26.4,True,False,tax
+2017-18,2017 CBA,SAC,Rebuilding,0,2.0,0.5,4.4,0.966,Buddy Hield,1.0,Zach Randolph,12.4,False,False,under
+2017-18,2017 CBA,SAS,Contender,2,11.0,0.23,8.1,1.172,LaMarcus Aldridge,3.9,LaMarcus Aldridge,21.7,True,False,tax
+2017-18,2017 CBA,TOR,Contender,2,13.0,0.09,4.9,1.176,Kyle Lowry,5.2,Kyle Lowry,29.0,True,False,tax
+2017-18,2017 CBA,UTA,Contender,2,14.0,0.09,4.1,1.071,Rudy Gobert,3.4,Rudy Gobert,22.2,True,False,under
+2017-18,2017 CBA,WAS,Contender,2,6.0,0.09,5.2,1.252,Otto Porter,3.5,Otto Porter,25.0,True,False,apron1
+2018-19,2017 CBA,ATL,Rebuilding,0,4.0,0.42,2.9,1.051,John Collins,0.9,Kent Bazemore,17.8,False,False,under
+2018-19,2017 CBA,BOS,Contender,2,4.0,0.18,5.1,1.232,Kyrie Irving,7.2,Gordon Hayward,30.6,False,True,tax
+2018-19,2017 CBA,BRK,Ascending,1,10.0,0.29,4.5,1.161,D'Angelo Russell,3.4,Allen Crabbe,18.2,False,False,tax
+2018-19,2017 CBA,CHI,Rebuilding,0,2.0,0.5,3.0,1.108,Otto Porter,0.9,Otto Porter,25.5,True,True,tax
+2018-19,2017 CBA,CHO,Retooling,1,4.0,0.47,6.7,1.201,Kemba Walker,4.2,Nicolas Batum,23.6,False,False,tax
+2018-19,2017 CBA,CLE,Rebuilding,0,1.0,0.58,2.6,1.223,Larry Nance,2.4,Kevin Love,23.7,False,False,tax
+2018-19,2017 CBA,DAL,Ascending,1,11.0,0.18,3.0,0.867,Luka DonÄiÄ,3.9,Tim Hardaway,17.0,False,False,under
+2018-19,2017 CBA,DEN,Contender,1,10.0,0.09,3.6,1.152,Nikola JokiÄ,9.1,Paul Millsap,28.7,False,True,tax
+2018-19,2017 CBA,DET,Ascending,1,5.0,0.25,5.4,1.229,Blake Griffin,5.1,Blake Griffin,31.5,True,False,tax
+2018-19,2017 CBA,GSW,Contender,3,6.0,0.17,7.5,1.435,Stephen Curry,6.6,Stephen Curry,36.8,True,False,apron2
+2018-19,2017 CBA,HOU,Contender,3,3.0,0.17,7.9,1.225,James Harden,11.0,Chris Paul,35.0,False,True,tax
+2018-19,2017 CBA,IND,Retooling,1,11.0,0.08,6.5,1.088,Domantas Sabonis,3.1,Victor Oladipo,20.6,False,False,under
+2018-19,2017 CBA,LAC,Ascending,2,8.0,0.31,5.1,1.162,Danilo Gallinari,4.3,Danilo Gallinari,21.2,True,False,tax
+2018-19,2017 CBA,LAL,Contender,1,7.0,0.08,5.6,1.053,LeBron James,8.0,LeBron James,35.0,True,False,under
+2018-19,2017 CBA,MEM,Retooling,1,8.0,0.29,6.0,1.226,Mike Conley,4.7,Mike Conley,30.0,True,False,tax
+2018-19,2017 CBA,MIA,Retooling,0,8.0,0.0,5.4,1.489,Hassan Whiteside,2.3,Hassan Whiteside,25.0,True,False,apron2
+2018-19,2017 CBA,MIL,Contender,2,14.0,0.21,6.1,1.236,Giannis Antetokounmpo,10.4,Giannis Antetokounmpo,23.7,True,False,tax
+2018-19,2017 CBA,MIN,Top-Heavy,1,3.0,0.43,4.5,1.197,Karl-Anthony Towns,6.0,Andrew Wiggins,25.0,False,True,tax
+2018-19,2017 CBA,NOP,Ascending,2,5.0,0.47,5.2,1.127,Anthony Davis,9.4,Jrue Holiday,25.5,False,False,tax
+2018-19,2017 CBA,NYK,Rebuilding,0,8.0,0.4,4.1,1.211,Mitchell Robinson,2.5,DeAndre Jordan,22.5,False,False,tax
+2018-19,2017 CBA,OKC,Top-Heavy,2,1.0,0.5,5.8,1.413,Paul George,7.2,Russell Westbrook,35.0,False,False,apron2
+2018-19,2017 CBA,ORL,Ascending,1,8.0,0.33,5.3,1.125,Nikola VuÄeviÄ,6.6,Aaron Gordon,21.2,False,False,tax
+2018-19,2017 CBA,PHI,Contender,4,10.0,0.23,5.3,1.109,Joel Embiid,4.9,Joel Embiid,25.0,True,False,tax
+2018-19,2017 CBA,PHO,Rebuilding,0,5.0,0.5,2.3,1.074,Devin Booker,1.0,Tyler Johnson,18.9,False,False,under
+2018-19,2017 CBA,POR,Contender,2,8.0,0.0,5.8,1.301,Damian Lillard,6.4,Damian Lillard,27.5,True,True,apron1
+2018-19,2017 CBA,SAC,Retooling,0,6.0,0.18,2.8,1.016,Buddy Hield,2.1,Harrison Barnes,23.7,False,False,under
+2018-19,2017 CBA,SAS,Retooling,0,8.0,0.0,7.2,1.202,Jakob PÃ¶ltl,2.0,DeMar DeRozan,27.2,False,True,tax
+2018-19,2017 CBA,TOR,Contender,2,7.0,0.2,6.9,1.337,Kawhi Leonard,7.2,Kyle Lowry,30.6,False,True,apron1
+2018-19,2017 CBA,UTA,Contender,2,10.0,0.09,5.2,1.097,Rudy Gobert,5.4,Rudy Gobert,22.8,True,False,under
+2018-19,2017 CBA,WAS,Rebuilding,0,5.0,0.33,6.2,1.221,Bradley Beal,2.9,Bradley Beal,25.0,True,False,tax
+2019-20,2017 CBA,ATL,Ascending,2,6.0,0.5,2.5,1.038,Trae Young,3.9,Jeff Teague,17.4,False,False,under
+2019-20,2017 CBA,BOS,Contender,2,10.0,0.1,3.8,1.084,Kemba Walker,4.6,Kemba Walker,30.0,True,True,under
+2019-20,2017 CBA,BRK,Ascending,2,7.0,0.42,5.4,1.164,Kyrie Irving,7.7,Kyrie Irving,29.1,True,False,tax
+2019-20,2017 CBA,CHI,Rebuilding,0,5.0,0.36,3.5,1.059,Zach LaVine,2.5,Zach LaVine,17.9,True,False,under
+2019-20,2017 CBA,CHO,Rebuilding,0,-1.0,0.45,3.5,1.123,Devonte' Graham,0.5,Nicolas Batum,23.4,False,False,tax
+2019-20,2017 CBA,CLE,Rebuilding,0,-1.0,0.5,4.3,1.202,Kevin Love,2.0,Kevin Love,26.5,True,False,tax
+2019-20,2017 CBA,DAL,Contender,1,10.0,0.08,3.5,1.119,Luka DonÄiÄ,8.4,Kristaps PorziÅÄ£is,25.0,False,True,tax
+2019-20,2017 CBA,DEN,Contender,1,8.0,0.25,5.0,1.192,Nikola JokiÄ,7.4,Paul Millsap,28.0,False,True,tax
+2019-20,2017 CBA,DET,Ascending,1,7.0,0.14,4.4,1.201,Christian Wood,3.1,Blake Griffin,31.4,False,True,tax
+2019-20,2017 CBA,GSW,Rebuilding,0,-1.0,0.57,2.5,1.205,Marquese Chriss,0.6,Andrew Wiggins,25.2,False,True,tax
+2019-20,2017 CBA,HOU,Contender,1,2.0,0.2,7.9,1.203,James Harden,9.6,Russell Westbrook,35.3,False,True,tax
+2019-20,2017 CBA,IND,Ascending,1,8.0,0.1,4.2,1.046,Domantas Sabonis,3.2,Victor Oladipo,19.2,False,False,under
+2019-20,2017 CBA,LAC,Contender,2,8.0,0.23,6.8,1.229,Kawhi Leonard,8.9,Paul George,30.2,False,True,tax
+2019-20,2017 CBA,LAL,Retooling,2,8.0,0.31,8.7,1.149,LeBron James,8.4,LeBron James,34.3,True,False,tax
+2019-20,2017 CBA,MEM,Ascending,1,12.0,0.23,4.3,1.179,Brandon Clarke,3.1,Gorgui Dieng,14.9,False,False,tax
+2019-20,2017 CBA,MIA,Contender,2,8.0,0.09,4.1,1.226,Jimmy Butler,5.4,Jimmy Butler,30.0,True,False,tax
+2019-20,2017 CBA,MIL,Contender,2,15.0,0.08,8.0,1.237,Giannis Antetokounmpo,11.5,Khris Middleton,28.0,False,False,tax
+2019-20,2017 CBA,MIN,Top-Heavy,1,1.0,0.55,3.0,1.214,Karl-Anthony Towns,7.8,D'Angelo Russell,25.0,False,True,tax
+2019-20,2017 CBA,NOP,Rebuilding,0,8.0,0.31,5.4,1.079,Brandon Ingram,2.1,Jrue Holiday,23.9,False,False,under
+2019-20,2017 CBA,NYK,Rebuilding,0,2.0,0.46,3.7,1.02,Mitchell Robinson,2.9,Julius Randle,16.5,False,False,under
+2019-20,2017 CBA,OKC,Contender,3,11.0,0.23,5.7,1.226,Chris Paul,4.4,Chris Paul,35.3,True,True,tax
+2019-20,2017 CBA,ORL,Retooling,1,6.0,0.23,5.7,1.221,Nikola VuÄeviÄ,4.2,Nikola VuÄeviÄ,25.7,True,False,tax
+2019-20,2017 CBA,PHI,Contender,2,10.0,0.0,5.3,1.209,Joel Embiid,4.7,Tobias Harris,30.0,False,True,tax
+2019-20,2017 CBA,PHO,Retooling,0,10.0,0.08,4.0,1.11,Devin Booker,2.2,Devin Booker,25.0,True,False,tax
+2019-20,2017 CBA,POR,Top-Heavy,2,2.0,0.4,7.4,1.259,Damian Lillard,7.5,Damian Lillard,27.3,True,True,apron1
+2019-20,2017 CBA,SAC,Retooling,0,8.0,0.15,4.8,1.078,Nemanja Bjelica,1.8,Harrison Barnes,22.1,False,False,under
+2019-20,2017 CBA,SAS,Retooling,0,6.0,0.27,6.9,1.131,Jakob Poeltl,2.5,DeMar DeRozan,25.4,False,True,tax
+2019-20,2017 CBA,TOR,Retooling,1,15.0,0.0,5.6,1.13,Kyle Lowry,3.2,Kyle Lowry,30.5,True,True,tax
+2019-20,2017 CBA,UTA,Ascending,1,11.0,0.0,5.2,1.11,Rudy Gobert,3.6,Mike Conley,29.8,False,True,tax
+2019-20,2017 CBA,WAS,Rebuilding,0,5.0,0.45,3.6,1.191,Bradley Beal,2.9,Bradley Beal,23.3,True,False,tax
+2020-21,2017 CBA,ATL,Retooling,2,9.0,0.31,5.7,1.055,Trae Young,3.7,Danilo Gallinari,17.9,False,False,under
+2020-21,2017 CBA,BOS,Top-Heavy,2,6.0,0.42,4.7,1.198,Robert Williams,6.0,Kemba Walker,31.5,False,True,tax
+2020-21,2017 CBA,BRK,Contender,3,2.0,0.23,8.3,1.526,James Harden,7.2,James Harden,37.8,True,False,apron2
+2020-21,2017 CBA,CHI,Ascending,3,6.0,0.45,5.4,1.173,Nikola VuÄeviÄ,5.3,Nikola VuÄeviÄ,23.8,True,False,tax
+2020-21,2017 CBA,CHO,Rebuilding,0,9.0,0.29,4.8,0.982,Nicolas Batum,2.1,Gordon Hayward,26.1,False,True,under
+2020-21,2017 CBA,CLE,Rebuilding,0,0.0,0.31,2.6,1.159,Jarrett Allen,1.1,Kevin Love,28.6,False,True,tax
+2020-21,2017 CBA,DAL,Contender,1,10.0,0.17,4.2,1.151,Luka DonÄiÄ,6.8,Kristaps PorziÅÄ£is,27.0,False,False,tax
+2020-21,2017 CBA,DEN,Contender,2,8.0,0.23,5.0,1.177,Nikola JokiÄ,12.1,Nikola JokiÄ,27.1,True,False,tax
+2020-21,2017 CBA,DET,Rebuilding,0,4.0,0.31,4.9,1.054,Mason Plumlee,2.2,Blake Griffin,29.9,False,True,under
+2020-21,2017 CBA,GSW,Contender,1,5.0,0.17,6.1,1.552,Stephen Curry,8.7,Stephen Curry,39.4,True,True,apron2
+2020-21,2017 CBA,HOU,Rebuilding,0,2.0,0.4,4.9,1.174,Christian Wood,1.4,John Wall,37.8,False,True,tax
+2020-21,2017 CBA,IND,Ascending,1,9.0,0.17,4.7,1.172,Domantas Sabonis,3.8,Malcolm Brogdon,19.0,False,False,tax
+2020-21,2017 CBA,LAC,Contender,2,12.0,0.0,7.8,1.259,Kawhi Leonard,7.3,Paul George,32.5,False,True,apron1
+2020-21,2017 CBA,LAL,Contender,3,8.0,0.14,6.6,1.255,LeBron James,8.1,LeBron James,35.9,True,True,apron1
+2020-21,2017 CBA,MEM,Contender,3,13.0,0.15,3.1,1.193,Gorgui Dieng,3.4,Gorgui Dieng,15.2,True,False,tax
+2020-21,2017 CBA,MIA,Retooling,2,2.0,0.38,6.3,1.212,Jimmy Butler,7.7,Jimmy Butler,31.5,True,False,tax
+2020-21,2017 CBA,MIL,Top-Heavy,2,7.0,0.33,7.2,1.21,Giannis Antetokounmpo,9.0,Khris Middleton,30.3,False,True,tax
+2020-21,2017 CBA,MIN,Top-Heavy,1,-1.0,0.46,3.1,1.181,Karl-Anthony Towns,4.5,Karl-Anthony Towns,27.0,True,True,tax
+2020-21,2017 CBA,NOP,Ascending,1,8.0,0.15,4.7,1.215,Zion Williamson,5.8,Steven Adams,27.1,False,True,tax
+2020-21,2017 CBA,NYK,Retooling,1,13.0,0.08,5.8,0.917,Julius Randle,3.8,Julius Randle,17.3,True,False,under
+2020-21,2017 CBA,OKC,Ascending,2,11.0,0.47,1.1,0.872,Shai Gilgeous-Alexander,4.1,Al Horford,25.2,False,False,under
+2020-21,2017 CBA,ORL,Rebuilding,0,0.0,0.67,4.0,1.046,Mohamed Bamba,0.1,Otto Porter,26.1,False,True,under
+2020-21,2017 CBA,PHI,Contender,2,7.0,0.15,6.2,1.339,Joel Embiid,7.5,Tobias Harris,31.5,False,True,apron1
+2020-21,2017 CBA,PHO,Contender,3,14.0,0.0,5.4,1.165,Chris Paul,4.6,Chris Paul,37.9,True,True,tax
+2020-21,2017 CBA,POR,Contender,2,9.0,0.1,7.5,1.194,Damian Lillard,6.3,Damian Lillard,29.0,True,False,tax
+2020-21,2017 CBA,SAC,Retooling,0,7.0,0.27,4.0,0.961,Delon Wright,2.2,Buddy Hield,22.6,False,False,under
+2020-21,2017 CBA,SAS,Contender,2,8.0,0.08,5.6,1.18,Gorgui Dieng,3.4,DeMar DeRozan,25.4,False,False,tax
+2020-21,2017 CBA,TOR,Top-Heavy,1,7.0,0.33,4.9,1.174,Chris Boucher,3.3,Pascal Siakam,28.0,False,True,tax
+2020-21,2017 CBA,UTA,Contender,4,9.0,0.0,6.2,1.244,Rudy Gobert,4.9,Mike Conley,31.6,False,True,tax
+2020-21,2017 CBA,WAS,Contender,2,5.0,0.18,6.1,1.188,Russell Westbrook,3.7,Russell Westbrook,37.9,True,True,tax
+2021-22,2017 CBA,ATL,Ascending,1,6.0,0.33,4.7,1.19,Trae Young,5.2,John Collins,20.5,False,False,tax
+2021-22,2017 CBA,BOS,Contender,3,11.0,0.2,5.2,1.195,Robert Williams,5.5,Jayson Tatum,25.0,False,False,tax
+2021-22,2017 CBA,BRK,Top-Heavy,2,6.0,0.29,9.0,1.536,Kevin Durant,7.2,Kevin Durant,36.4,True,True,apron2
+2021-22,2017 CBA,CHI,Retooling,0,7.0,0.23,5.9,1.204,DeMar DeRozan,2.5,DeMar DeRozan,23.1,True,False,tax
+2021-22,2017 CBA,CHO,Contender,2,9.0,0.09,4.7,1.068,Montrezl Harrell,3.9,Gordon Hayward,26.6,False,True,under
+2021-22,2017 CBA,CLE,Contender,2,7.0,0.08,3.6,1.206,Kevin Love,4.5,Kevin Love,27.8,True,False,tax
+2021-22,2017 CBA,DAL,Contender,1,8.0,0.17,5.1,1.1,Luka DonÄiÄ,8.2,Tim Hardaway,19.0,False,False,tax
+2021-22,2017 CBA,DEN,Retooling,1,6.0,0.31,6.4,1.217,Nikola JokiÄ,13.7,Nikola JokiÄ,27.1,True,False,tax
+2021-22,2017 CBA,DET,Rebuilding,0,2.0,0.33,2.9,1.148,Kelly Olynyk,1.6,Blake Griffin,26.5,False,True,tax
+2021-22,2017 CBA,GSW,Contender,4,16.0,0.07,6.2,1.586,Stephen Curry,5.8,Stephen Curry,40.7,True,True,apron2
+2021-22,2017 CBA,HOU,Rebuilding,0,3.0,0.43,3.5,1.148,Christian Wood,1.6,Eric Gordon,16.2,False,False,tax
+2021-22,2017 CBA,IND,Rebuilding,0,7.0,0.38,3.1,1.203,Tyrese Haliburton,2.6,Buddy Hield,20.0,False,False,tax
+2021-22,2017 CBA,LAC,Contender,2,8.0,0.23,6.5,1.484,Isaiah Hartenstein,4.5,Paul George,35.0,False,True,apron2
+2021-22,2017 CBA,LAL,Top-Heavy,2,-1.0,0.36,9.7,1.454,LeBron James,7.7,Russell Westbrook,39.3,False,True,apron2
+2021-22,2017 CBA,MEM,Contender,2,17.0,0.08,3.6,1.03,Ja Morant,6.1,Steven Adams,15.2,False,False,under
+2021-22,2017 CBA,MIA,Contender,2,11.0,0.0,5.9,1.244,Jimmy Butler,6.3,Jimmy Butler,32.0,True,False,tax
+2021-22,2017 CBA,MIL,Contender,2,7.0,0.23,7.3,1.411,Giannis Antetokounmpo,11.2,Giannis Antetokounmpo,35.0,True,True,apron2
+2021-22,2017 CBA,MIN,Ascending,1,11.0,0.17,4.2,1.21,Karl-Anthony Towns,5.0,Karl-Anthony Towns,28.2,True,True,tax
+2021-22,2017 CBA,NOP,Retooling,0,8.0,0.23,4.9,1.198,Brandon Ingram,2.0,CJ McCollum,27.5,False,True,tax
+2021-22,2017 CBA,NYK,Retooling,0,14.0,0.0,5.3,1.065,Derrick Rose,2.3,Julius Randle,17.6,False,False,under
+2021-22,2017 CBA,OKC,Ascending,2,8.0,0.56,1.3,0.716,Mike Muscala,5.0,Kemba Walker,23.3,False,False,under
+2021-22,2017 CBA,ORL,Rebuilding,0,3.0,0.5,2.6,1.116,Wendell Carter,1.6,Gary Harris,18.2,False,False,tax
+2021-22,2017 CBA,PHI,Contender,2,4.0,0.25,6.8,1.317,Joel Embiid,9.2,James Harden,39.4,False,True,apron1
+2021-22,2017 CBA,PHO,Contender,2,16.0,0.08,5.9,1.208,Chris Paul,5.4,Devin Booker,28.2,False,False,tax
+2021-22,2017 CBA,POR,Rebuilding,0,5.0,0.31,5.1,1.097,Damian Lillard,1.3,Damian Lillard,35.0,True,True,under
+2021-22,2017 CBA,SAC,Top-Heavy,1,3.0,0.4,5.3,1.154,Domantas Sabonis,4.1,De'Aaron Fox,25.0,False,True,tax
+2021-22,2017 CBA,SAS,Ascending,1,8.0,0.36,3.3,1.127,Dejounte Murray,5.4,Dejounte Murray,13.7,True,False,tax
+2021-22,2017 CBA,TOR,Ascending,2,9.0,0.29,3.2,1.191,Fred VanVleet,3.6,Pascal Siakam,29.4,False,False,tax
+2021-22,2017 CBA,UTA,Contender,3,7.0,0.08,7.3,1.318,Rudy Gobert,4.6,Rudy Gobert,31.4,True,True,apron1
+2021-22,2017 CBA,WAS,Top-Heavy,1,1.0,0.36,4.8,1.131,Kristaps PorziÅÄ£is,3.9,Bradley Beal,30.0,False,True,tax
+2022-23,2017 CBA,ATL,Ascending,1,6.0,0.17,3.9,1.202,Trae Young,3.3,Trae Young,30.0,True,True,tax
+2022-23,2017 CBA,BOS,Contender,3,16.0,0.08,6.4,1.421,Jayson Tatum,5.5,Jayson Tatum,24.6,True,False,apron2
+2022-23,2017 CBA,BRK,Top-Heavy,1,3.0,0.33,5.4,1.274,Nic Claxton,3.1,Ben Simmons,28.7,False,True,apron1
+2022-23,2017 CBA,CHI,Retooling,0,3.0,0.18,7.0,1.208,Nikola VuÄeviÄ,2.7,Zach LaVine,30.0,False,True,tax
+2022-23,2017 CBA,CHO,Rebuilding,0,3.0,0.43,7.1,1.007,LaMelo Ball,2.4,Gordon Hayward,24.3,False,False,under
+2022-23,2017 CBA,CLE,Contender,1,6.0,0.17,4.4,1.207,Donovan Mitchell,6.3,Donovan Mitchell,25.0,True,False,tax
+2022-23,2017 CBA,DAL,Top-Heavy,2,-4.0,0.55,6.7,1.401,Luka DonÄiÄ,8.9,Kyrie Irving,31.5,False,True,apron2
+2022-23,2017 CBA,DEN,Top-Heavy,1,2.0,0.31,6.7,1.287,Nikola JokiÄ,13.0,Nikola JokiÄ,26.7,True,True,apron1
+2022-23,2017 CBA,DET,Rebuilding,0,3.0,0.53,3.8,1.024,Alec Burks,1.2,Bojan BogdanoviÄ,15.8,False,False,under
+2022-23,2017 CBA,GSW,Contender,1,2.0,0.09,6.7,1.533,Stephen Curry,7.5,Stephen Curry,38.9,True,True,apron2
+2022-23,2017 CBA,HOU,Rebuilding,0,-2.0,0.47,1.2,1.105,Alperen ÅengÃ¼n,1.4,John Wall,33.0,False,True,tax
+2022-23,2017 CBA,IND,Ascending,1,6.0,0.54,3.1,0.988,Tyrese Haliburton,7.2,Myles Turner,28.4,False,False,under
+2022-23,2017 CBA,LAC,Contender,1,2.0,0.08,10.3,1.546,Kawhi Leonard,6.1,Paul George,34.4,False,True,apron2
+2022-23,2017 CBA,LAL,Top-Heavy,2,4.0,0.31,7.2,1.354,Anthony Davis,6.3,LeBron James,36.0,False,True,apron1
+2022-23,2017 CBA,MEM,Contender,2,18.0,0.23,3.5,1.025,Ja Morant,5.7,Jaren Jackson,23.4,False,False,under
+2022-23,2017 CBA,MIA,Retooling,1,1.0,0.36,6.8,1.206,Jimmy Butler,8.7,Jimmy Butler,30.4,True,False,tax
+2022-23,2017 CBA,MIL,Contender,2,4.0,0.25,8.9,1.447,Giannis Antetokounmpo,8.5,Giannis Antetokounmpo,34.4,True,True,apron2
+2022-23,2017 CBA,MIN,Retooling,1,5.0,0.25,6.3,1.161,Karl-Anthony Towns,3.0,Rudy Gobert,30.9,False,True,tax
+2022-23,2017 CBA,NOP,Ascending,1,9.0,0.0,5.0,1.192,Zion Williamson,5.8,CJ McCollum,27.0,False,True,tax
+2022-23,2017 CBA,NYK,Contender,2,9.0,0.18,3.9,1.187,Jalen Brunson,3.9,Jalen Brunson,22.4,True,False,tax
+2022-23,2017 CBA,OKC,Ascending,1,13.0,0.31,1.9,1.201,Shai Gilgeous-Alexander,7.3,Shai Gilgeous-Alexander,25.0,True,False,tax
+2022-23,2017 CBA,ORL,Retooling,0,8.0,0.21,3.7,1.012,Cole Anthony,1.3,Markelle Fultz,13.3,False,False,under
+2022-23,2017 CBA,PHI,Contender,2,8.0,0.23,6.9,1.21,Joel Embiid,9.2,Tobias Harris,30.4,False,True,tax
+2022-23,2017 CBA,PHO,Contender,3,8.0,0.07,7.8,1.394,Kevin Durant,7.1,Kevin Durant,35.7,True,True,apron2
+2022-23,2017 CBA,POR,Ascending,1,3.0,0.46,5.0,1.166,Damian Lillard,7.1,Damian Lillard,34.4,True,False,tax
+2022-23,2017 CBA,SAC,Ascending,1,9.0,0.1,4.8,1.089,Domantas Sabonis,5.8,De'Aaron Fox,24.6,False,False,under
+2022-23,2017 CBA,SAS,Rebuilding,0,6.0,0.46,2.9,0.822,Charles Bassey,0.7,Doug McDermott,11.1,False,False,under
+2022-23,2017 CBA,TOR,Ascending,1,6.0,0.36,4.8,1.209,Pascal Siakam,3.1,Pascal Siakam,28.7,True,False,tax
+2022-23,2017 CBA,UTA,Top-Heavy,1,12.0,0.29,6.6,1.196,Lauri Markkanen,3.8,Russell Westbrook,37.4,False,True,tax
+2022-23,2017 CBA,WAS,Top-Heavy,2,5.0,0.33,4.4,1.213,Kristaps PorziÅÄ£is,4.3,Bradley Beal,35.0,False,True,tax
+2023-24,2023 CBA (apron),ATL,Rebuilding,0,4.0,0.3,4.8,1.156,Trae Young,2.6,Trae Young,29.4,True,False,tax
+2023-24,2023 CBA (apron),BOS,Contender,5,16.0,0.08,7.5,1.35,Jayson Tatum,5.1,Jrue Holiday,27.1,False,False,apron1
+2023-24,2023 CBA (apron),BRK,Retooling,0,8.0,0.08,5.3,1.124,Nic Claxton,1.2,Cameron Johnson,18.9,False,False,tax
+2023-24,2023 CBA (apron),CHI,Retooling,0,6.0,0.25,7.7,1.233,Alex Caruso,2.5,Zach LaVine,29.4,False,True,tax
+2023-24,2023 CBA (apron),CHO,Retooling,1,0.0,0.62,4.0,1.018,LaMelo Ball,3.3,Kyle Lowry,21.8,False,False,under
+2023-24,2023 CBA (apron),CLE,Contender,2,9.0,0.21,4.9,1.207,Donovan Mitchell,5.8,Darius Garland,25.0,False,True,tax
+2023-24,2023 CBA (apron),DAL,Retooling,2,6.0,0.33,6.0,1.203,Luka DonÄiÄ,9.9,Luka DonÄiÄ,29.4,True,False,tax
+2023-24,2023 CBA (apron),DEN,Top-Heavy,2,3.0,0.36,6.9,1.308,Nikola JokiÄ,13.2,Nikola JokiÄ,35.0,True,False,apron1
+2023-24,2023 CBA (apron),DET,Rebuilding,0,0.0,0.68,1.3,1.003,Cade Cunningham,0.3,Evan Fournier,13.9,False,False,under
+2023-24,2023 CBA (apron),GSW,Aging,1,6.0,0.08,8.4,1.52,Stephen Curry,5.2,Stephen Curry,38.2,True,True,apron2
+2023-24,2023 CBA (apron),HOU,Ascending,2,3.0,0.27,4.3,1.126,Alperen Sengun,4.9,Fred VanVleet,30.0,False,True,tax
+2023-24,2023 CBA (apron),IND,Top-Heavy,2,10.0,0.31,4.3,1.07,Tyrese Haliburton,6.9,Pascal Siakam,27.9,False,True,under
+2023-24,2023 CBA (apron),LAC,Contender,3,3.0,0.18,9.6,1.471,Kawhi Leonard,5.5,Paul George,33.6,False,True,apron2
+2023-24,2023 CBA (apron),LAL,Retooling,2,4.0,0.33,8.2,1.236,LeBron James,6.5,LeBron James,35.0,True,False,tax
+2023-24,2023 CBA (apron),MEM,Rebuilding,0,8.0,0.4,2.8,1.185,Desmond Bane,2.8,Jaren Jackson,19.9,False,False,tax
+2023-24,2023 CBA (apron),MIA,Contender,2,9.0,0.0,5.6,1.284,Jimmy Butler,4.6,Jimmy Butler,33.2,True,True,apron1
+2023-24,2023 CBA (apron),MIL,Top-Heavy,1,1.0,0.31,10.2,1.34,Giannis Antetokounmpo,9.0,Damian Lillard,33.6,False,True,apron1
+2023-24,2023 CBA (apron),MIN,Contender,3,8.0,0.11,7.0,1.209,Jordan McLaughlin,4.2,Rudy Gobert,30.1,False,True,tax
+2023-24,2023 CBA (apron),NOP,Contender,2,11.0,0.09,5.4,1.213,Zion Williamson,3.8,CJ McCollum,26.3,False,False,tax
+2023-24,2023 CBA (apron),NYK,Contender,3,9.0,0.23,5.6,1.218,Jalen Brunson,5.8,Julius Randle,20.8,False,False,tax
+2023-24,2023 CBA (apron),OKC,Contender,2,16.0,0.23,3.0,1.18,Shai Gilgeous-Alexander,9.0,Shai Gilgeous-Alexander,24.6,True,False,tax
+2023-24,2023 CBA (apron),ORL,Ascending,1,14.0,0.08,3.5,0.963,Jonathan Isaac,3.8,Jonathan Isaac,12.8,True,False,under
+2023-24,2023 CBA (apron),PHI,Contender,2,5.0,0.17,8.7,1.226,Joel Embiid,11.6,Joel Embiid,35.0,True,True,tax
+2023-24,2023 CBA (apron),PHO,Contender,2,3.0,0.1,9.0,1.407,Kevin Durant,4.0,Kevin Durant,35.0,True,True,apron2
+2023-24,2023 CBA (apron),POR,Rebuilding,0,2.0,0.46,2.8,1.22,Malcolm Brogdon,2.0,Deandre Ayton,23.9,False,False,tax
+2023-24,2023 CBA (apron),SAC,Contender,1,7.0,0.18,5.6,1.103,Domantas Sabonis,6.5,De'Aaron Fox,24.0,False,False,tax
+2023-24,2023 CBA (apron),SAS,Ascending,1,5.0,0.46,2.7,1.036,Victor Wembanyama,5.2,Keldon Johnson,14.7,False,False,under
+2023-24,2023 CBA (apron),TOR,Ascending,1,1.0,0.46,5.1,1.186,Scottie Barnes,3.7,RJ Barrett,17.6,False,False,tax
+2023-24,2023 CBA (apron),UTA,Ascending,1,4.0,0.42,4.4,0.967,Lauri Markkanen,3.6,John Collins,18.6,False,False,under
+2023-24,2023 CBA (apron),WAS,Rebuilding,0,-2.0,0.62,4.3,1.09,Tyus Jones,0.7,Jordan Poole,20.2,False,False,under
+2024-25,2023 CBA (apron),ATL,Retooling,0,5.0,0.17,4.8,1.198,Jalen Johnson,1.8,Trae Young,30.6,False,True,tax
+2024-25,2023 CBA (apron),BOS,Contender,5,13.0,0.0,8.3,1.375,Jayson Tatum,5.2,Jaylen Brown,35.0,False,True,apron2
+2024-25,2023 CBA (apron),BRK,Top-Heavy,1,3.0,0.5,3.8,1.209,Cameron Johnson,3.1,Ben Simmons,27.9,False,True,tax
+2024-25,2023 CBA (apron),CHI,Ascending,1,7.0,0.36,4.8,1.18,Josh Giddey,3.0,Lonzo Ball,15.2,False,False,tax
+2024-25,2023 CBA (apron),CHO,Ascending,2,5.0,0.43,3.6,1.191,Mark Williams,3.5,LaMelo Ball,25.0,False,False,tax
+2024-25,2023 CBA (apron),CLE,Contender,5,14.0,0.08,5.2,1.208,Evan Mobley,4.6,Darius Garland,26.1,False,False,tax
+2024-25,2023 CBA (apron),DAL,Retooling,4,6.0,0.31,7.5,1.248,Anthony Davis,5.4,Anthony Davis,30.7,True,False,tax
+2024-25,2023 CBA (apron),DEN,Contender,1,3.0,0.09,7.0,1.299,Nikola JokiÄ,13.3,Nikola JokiÄ,36.6,True,True,apron1
+2024-25,2023 CBA (apron),DET,Retooling,2,7.0,0.38,6.5,1.009,Cade Cunningham,3.9,Tobias Harris,18.0,False,False,under
+2024-25,2023 CBA (apron),GSW,Contender,2,9.0,0.0,8.1,1.257,Stephen Curry,6.3,Stephen Curry,39.7,True,True,apron1
+2024-25,2023 CBA (apron),HOU,Contender,3,11.0,0.0,4.0,1.197,Alperen ÅengÃ¼n,4.4,Fred VanVleet,30.5,False,True,tax
+2024-25,2023 CBA (apron),IND,Ascending,1,4.0,0.18,4.8,1.203,Tyrese Haliburton,5.8,Pascal Siakam,30.0,False,True,tax
+2024-25,2023 CBA (apron),LAC,Contender,3,7.0,0.0,9.8,1.214,James Harden,4.3,Kawhi Leonard,35.0,False,True,tax
+2024-25,2023 CBA (apron),LAL,Top-Heavy,2,2.0,0.31,7.2,1.339,Luka DonÄiÄ,6.7,LeBron James,34.7,False,False,apron1
+2024-25,2023 CBA (apron),MEM,Contender,3,15.0,0.09,3.5,1.166,Jay Huff,3.5,Ja Morant,26.1,False,False,tax
+2024-25,2023 CBA (apron),MIA,Ascending,1,8.0,0.23,5.3,1.231,Tyler Herro,3.1,Bam Adebayo,24.8,False,False,tax
+2024-25,2023 CBA (apron),MIL,Top-Heavy,2,1.0,0.38,8.9,1.303,Giannis Antetokounmpo,9.5,Giannis Antetokounmpo,34.7,True,True,apron1
+2024-25,2023 CBA (apron),MIN,Retooling,1,2.0,0.1,7.2,1.444,Anthony Edwards,4.3,Rudy Gobert,31.2,False,True,apron2
+2024-25,2023 CBA (apron),NOP,Retooling,1,0.0,0.63,4.0,1.219,Zion Williamson,7.0,Zion Williamson,26.1,True,False,tax
+2024-25,2023 CBA (apron),NYK,Contender,2,5.0,0.1,6.5,1.343,Karl-Anthony Towns,3.6,Karl-Anthony Towns,35.0,True,True,apron1
+2024-25,2023 CBA (apron),OKC,Contender,5,21.0,0.13,4.1,1.173,Shai Gilgeous-Alexander,11.5,Shai Gilgeous-Alexander,25.5,True,False,tax
+2024-25,2023 CBA (apron),ORL,Ascending,3,10.0,0.27,4.3,1.07,Moritz Wagner,4.0,Jonathan Isaac,17.8,False,False,under
+2024-25,2023 CBA (apron),PHI,Top-Heavy,1,3.0,0.36,4.4,1.212,Joel Embiid,3.5,Joel Embiid,36.6,True,True,tax
+2024-25,2023 CBA (apron),PHO,Top-Heavy,1,-2.0,0.31,8.8,1.525,Kevin Durant,3.2,Kevin Durant,36.4,True,True,apron2
+2024-25,2023 CBA (apron),POR,Retooling,0,3.0,0.18,3.5,1.188,Deni Avdija,2.1,Deandre Ayton,24.2,False,False,tax
+2024-25,2023 CBA (apron),SAC,Retooling,1,3.0,0.1,7.7,1.2,Domantas Sabonis,5.2,Zach LaVine,31.7,False,True,tax
+2024-25,2023 CBA (apron),SAS,Retooling,1,8.0,0.36,6.3,1.154,Victor Wembanyama,6.5,De'Aaron Fox,24.8,False,False,tax
+2024-25,2023 CBA (apron),TOR,Rebuilding,0,7.0,0.47,2.5,1.214,Scottie Barnes,2.4,Brandon Ingram,25.6,False,True,tax
+2024-25,2023 CBA (apron),UTA,Rebuilding,0,1.0,0.43,4.2,1.098,Walker Kessler,1.8,Lauri Markkanen,30.0,False,True,under
+2024-25,2023 CBA (apron),WAS,Rebuilding,0,1.0,0.5,2.2,1.206,Richaun Holmes,1.1,Khris Middleton,22.0,False,False,tax
+2025-26,2023 CBA (apron),ATL,Ascending,1,4.0,0.21,4.9,1.207,Jalen Johnson,4.2,CJ McCollum,19.8,False,False,tax
+2025-26,2023 CBA (apron),BOS,Contender,3,15.0,0.0,6.2,1.23,Jayson Tatum,4.8,Jayson Tatum,35.0,True,True,tax
+2025-26,2023 CBA (apron),BRK,Ascending,1,7.0,0.62,3.0,1.0,Michael Porter,3.0,Michael Porter,24.8,True,False,under
+2025-26,2023 CBA (apron),CHI,Rebuilding,0,4.0,0.36,4.5,1.183,Josh Giddey,2.7,Anfernee Simons,17.9,False,False,tax
+2025-26,2023 CBA (apron),CHO,Ascending,1,9.0,0.08,3.6,1.179,LaMelo Ball,4.7,LaMelo Ball,24.6,True,False,tax
+2025-26,2023 CBA (apron),CLE,Contender,3,11.0,0.23,7.5,1.373,Donovan Mitchell,5.1,Donovan Mitchell,30.0,True,True,apron2
+2025-26,2023 CBA (apron),DAL,Rebuilding,0,6.0,0.29,5.5,1.182,Cooper Flagg,1.4,Khris Middleton,21.5,False,False,tax
+2025-26,2023 CBA (apron),DEN,Top-Heavy,2,3.0,0.43,7.1,1.211,Nikola JokiÄ,14.2,Nikola JokiÄ,35.7,True,True,tax
+2025-26,2023 CBA (apron),DET,Contender,4,16.0,0.0,5.0,1.203,Cade Cunningham,6.3,Cade Cunningham,30.0,True,False,tax
+2025-26,2023 CBA (apron),GSW,Contender,2,8.0,0.15,5.9,1.326,Jimmy Butler,5.5,Stephen Curry,38.5,False,False,apron1
+2025-26,2023 CBA (apron),HOU,Contender,2,7.0,0.18,5.9,1.259,Kevin Durant,4.5,Kevin Durant,35.4,True,True,apron1
+2025-26,2023 CBA (apron),IND,Rebuilding,0,5.0,0.46,5.0,1.224,T.J. McConnell,2.5,Pascal Siakam,29.4,False,True,tax
+2025-26,2023 CBA (apron),LAC,Contender,1,1.0,0.18,7.9,1.229,Kawhi Leonard,8.0,Kawhi Leonard,32.3,True,True,tax
+2025-26,2023 CBA (apron),LAL,Retooling,2,3.0,0.27,8.3,1.263,Luka DonÄiÄ,9.3,LeBron James,34.0,False,True,apron1
+2025-26,2023 CBA (apron),MEM,Rebuilding,0,5.0,0.46,2.3,1.026,Cam Spencer,2.2,Ja Morant,25.5,False,True,under
+2025-26,2023 CBA (apron),MIA,Retooling,0,14.0,0.08,5.1,1.206,Dru Smith,2.2,Bam Adebayo,24.0,False,False,tax
+2025-26,2023 CBA (apron),MIL,Retooling,1,4.0,0.64,5.9,1.177,Giannis Antetokounmpo,9.5,Giannis Antetokounmpo,35.0,True,False,tax
+2025-26,2023 CBA (apron),MIN,Retooling,1,6.0,0.17,7.7,1.255,Anthony Edwards,4.5,Anthony Edwards,29.4,True,False,apron1
+2025-26,2023 CBA (apron),NOP,Rebuilding,0,5.0,0.46,2.7,1.213,Zion Williamson,2.9,Zion Williamson,25.5,True,False,tax
+2025-26,2023 CBA (apron),NYK,Contender,4,10.0,0.08,7.7,1.341,Mitchell Robinson,3.5,Karl-Anthony Towns,34.4,False,True,apron1
+2025-26,2023 CBA (apron),OKC,Contender,3,19.0,0.08,3.6,1.207,Shai Gilgeous-Alexander,11.7,Shai Gilgeous-Alexander,24.8,True,False,tax
+2025-26,2023 CBA (apron),ORL,Retooling,0,8.0,0.08,4.1,1.214,Goga Bitadze,2.8,Franz Wagner,25.0,False,False,tax
+2025-26,2023 CBA (apron),PHI,Contender,2,4.0,0.15,5.7,1.251,Tyrese Maxey,5.4,Joel Embiid,35.7,False,True,apron1
+2025-26,2023 CBA (apron),PHO,Retooling,0,12.0,0.23,5.1,1.208,Collin Gillespie,2.5,Devin Booker,34.4,False,True,tax
+2025-26,2023 CBA (apron),POR,Contender,3,8.0,0.23,5.4,1.21,Robert Williams,4.5,Jrue Holiday,21.0,False,False,tax
+2025-26,2023 CBA (apron),SAC,Rebuilding,0,-6.0,0.5,7.8,1.208,Domantas Sabonis,0.6,Zach LaVine,30.7,False,True,tax
+2025-26,2023 CBA (apron),SAS,Contender,2,11.0,0.1,5.2,1.183,Victor Wembanyama,10.7,De'Aaron Fox,24.0,False,False,tax
+2025-26,2023 CBA (apron),TOR,Ascending,1,8.0,0.27,4.6,1.209,Scottie Barnes,4.2,Scottie Barnes,25.0,True,False,tax
+2025-26,2023 CBA (apron),UTA,Rebuilding,0,6.0,0.33,3.3,1.119,Lauri Markkanen,2.6,Lauri Markkanen,30.0,True,True,tax
+2025-26,2023 CBA (apron),WAS,Rebuilding,0,2.0,0.62,2.4,1.206,Anthony Davis,2.4,Anthony Davis,35.0,True,True,tax

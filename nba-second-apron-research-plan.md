@@ -108,6 +108,13 @@ Builder: `scrape/build_cross_league.py` → `data/cross_league.json`. Champions 
 4. Spending → ticket prices, wins, TV market size (elasticities).
 5. Would a higher BRI split change behavior? (modeling exercise, not empirical.)
 
+### ✅ Roster-construction heuristic (2026-07-28) — addresses W5 #2 (title window)
+Builder: `scrape/build_roster_archetypes.py` → `player_archetypes.csv`, `team_stages.csv`. Dashboard: "Roster Stage" tab.
+- **Six player archetypes** emerged from unsupervised k-means on the pay-vs-production map (season-normalized BPM × %-of-cap × experience): Max Anchor, Young Bargain, Unproven Prospect, Veteran Filler, Fair-Value Starter, Negative-Value. Rule-based labels agree 77% with the clusters. "Overpaid star" = the negative-surplus tail of Max Anchor (39% of them).
+- **Six team stages** from roster geometry (best-vs-richest player, star count, net surplus, dead-weight share, core age): Rebuilding · Ascending · Contender · Top-Heavy · Aging · Retooling.
+- **Validation:** mean wins by stage — Contender **51.5** > Aging 46.6 > Top-Heavy 40.3 > Retooling 39.5 > Ascending 38.2 > Rebuilding **25.9**. And **15 of the last 21 champions** were built as Contenders. below-replacement share correlates −0.59 with wins; star count +0.57; net surplus +0.51.
+- **Window & blockers:** the contention window is the Ascending→Contender run; it closes at Top-Heavy/Aging. "Contract blockers" = overpaid Max Anchors (e.g., 2024-25 Suns: Durant/Beal/Booker all ~35% of cap) — exactly the deals the apron makes near-impossible to move, tying back to the "doomed by contracts" test.
+
 ## 5. Data sources — verified 2026-07-16
 
 | Data | Source | Status |

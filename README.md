@@ -20,6 +20,7 @@ browser; no server needed) with six era-shaded, tabbed, interactive views:
 | **Compensation** | Pay-vs-production surplus map (per season, filterable by team roster); stars' share of the cap over time |
 | **Apron Rules** | Counterfactual trade timeline + ledger; big-spender aggregation rate |
 | **Leagues** | Cross-league balance, spending inequality, and penalty-currency taxonomy |
+| **Roster Stage** | Player archetypes on the pay-vs-production map, a team's stage badge & contract blockers, a franchise stage-timeline (the contention "window"), and stage-vs-wins validation |
 
 Every chart has a hover layer and an accessible data table; the page is theme-aware and
 responsive. Rebuild its embedded data with `scrape/build_dashboard_data.py`.
@@ -37,6 +38,9 @@ responsive. Rebuild its embedded data with `scrape/build_dashboard_data.py`.
   halved (0.24 → 0.14); the biggest spenders now aggregate *least*, reversing history.
 - **Cross-league:** cap hardness sets spending inequality (NFL 1.2× → EPL 8.4×) but not
   balance — a cap controls spending; league structure (playoffs, draft) controls balance.
+- **Roster construction:** six player archetypes emerge from clustering the pay-vs-production
+  map; the mix places a team in one of six stages. Stage predicts winning (Contender rosters
+  average 51 wins vs. 26 for Rebuilding; 15 of 21 champions were built as Contenders).
 
 ## Repository layout
 
@@ -73,6 +77,8 @@ scrape/cache/                 raw HTML cache (git-ignored, ~480 MB, regenerable)
 | `counterfactual_trades.csv` / `.json` | 20 landmark trades judged under 2023 apron rules |
 | `apron_team_trades_by_tier_era.csv`, `bigspender_agg_by_season.csv` | Aggregation by spending tier |
 | `cross_league.json` | Title concentration, payroll dispersion, penalty taxonomy (NBA/NFL/MLB/EPL) |
+| `player_archetypes.csv` | Per player-season archetype (6 types) + overpaid-anchor flag |
+| `team_stages.csv` | Per team-season roster stage + geometry features (stars, surplus, dead weight, core age) |
 | `dashboard_data.json` | Everything above, consolidated for the dashboard |
 
 **Parity / odds** (repo root): preseason championship futures and win-total lines with computed
@@ -100,6 +106,7 @@ python3 -m venv .venv
 .venv/bin/python scrape/build_counterfactuals.py
 .venv/bin/python scrape/build_apron_team_trades.py
 .venv/bin/python scrape/build_cross_league.py
+.venv/bin/python scrape/build_roster_archetypes.py   # player archetypes + team stages
 .venv/bin/python parity_analysis.py
 
 # 3. Consolidate for the dashboard
