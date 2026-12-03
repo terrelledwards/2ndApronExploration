@@ -23,6 +23,7 @@ browser; no server needed) with six era-shaded, tabbed, interactive views:
 | **Apron Rules** | Counterfactual trade timeline + ledger; big-spender aggregation rate |
 | **Leagues** | Cross-league balance, spending inequality, and penalty-currency taxonomy |
 | **Roster Stage** | Player archetypes on the pay-vs-production map, a team's stage badge & contract blockers, a franchise stage-timeline (the contention "window"), and stage-vs-wins validation |
+| **Cap Debate** | Would a salary cap help MLB? Six claims scored against 40 years of four-league standings (incl. NFL-1994 / NHL-2005 cap natural experiments) and 55,865 player salaries |
 
 Every chart has a hover layer and an accessible data table; the page is theme-aware and
 responsive. Rebuild its embedded data with `scrape/build_dashboard_data.py`.
@@ -43,6 +44,10 @@ responsive. Rebuild its embedded data with `scrape/build_dashboard_data.py`.
 - **Roster construction:** six player archetypes emerge from clustering the pay-vs-production
   map; the mix places a team in one of six stages. Stage predicts winning (Contender rosters
   average 51 wins vs. 26 for Rebuilding; 15 of 21 champions were built as Contenders).
+- **The cap debate (MLB lockout):** a cap doesn't set competitive balance — the capped NBA is the
+  least balanced league, uncapped MLB more balanced — though hard caps helped modestly (NHL 2005:
+  spread 1.74 → 1.48, p = 0.018). For pay, the *max salary* is what feeds the middle class (NBA middle
+  half 33% of pay vs 27% NFL, 25% MLB), and the *minimum* is what MLB's bottom quarter is paid.
 
 ## Repository layout
 
@@ -79,6 +84,7 @@ scrape/cache/                 raw HTML cache (git-ignored, ~480 MB, regenerable)
 | `counterfactual_trades.csv` / `.json` | 20 landmark trades judged under 2023 apron rules |
 | `apron_team_trades_by_tier_era.csv`, `bigspender_agg_by_season.csv` | Aggregation by spending tier |
 | `cross_league.json` | Title concentration, payroll dispersion, penalty taxonomy (NBA/NFL/MLB/EPL) |
+| `capstudy/` | Cap study: four-league standings, unified NBA/NFL/MLB salary spine (`salaries_all.csv`), balance metrics + natural experiments, pay-distribution measures, scored claims (`capstudy_summary.json`) |
 | `player_archetypes.csv` | Per player-season archetype (6 types) + overpaid-anchor flag |
 | `team_stages.csv` | Per team-season roster stage + geometry features (stars, surplus, dead weight, core age) |
 | `dashboard_data.json` | Everything above, consolidated for the dashboard |
@@ -90,7 +96,7 @@ balance metrics (`parity_metrics_by_{season,era}.csv`).
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install pandas requests beautifulsoup4 lxml
+.venv/bin/pip install pandas requests beautifulsoup4 lxml scikit-learn scipy pyreadr pyarrow
 
 # 1. Scrape (throttled + disk-cached; ~35 min cold, instant on re-run)
 .venv/bin/python scrape/scrape_salaries.py
@@ -110,6 +116,13 @@ python3 -m venv .venv
 .venv/bin/python scrape/build_cross_league.py
 .venv/bin/python scrape/build_roster_archetypes.py   # player archetypes + team stages
 .venv/bin/python parity_analysis.py
+
+# 2b. Cap study (needs pyreadr + pyarrow + scipy): sources, spine, balance, pay, scored claims
+.venv/bin/python scrape/capstudy_fetch.py
+.venv/bin/python scrape/capstudy_salaries.py
+.venv/bin/python scrape/capstudy_balance.py
+.venv/bin/python scrape/capstudy_paydist.py
+.venv/bin/python scrape/capstudy_summary.py
 
 # 3. Consolidate + render the dashboard
 .venv/bin/python scrape/build_dashboard_data.py     # -> data/dashboard_data.json

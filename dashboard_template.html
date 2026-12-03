@@ -8,7 +8,7 @@
   --accent:#2a78d6; --accent-soft:rgba(42,120,214,.12);
   --line:#e34948; --line-soft:rgba(227,73,72,.10);
   /* categorical (dataviz-validated, light) */
-  --s1:#2a78d6; --s2:#1baf7a; --s3:#eb6834; --s4:#4a3aa7;
+  --s1:#2a78d6; --s2:#1baf7a; --s3:#eb6834; --s4:#4a3aa7; --s5:#d55181;
   /* diverging surplus poles */
   --neg:#d03b3b; --pos:#2a78d6; --mid:#b7bcc4;
   --era1:rgba(138,148,161,.05); --era2:rgba(138,148,161,.10);
@@ -22,7 +22,7 @@
   --grid:#262b32; --axis:#39404a; --border:rgba(255,255,255,.10);
   --accent:#3987e5; --accent-soft:rgba(57,135,229,.16);
   --line:#e66767; --line-soft:rgba(230,103,103,.14);
-  --s1:#3987e5; --s2:#199e70; --s3:#d95926; --s4:#9085e9;
+  --s1:#3987e5; --s2:#199e70; --s3:#d95926; --s4:#9085e9; --s5:#e87ba4;
   --neg:#e66767; --pos:#3987e5; --mid:#4a515b;
   --era1:rgba(160,170,185,.05); --era2:rgba(160,170,185,.09);
   --era3:rgba(160,170,185,.14); --era4:rgba(230,103,103,.13);
@@ -35,7 +35,7 @@
   --grid:#262b32; --axis:#39404a; --border:rgba(255,255,255,.10);
   --accent:#3987e5; --accent-soft:rgba(57,135,229,.16);
   --line:#e66767; --line-soft:rgba(230,103,103,.14);
-  --s1:#3987e5; --s2:#199e70; --s3:#d95926; --s4:#9085e9;
+  --s1:#3987e5; --s2:#199e70; --s3:#d95926; --s4:#9085e9; --s5:#e87ba4;
   --neg:#e66767; --pos:#3987e5; --mid:#4a515b;
   --era1:rgba(160,170,185,.05); --era2:rgba(160,170,185,.09);
   --era3:rgba(160,170,185,.14); --era4:rgba(230,103,103,.13);
@@ -238,6 +238,7 @@ table.cf tbody tr:hover{background:var(--surface-2)}
   <button class="tab" role="tab" data-tab="apron" aria-selected="false">Apron Rules</button>
   <button class="tab" role="tab" data-tab="leagues" aria-selected="false">Leagues</button>
   <button class="tab" role="tab" data-tab="roster" aria-selected="false">Roster Stage</button>
+  <button class="tab" role="tab" data-tab="capdebate" aria-selected="false">Cap Debate</button>
 </nav>
 
 <!-- PARITY -->
@@ -411,6 +412,61 @@ table.cf tbody tr:hover{background:var(--surface-2)}
     <p class="desc">Mean regular-season wins by roster stage, 2005-06&ndash;2024-25. The heuristic is built only from salary and impact &mdash; yet it orders the standings.</p>
     <div class="chart" id="c-stagewins"></div>
     <p class="readout" id="r-stagewins"></p>
+  </div>
+</section>
+
+<!-- CAP DEBATE -->
+<section class="panel" data-tab="capdebate">
+  <div class="card">
+    <h2>Would a salary cap help baseball?</h2>
+    <p class="desc">MLB is the only major U.S. league without a salary cap, and a cap is at the center of the current lockout. Below, six common claims about what a cap does are tested against <b>40 years of standings in four leagues</b> and <b>56,000 full-season player salaries</b> from the NBA, NFL, and MLB.</p>
+    <div style="overflow-x:auto"><table class="cf" id="cd-claims"></table></div>
+  </div>
+  <div class="card">
+    <h2>Competitive balance, 1984&ndash;2025</h2>
+    <p class="desc">How spread out each season's standings are, relative to a league where every game were a coin flip (Noll-Scully ratio: <b>1.0 = perfect parity; lower = more balanced</b>). Dashed lines mark the NFL's hard cap (1994) and the NHL's (2005-06).</p>
+    <div class="legend" id="l-cd-ns"></div>
+    <div class="chart" id="c-cd-ns"></div>
+    <p class="readout" id="r-cd-ns"></p>
+    <details class="dtable"><summary>Show data table</summary><div class="dtable-body" id="t-cd-ns"></div></details>
+  </div>
+  <div class="card">
+    <h2>The natural experiments: what changed when a league adopted a hard cap?</h2>
+    <p class="desc">Balance before vs. after each cap, net of what happened in the leagues that didn't change (<b>difference-in-differences</b>). <b>Placebo</b> = the same before/after split tried at every other year in that league's history; the real cap year should stand out if the cap mattered.</p>
+    <div style="overflow-x:auto"><table class="cf" id="cd-exp"></table></div>
+    <p class="readout" id="r-cd-exp"></p>
+  </div>
+  <div class="card">
+    <h2>Who gets paid: the shape of each league's payroll</h2>
+    <p class="desc">Full-season players, 2014&ndash;16 &mdash; the seasons where all three leagues have complete player-level data. <b>NFL</b>: hard cap, no max salary. <b>MLB</b>: no cap. <b>NBA</b>: soft cap with a max salary.</p>
+    <div class="grid2" id="cd-paygrid"></div>
+    <p class="readout" id="r-cd-pay"></p>
+  </div>
+  <div class="card">
+    <h2>The pay ladder</h2>
+    <p class="desc">Salary at each percentile, as a multiple of that league's minimum (log scale). A line flat at <b>1&times;</b> means those players are paid the minimum.</p>
+    <div class="legend" id="l-cd-pct"></div>
+    <div class="chart" id="c-cd-pct"></div>
+    <p class="readout" id="r-cd-pct"></p>
+  </div>
+  <div class="card">
+    <h2>The middle class over time</h2>
+    <p class="desc">Share of all player pay going to the middle half of earners (players ranked 25th&ndash;75th percentile). Marked: MLB owner collusion (1985&ndash;87) and the NBA's 2017 CBA, which raised the max (supermax).</p>
+    <div class="legend" id="l-cd-mid"></div>
+    <div class="chart" id="c-cd-mid"></div>
+    <p class="readout" id="r-cd-mid"></p>
+    <details class="dtable"><summary>Show data table</summary><div class="dtable-body" id="t-cd-mid"></div></details>
+  </div>
+  <div class="card">
+    <h2>Players' share of league revenue</h2>
+    <p class="desc">The capped leagues guarantee players a fixed share by contract; MLB guarantees none. Revenue definitions differ by league, so these compare in magnitude, not to the decimal.</p>
+    <div style="overflow-x:auto"><table class="cf" id="cd-labor"></table></div>
+  </div>
+  <div class="card">
+    <h2>Method &amp; caveats</h2>
+    <p class="desc"><b>Data.</b> Standings: Basketball-Reference (NBA), Hockey-Reference (NHL), Wikipedia validated game-for-game against nflverse (NFL), Lahman (MLB). Salaries: Basketball-Reference cap sheets (NBA 2006&ndash;26), OverTheCap via nflverse (NFL 2014&ndash;25), Lahman (MLB 1985&ndash;2016; no complete public MLB player-salary source exists after 2016).</p>
+    <p class="desc"><b>Population.</b> A player-season counts only if pay &ge; that season's league minimum, which drops 10-day deals, two-way contracts, practice squads, and partial-season call-ups. All pay measures are rank-based shares, so leagues with different pay levels and roster sizes compare fairly.</p>
+    <p class="desc"><b>Limits.</b> Each cap arrived inside a larger agreement (NFL 1993 also brought true free agency; NHL 2005 added revenue sharing and earlier free agency), so the experiments test the <i>cap package</i>, not the cap alone. Cross-league pay gaps also reflect sport structure &mdash; roster size and MLB's service-time system (pre-arbitration and arbitration years) shape pay as much as any cap does.</p>
   </div>
 </section>
 
@@ -956,6 +1012,115 @@ rsel.addEventListener("change",()=>{refreshRTeams();renderRoster();});
 rtsel.addEventListener("change",renderRoster);
 refreshRTeams();
 
+// ---------- CAP DEBATE ----------
+const CD_COLOR={NBA:"--s1",NFL:"--s2",MLB:"--s3",NHL:"--s5"};
+const VERDICT_CLASS={"Supported":"v-legal","Partly supported":"v-ruinous","Challenged":"v-illegal"};
+// generic line chart with a numeric x-axis (years or percentiles)
+function xyChart(mountSel,cfg){
+  const {svg,tip}=baseSVG($(mountSel));
+  const Q={l:48,r:62,t:22,b:36}, w=VW-Q.l-Q.r, h=VH-Q.t-Q.b;
+  const [x0,x1]=cfg.x, [y0,y1]=cfg.y;
+  const ty=v=>cfg.ylog?Math.log10(v):v;
+  const xS=v=>Q.l+(v-x0)/(x1-x0)*w, yS=v=>Q.t+h-(ty(v)-ty(y0))/(ty(y1)-ty(y0))*h;
+  cfg.yticks.forEach(t=>{const y=yS(t);
+    svg.appendChild(E("line",{x1:Q.l,y1:y,x2:Q.l+w,y2:y,stroke:cssv("--grid"),"stroke-width":1}));
+    const tx=E("text",{x:Q.l-8,y:y+3.5,"text-anchor":"end","font-size":10.5,fill:cssv("--muted"),"font-family":"ui-monospace,Menlo,monospace"});
+    tx.textContent=cfg.yfmt(t);svg.appendChild(tx);});
+  cfg.xticks.forEach(t=>{const tx=E("text",{x:xS(t),y:Q.t+h+16,"text-anchor":"middle","font-size":10,fill:cssv("--muted"),"font-family":"ui-monospace,Menlo,monospace"});
+    tx.textContent=cfg.xfmt(t);svg.appendChild(tx);});
+  (cfg.events||[]).forEach((ev,i)=>{const x=xS(ev.x);
+    svg.appendChild(E("line",{x1:x,y1:Q.t,x2:x,y2:Q.t+h,stroke:cssv("--axis"),"stroke-width":1.2,"stroke-dasharray":"4 3"}));
+    const tx=E("text",{x:x+4,y:Q.t+10+i*13,"font-size":10,fill:cssv("--ink-2"),"font-weight":600,"font-family":"system-ui,-apple-system,sans-serif"});
+    tx.textContent=ev.label;svg.appendChild(tx);});
+  const gap=cfg.gap||1.5, ends=[];
+  cfg.series.forEach(s=>{
+    let d="",prev=null;
+    s.pts.forEach(([x,y])=>{if(y==null){prev=null;return;}
+      d+=(prev!=null&&x-prev<=gap?"L":"M")+xS(x).toFixed(1)+" "+yS(y).toFixed(1)+" ";prev=x;});
+    svg.appendChild(E("path",{d,fill:"none",stroke:cssv(s.color),"stroke-width":2.2,"stroke-linejoin":"round","stroke-linecap":"round"}));
+    const last=s.pts.filter(p=>p[1]!=null).slice(-1)[0];
+    if(last){svg.appendChild(E("circle",{cx:xS(last[0]),cy:yS(last[1]),r:3.5,fill:cssv(s.color),stroke:cssv("--surface"),"stroke-width":1.5}));
+      ends.push({x:xS(last[0])+7,y:yS(last[1])+4,t:s.label});}
+  });
+  // direct end-labels, nudged apart so lines ending near each other stay legible
+  ends.sort((a,b)=>a.y-b.y);
+  for(let i=1;i<ends.length;i++) if(Math.abs(ends[i].x-ends[i-1].x)<40 && ends[i].y-ends[i-1].y<15) ends[i].y=ends[i-1].y+15;
+  ends.forEach(e=>{const lb=E("text",{x:e.x,y:e.y,"font-size":11,"font-weight":600,fill:cssv("--ink-2"),"font-family":"ui-monospace,Menlo,monospace"});
+    lb.textContent=e.t;svg.appendChild(lb);});
+  const xs=[...new Set(cfg.series.flatMap(s=>s.pts.map(p=>p[0])))].sort((a,b)=>a-b);
+  const cross=E("line",{y1:Q.t,y2:Q.t+h,stroke:cssv("--axis"),"stroke-width":1,opacity:0});svg.appendChild(cross);
+  const hit=E("rect",{x:Q.l,y:Q.t,width:w,height:h,fill:"transparent"});svg.appendChild(hit);
+  hit.addEventListener("mousemove",ev=>{
+    const r=svg.getBoundingClientRect(), sx=(ev.clientX-r.left)/r.width*VW;
+    const xv=x0+(sx-Q.l)/w*(x1-x0); const x=xs.reduce((a,b)=>Math.abs(b-xv)<Math.abs(a-xv)?b:a);
+    cross.setAttribute("x1",xS(x));cross.setAttribute("x2",xS(x));cross.setAttribute("opacity",1);
+    const rows=cfg.series.map(s=>{const p=s.pts.find(q=>q[0]===x);return p&&p[1]!=null?
+      `<div class="t-row"><span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${cssv(s.color)};margin-right:5px"></span>${s.label}</span><span class="v">${cfg.yfmt(p[1],true)}</span></div>`:"";}).join("");
+    if(!rows){tip.style.opacity=0;return;}
+    tip.innerHTML=`<div class="t-title mono">${cfg.xfmt(x,true)}</div>${rows}`;
+    tip.style.left=xS(x)/VW*r.width+"px";tip.style.top=(Q.t+20)/VH*r.height+"px";tip.style.opacity=1;});
+  hit.addEventListener("mouseleave",()=>{tip.style.opacity=0;cross.setAttribute("opacity",0);});
+}
+function renderCapDebate(){
+  const C=DATA.capstudy, pct=v=>v==null?"&ndash;":Math.round(v*100)+"%";
+  // scorecard
+  $("#cd-claims").innerHTML=`<thead><tr><th>Claim</th><th>Verdict</th><th>What the data shows</th></tr></thead><tbody>`+
+    C.claims.map(c=>`<tr><td class="tradename" style="min-width:180px">${c.claim}</td>
+      <td><span class="verdict ${VERDICT_CLASS[c.verdict]||"v-ruinous"}">${c.verdict}</span></td>
+      <td class="reason" style="font-size:12.5px;color:var(--ink-2);min-width:280px">${c.evidence}</td></tr>`).join("")+`</tbody>`;
+  // balance over time
+  const L=["NFL","NHL","MLB","NBA"];
+  legend("#l-cd-ns",L.map(l=>({label:`${l} &middot; ${C.cap_types[l]}`,color:CD_COLOR[l]})));
+  xyChart("#c-cd-ns",{x:[1984,2026],y:[1,3.4],yticks:[1,1.5,2,2.5,3],xticks:[1985,1990,1995,2000,2005,2010,2015,2020,2025],
+    xfmt:(v,t)=>t?`${v} season`:"'"+String(v).slice(2),yfmt:(v,t)=>v.toFixed(t?2:1),
+    events:[{x:1994,label:"NFL hard cap"},{x:2005,label:"NHL hard cap"}],
+    series:L.map(l=>({label:l,color:CD_COLOR[l],pts:C.ns_series[l]}))});
+  const lr=Object.fromEntries(C.longrun.map(r=>[r.league,r]));
+  $("#r-cd-ns").innerHTML=`Long-run average, 1985&ndash;2025: <b>NFL ${lr.NFL.ns.toFixed(2)}</b>, NHL ${lr.NHL.ns.toFixed(2)}, <b>MLB ${lr.MLB.ns.toFixed(2)}</b>, <b>NBA ${lr.NBA.ns.toFixed(2)}</b>. The capped NBA is by far the least balanced league; uncapped MLB sits between the two hard-cap leagues and the NBA. Sport structure sets the level &mdash; though MLB's spread has widened lately (${lr.MLB.ns_recent.toFixed(2)} since 2015).`;
+  const yrs=[...new Set(L.flatMap(l=>C.ns_series[l].map(p=>p[0])))].sort((a,b)=>a-b);
+  const at=(l,y)=>{const p=C.ns_series[l].find(q=>q[0]===y);return p?p[1].toFixed(2):null;};
+  fillTable("t-cd-ns",["Season start",...L],yrs.map(y=>[y,...L.map(l=>at(l,y))]));
+  // experiments
+  $("#cd-exp").innerHTML=`<thead><tr><th>Cap event</th><th>Spread before &rarr; after</th><th>Net of controls</th><th>p-value</th><th>Placebo rank</th><th>Persistence before &rarr; after</th></tr></thead><tbody>`+
+    C.experiments.map(e=>`<tr><td class="tradename">${e.name}</td>
+      <td class="tiercell">${e.pre_ns.toFixed(2)} &rarr; ${e.post_ns.toFixed(2)}</td>
+      <td class="tiercell">${e.did_ns>0?"+":""}${e.did_ns.toFixed(2)}</td>
+      <td class="tiercell">${e.p_ns.toFixed(3)}${e.p_ns<0.05?" &#10003;":""}</td>
+      <td class="tiercell">${e.placebo_pctile===0?`bigger drop than all ${e.placebo_n} fake years`:`${Math.round(e.placebo_pctile*100)}th pctile of ${e.placebo_n}`}</td>
+      <td class="tiercell">${e.pre_pers.toFixed(2)} &rarr; ${e.post_pers.toFixed(2)} (p ${e.p_pers.toFixed(3)})</td></tr>`).join("")+`</tbody>`;
+  const nhl=C.experiments.find(e=>e.name==="NHL hard cap (2005)"), nfl=C.experiments.find(e=>e.name==="NFL hard cap (1994)");
+  $("#r-cd-exp").innerHTML=`Both hard caps coincided with <b>more balance</b>, and in both cases the change is larger than any placebo year. The <b>NHL</b> result is statistically significant (spread p=${nhl.p_ns.toFixed(3)}, persistence p=${nhl.p_pers.toFixed(3)}) even though its 2005 switch from ties to shootouts pushes the other way. The <b>NFL</b> effect is smaller and not significant on spread (p=${nfl.p_ns.toFixed(2)}). A hard cap <i>can</i> help &mdash; but it is not what makes the NFL balanced: the NFL was already the most balanced league before its cap.`;
+  // pay shape: six small panels
+  const P=Object.fromEntries(C.pay_common.map(r=>[r.league,r])), PL=["NFL","MLB","NBA"];
+  const panels=[["middle","Middle half's share of all pay",.5,v=>pct(v)],["bottom50","Bottom half's share of all pay",.5,v=>pct(v)],
+    ["top1","Top 1%'s share of all pay",.12,v=>pct(v)],["near_min","Players paid within 2&times; the minimum",.6,v=>pct(v)],
+    ["team_top20pct","Team payroll to its top 20% of players",.8,v=>pct(v)],["median_to_min","Median salary &divide; league minimum",7,v=>v.toFixed(1)+"x"]];
+  $("#cd-paygrid").innerHTML=panels.map(([k,t])=>`<div><p class="cap" style="font-size:12px;font-weight:600;color:var(--ink-2);margin:4px 0 6px">${t}</p><div class="chart" id="c-cd-${k}"></div></div>`).join("");
+  panels.forEach(([k,,mx,f])=>hBar(`#c-cd-${k}`,{items:PL.map(l=>({label:l,value:P[l][k],color:CD_COLOR[l]})),max:mx,fmt:f}));
+  $("#r-cd-pay").innerHTML=`The <b>NBA</b> &mdash; the league with a max salary &mdash; has the biggest middle class (${pct(P.NBA.middle)} of pay vs ${pct(P.NFL.middle)} NFL, ${pct(P.MLB.middle)} MLB), the smallest top-1% share, and the least top-heavy rosters. The <b>NFL</b>'s hard cap without a max produces a pay shape much closer to uncapped <b>MLB</b>: about half of each league's players are paid near the minimum.`;
+  // pay ladder
+  legend("#l-cd-pct",PL.map(l=>({label:l,color:CD_COLOR[l]})));
+  xyChart("#c-cd-pct",{x:[5,95],y:[.9,40],ylog:true,yticks:[1,2,5,10,20,40],xticks:[5,25,50,75,95],gap:5.5,
+    xfmt:(v,t)=>t?v+"th percentile":v+"th",yfmt:(v,t)=>(t?v.toFixed(2):v)+"x",
+    series:PL.map(l=>({label:l,color:CD_COLOR[l],pts:C.percentiles[l]}))});
+  const mp=Object.fromEntries(C.percentiles.MLB), np=Object.fromEntries(C.percentiles.NFL), bp=Object.fromEntries(C.percentiles.NBA);
+  $("#r-cd-pct").innerHTML=`MLB's line sits flat at the minimum through the 25th percentile (${mp[25].toFixed(2)}x) &mdash; the bottom quarter of the league is paid the minimum, by rule, during pre-arbitration years. The NFL's median player earns ${np[50].toFixed(1)}x the minimum; the NBA's ${bp[50].toFixed(1)}x. For the bottom of MLB and the NFL, <b>the minimum salary is the pay</b>.`;
+  // middle class over time
+  legend("#l-cd-mid",PL.map(l=>({label:l,color:CD_COLOR[l]})));
+  xyChart("#c-cd-mid",{x:[1985,2026],y:[.1,.46],yticks:[.1,.2,.3,.4],xticks:[1985,1990,1995,2000,2005,2010,2015,2020,2025],
+    xfmt:(v,t)=>t?String(v):"'"+String(v).slice(2),yfmt:v=>Math.round(v*100)+"%",
+    events:[{x:1986,label:"MLB collusion"},{x:2018,label:"NBA supermax"}],
+    series:PL.map(l=>({label:l,color:CD_COLOR[l],pts:C.pay_trend[l].map(r=>[r[0],r[1]])}))});
+  const s=C.nba_middle_shift;
+  $("#r-cd-mid").innerHTML=`After the 2017 CBA raised the NBA's max (the supermax), its middle half's share fell from <b>${pct(s.before)}</b> (2006&ndash;16) to <b>${pct(s.after)}</b> (2018&ndash;26) and inequality rose (Gini ${s.gini_before.toFixed(2)} &rarr; ${s.gini_after.toFixed(2)}): loosening the ceiling on stars came out of the middle. MLB's most equal pay came during the 1985&ndash;87 owner collusion &mdash; compression by suppressing salaries, not by lifting the middle.`;
+  const ys=[...new Set(PL.flatMap(l=>C.pay_trend[l].map(r=>r[0])))].sort((a,b)=>a-b);
+  const mid=(l,y)=>{const r=C.pay_trend[l].find(q=>q[0]===y);return r?pct(r[1]):null;};
+  fillTable("t-cd-mid",["Season",...PL.map(l=>l+" middle half")],ys.map(y=>[y,...PL.map(l=>mid(l,y))]));
+  // labor share
+  $("#cd-labor").innerHTML=`<thead><tr><th>League</th><th>Players' share</th><th>Basis</th></tr></thead><tbody>`+
+    C.labor_share.map(r=>`<tr><td class="tradename">${r.league}</td><td class="tiercell">${r.share}</td><td class="reason" style="font-size:12.5px;color:var(--ink-2)">${r.basis}</td></tr>`).join("")+`</tbody>`;
+}
+
 // ---------- tabs ----------
 const rendered={};
 function activate(tab){
@@ -969,6 +1134,7 @@ function activate(tab){
     if(tab==="apron")renderApron();
     if(tab==="leagues")renderLeagues();
     if(tab==="roster"){refreshRTeams();renderRoster();renderStageWins();}
+    if(tab==="capdebate")renderCapDebate();
     rendered[tab]=true;
   }
 }

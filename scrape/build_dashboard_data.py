@@ -203,6 +203,10 @@ out["apron_agg"] = [{
 with open(os.path.join(DATA, "cross_league.json")) as f:
     out["cross"] = json.load(f)
 
+# ---- CAP STUDY (does a salary cap help? — MLB lockout question) ----
+with open(os.path.join(DATA, "capstudy", "capstudy_summary.json")) as f:
+    out["capstudy"] = json.load(f)
+
 # era metadata for shading
 out["eras"] = [
     {"name": "2005 CBA", "start": "2005-06", "end": "2010-11"},
