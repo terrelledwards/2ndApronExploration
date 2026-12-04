@@ -115,6 +115,28 @@ Builder: `scrape/build_roster_archetypes.py` → `player_archetypes.csv`, `team_
 - **Validation:** mean wins by stage — Contender **51.5** > Aging 46.6 > Top-Heavy 40.3 > Retooling 39.5 > Ascending 38.2 > Rebuilding **25.9**. And **15 of the last 21 champions** were built as Contenders. below-replacement share correlates −0.59 with wins; star count +0.57; net surplus +0.51.
 - **Window & blockers:** the contention window is the Ascending→Contender run; it closes at Top-Heavy/Aging. "Contract blockers" = overpaid Max Anchors (e.g., 2024-25 Suns: Durant/Beal/Booker all ~35% of cap) — exactly the deals the apron makes near-impossible to move, tying back to the "doomed by contracts" test.
 
+### ✅ Cap study: would a salary cap help MLB? (2026-12-03, prompted by the MLB lockout)
+Builders: `scrape/capstudy_*.py` → `data/capstudy/` (scored claims in `capstudy_summary.json`). Dashboard: "Cap Debate" tab. Write-up: claude.ai doc *Does a Salary Cap Help? Testing the Case During the MLB Lockout*.
+Tests a thesis that a cap mainly helps owners, needn't improve balance, and needn't help players below the stars. Eight claims, scored Supported / Partly supported / Challenged:
+
+| Claim | Verdict | Headline evidence |
+|---|---|---|
+| A cap isn't guaranteed to improve balance | Supported | NBA (capped) least balanced: Noll-Scully 2.76 vs MLB (uncapped) 1.78. Hard caps nudge it: NHL 2005 1.74 → 1.48 (p = 0.018); NFL 1994 not significant |
+| A cap strictly helps owners | Challenged | Caps guarantee players 48-51%; uncapped MLB players fell to an estimated 38-44% by 2014-15 |
+| Owners' share grows with each capped CBA | Partly supported | One big cut in 2011-13 (NBA 57% → ~50%, NHL 57% → 50%, NFL ~4 pts like for like), flat or slightly back since; MLB owners gained more without a cap |
+| A cap raises franchise values | Challenged | Forbes avg value since 2001: NBA 26x, NFL 11x, MLB 9x, NHL 7x; 3 of 4 cap events trailed MLB's growth |
+| A minimum, not a payroll floor, helps low earners | Supported | MLB's bottom quarter is paid 1.00-1.03x the minimum; 47% of NFL players earn within 2x of it |
+| A cap doesn't help middle-wage players | Supported | NFL middle half 27% of pay vs MLB 25%; NBA's fell 41% (1991-96) → 30% (2018-26) |
+| NBA-style max makes rosters top-heavy | Partly supported | Not league-wide (top 20% of roster: NBA 53% vs 60-61%), but contenders put 58% into their top 3 vs 52% for bottom teams |
+| NFL-style (no max) leaves a few rich, most with little | Supported | NFL top 1% takes 8% of pay (most of any league); median player 2.3x the minimum |
+
+- **Round 1 (balance + pay distribution):** four-league standings 1984-2025; unified full-season salary spine (pay ≥ league minimum) for NBA, NFL 2014-25 (OverTheCap via nflverse), MLB 1985-2016 (Lahman); difference-in-differences + placebo years for the NFL-1994 and NHL-2005 hard caps.
+- **Round 2 (2026-12-03/04):**
+  - *NBA max eras:* NBA salaries extended to 1990-91 (`capstudy_nba_history.py`). The 1996 free-agent boom, not the max, cut the middle (41% → 35%); the 1999 max pulled the top 1% back from its 8.6% peak (1997-98) to ~5%, but the money went to the next 9% (near-max players, 23% → 30%), not the middle; the 2017 supermax pushed the next 9% to 32% and the middle to 30%.
+  - *Contenders* (`capstudy_contenders.py`, win% quartiles): NBA contenders' top-3 share 52% (1990s) → 58% (2018-26) vs bottom teams 46% → 52%; only 17% of bottom teams hold a top-2% contract vs 41% of contenders; contenders' payroll edge shrank 1.10x → 1.04x the average. NBA-specific: NFL contenders ≈ bottom teams, MLB contenders *less* top-heavy (they outspend across the roster, 1.17x vs 0.83x).
+  - *Owners* (`capstudy_owners.py`, data in `data/capstudy/owners/`, every row sourced + verified flag): players' share by CBA for NFL/NBA/NHL and published MLB estimates; Forbes franchise values 1999-2025 (Rodney Fort's transcriptions); value/revenue multiples rose everywhere (NBA 4.4x → 13.8x, MLB 2.5x → 6.4x). MLB's current 50-50 proposal, after 17-22% overhead deductions, ≈ 39-42% of gross — about today's estimated level.
+- **Caveats:** caps arrived inside larger agreements (tests are of the cap *package*); revenue bases differ by league and the NFL changed its base in 2006 and 2011; MLB player salaries stop at 2016 (no complete public source after); franchise values are Forbes estimates, not sale prices; NHL player salaries not covered.
+
 ## 5. Data sources — verified 2026-07-16
 
 | Data | Source | Status |
@@ -128,7 +150,12 @@ Builder: `scrape/build_roster_archetypes.py` → `player_archetypes.csv`, `team_
 | Stats, standings, playoffs, awards | Basketball-Reference | ✅ Works |
 | stats.nba.com (nba_api) | NBA official | ❌ Times out from this environment; not needed (B-Ref covers it) |
 | CBA rules ground truth | Larry Coon's CBA FAQ (cbafaq.com) | Untested; static site, low risk |
-| Other leagues | PSR docs, MLB CBT history, OverTheCap | Untested yet |
+| Other leagues | PSR docs, MLB CBT history, OverTheCap | ✅ Used in W4 + cap study |
+| MLB salaries + standings (cap study) | Lahman database (CRAN `Lahman` package, read with pyreadr) | ✅ Salaries 1985-2016 only. B-Ref MLB salaries rejected: payroll URLs redirect to current contracts; 2025 player pages cover 543 of 1,470 players |
+| NFL salaries (cap study) | OverTheCap cap numbers via nflverse `historical_contracts.parquet` | ✅ Complete 2014-25. One row per *contract* repeating full history: dedupe on `otc_id` first |
+| NFL standings (cap study) | Wikipedia season pages, validated vs nflverse games | ✅ Pro-Football-Reference returns 403 to scripts |
+| NHL standings (cap study) | Hockey-Reference | ✅ |
+| CBA revenue splits, franchise values (cap study) | Coon's CBA FAQ, NHL CBA FAQ, Vrooman (2012), BLS MLR, Forbes via Rodney Fort's Sports Business Data | ✅ `data/capstudy/owners/`; Sportico history tables blocked automated access |
 
 **~~Biggest gap~~ (RESOLVED 2026-07-20):** league-wide historical salary-by-season table is now built. Solved via option (b)-adjacent: B-Ref *team-season* pages (not per-player) — one `salaries2` table each, ~650 throttled+cached requests. Outputs:
 - `data/salaries_by_season.csv` — raw team × season × player × salary (12,186 rows)
@@ -146,8 +173,13 @@ Validated against known values (Kobe $30.5M/2013-14, Curry $59.6M/2025-26, GSW $
 
 One page per workstream: parity (odds concentration timeline), trades (volume + type by year), FA (signing-date distributions), compensation (surplus-value scatter: pay% vs. impact tier, animated by season), punitiveness (payroll cost across CBAs). Report narrates; dashboard lets readers explore.
 
-## 7. Immediate next steps
+## 7. Next steps (updated 2026-12-04)
 
-1. Verify data availability: pull one season each of Spotrac salaries, RealGM transactions, RAPTOR archive, LEBRON — confirm access and formats.
-2. Build the player-season spine (player × season × salary × % of cap × experience × metric tier), 2005-present.
-3. Compute first parity metrics (3a) as proof of concept.
+~~1. Verify data availability~~ · ~~2. Build the player-season spine~~ · ~~3. First parity metrics~~ — all done (see ✅ sections above).
+
+Open items:
+1. **W3 punitiveness index** (all-in cost of an identical payroll under each CBA) — not started.
+1b. **W2 compensation remainder:** the surplus map and stars' share of the cap are on the Compensation tab, and the middle-class squeeze is now covered by the cap study; supermax uptake/outcomes and "should stars take less" remain.
+2. **Extension-vs-FA share** (needs an extension flag from B-Ref contract pages).
+3. **Cap study follow-ups:** MLB pay shape after 2016 if a complete public salary source appears (would test the 2022 minimum raise to $700K); NHL player salaries; re-check the Sportico value history and the NYT 48.8% NFL figure, which couldn't be opened automatically; update when MLB's lockout settles on actual CBA terms.
+4. **W5 mini-projects** 1, 3, 4, 5 (draft pick value, is parity good for the league, spending elasticities, BRI split modeling).
