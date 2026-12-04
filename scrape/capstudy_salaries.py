@@ -36,7 +36,10 @@ MLB_MIN = {1985: 60000, 1986: 60000, 1987: 62500, 1988: 62500, 1989: 68000, 1990
            2015: 507500, 2016: 507500, 2025: 760000}
 NFL_MIN = {2014: 420000, 2015: 435000, 2016: 450000, 2017: 465000, 2018: 480000, 2019: 495000,
            2020: 610000, 2021: 660000, 2022: 705000, 2023: 750000, 2024: 795000, 2025: 840000}
-NBA_MIN = {2006: 398762, 2007: 412718, 2008: 427163, 2009: 442114, 2010: 457588, 2011: 473604,
+NBA_MIN = {1991: 120000, 1992: 130000, 1993: 140000, 1994: 150000, 1995: 150000, 1996: 225000,
+           1997: 247500, 1998: 272250, 1999: 287500, 2000: 301875, 2001: 316969, 2002: 332817,
+           2003: 349458, 2004: 366931, 2005: 385277,
+           2006: 398762, 2007: 412718, 2008: 427163, 2009: 442114, 2010: 457588, 2011: 473604,
            2012: 473604, 2013: 473604, 2014: 490180, 2015: 507336, 2016: 525093, 2017: 543471,
            2018: 815615, 2019: 838464, 2020: 898310, 2021: 898310, 2022: 925258, 2023: 953011,
            2024: 1119563, 2025: 1157153, 2026: 1272870}
@@ -49,6 +52,14 @@ nba = nba.dropna(subset=["total_salary"])
 nba["year"] = nba.season.str[:4].astype(int) + 1
 frames.append(pd.DataFrame({"league": "NBA", "year": nba.year, "player_id": nba.player_id,
                             "player": nba.player, "salary": nba.total_salary}))
+# NBA 1990-91..2004-05 (capstudy_nba_history.py): team rows -> one row per player-season
+hist = os.path.join(OUT, "nba_salaries_1991_2005.csv")
+if os.path.exists(hist):
+    h = pd.read_csv(hist).dropna(subset=["salary", "player_id"])
+    h = h.groupby(["player_id", "season_end"], as_index=False).agg(player=("player", "first"),
+                                                                   salary=("salary", "sum"))
+    frames.append(pd.DataFrame({"league": "NBA", "year": h.season_end.astype(int),
+                                "player_id": h.player_id, "player": h.player, "salary": h.salary}))
 
 # ---- NFL ----
 nfl = pd.read_parquet(os.path.join(CACHE, "nfl", "historical_contracts.parquet"))

@@ -17,7 +17,7 @@ All measures are scale-free so leagues with different pay levels and roster size
     team_top20pct     share going to the top 20% of its paid players (roster-size neutral)
 
 Windows: common years 2014-2016 (all three leagues have complete player data), NBA vs MLB
-2006-2016, and each league's full series (NBA 2006-26, NFL 2014-25, MLB 1985-2016).
+2006-2016, and each league's full series (NBA 1991-2026, NFL 2014-25, MLB 1985-2016).
 
 Outputs: data/capstudy/paydist_by_year.csv, data/capstudy/paydist_summary.csv,
          data/capstudy/pay_percentiles.csv (percentile curves for charting)
@@ -66,8 +66,12 @@ ly = pd.DataFrame(rows)
 
 # ---------------- within-team concentration ----------------
 team_rows = []
-nba = pd.read_csv(os.path.join(DATA, "team_player_salaries.csv")).dropna(subset=["salary"])
-nba["year"] = nba.season.str[:4].astype(int) + 1
+nba = pd.read_csv(os.path.join(DATA, "team_player_salaries.csv"))
+hist = os.path.join(OUT, "nba_salaries_1991_2005.csv")          # 1990-91..2004-05 history
+if os.path.exists(hist):
+    nba = pd.concat([pd.read_csv(hist), nba], ignore_index=True)
+nba = nba.dropna(subset=["salary"])
+nba["year"] = nba.season_end.astype(int)
 team_rows.append(nba.assign(league="NBA")[["league", "year", "team", "salary"]])
 lah = os.path.join(CACHE, "lahman", "x", "Lahman", "data")
 ml = list(pyreadr.read_r(os.path.join(lah, "Salaries.RData")).values())[0]

@@ -8,7 +8,17 @@
   {
    "claim": "A salary cap is a measure that strictly helps owners",
    "verdict": "Challenged",
-   "evidence": "Uncapped MLB pays players roughly half of revenue, about what the capped leagues guarantee by contract (NFL ~48%, NBA 49-51%, NHL 50%); Zimbalist (2010) notes MLB's share 'appears to be lower than the three leagues with a salary cap.' Caps fix players' share and limit stars' upside, but going without one has not bought MLB players a bigger slice. MLB figures are approximate and revenue definitions differ."
+   "evidence": "A cap is a two-sided contract: it caps players' share but also guarantees it (NFL 48%+, NBA 49-51%, NHL 50%), and owners must pay any shortfall. Uncapped MLB players have done worse, not better: independent estimates put their share at 38-44% of revenue by 2014-15, down from ~56% in 2002 (MLB's own net-revenue figure is 48.5-51.7%). Owners gained in both systems; the cap's distinct benefit to them is cost certainty, not a bigger slice."
+  },
+  {
+   "claim": "Owners' share of revenue has grown with each capped CBA",
+   "verdict": "Partly supported",
+   "evidence": "Owners won once, in the 2011-13 round: NBA players went from a guaranteed 57% to ~50%, NHL players from up to 57% to 50%, and NFL players lost about 4 points once the revenue base change is netted out. Since then it has held or tilted back (NFL 2020 floor rose to 48%; NBA 2023 kept 51% and widened the revenue base). The same decade, uncapped MLB owners gained more on independent estimates, so the trend is league-wide, not cap-driven."
+  },
+  {
+   "claim": "A cap helps owners by raising franchise values",
+   "verdict": "Challenged",
+   "evidence": "Forbes average team value, 2001 to latest list: NBA 26x, NFL 11x, uncapped MLB 9x, hard-capped NHL 7x. In the two years after the NHL's 2005 hard cap, its values rose 10% vs MLB's 30%; after the 2011 CBAs, NBA +38% and NFL +12% vs MLB +42%. Only the NHL's 2013 deal beat MLB (+72% vs +34%), alongside a record Canadian TV deal. Values track media money, not cap rules."
   },
   {
    "claim": "Low earners are helped by a minimum salary, not a payroll floor",
@@ -17,13 +27,13 @@
   },
   {
    "claim": "A salary cap doesn't improve outcomes for middle-wage players",
-   "verdict": "Partly supported",
-   "evidence": "A cap alone does little: the hard-capped NFL's middle half earns 27% of pay vs 25% in uncapped MLB. The NBA's much larger middle (33%) comes with a MAX salary. And when the NBA raised the max in 2017 (supermax), its middle share fell from 34% to 30%. It's the ceiling on stars, not the cap, that feeds the middle."
+   "verdict": "Supported",
+   "evidence": "The hard-capped NFL's middle half earns 27% of pay vs 25% in uncapped MLB (2014-16). The capped NBA's middle is larger (33%) but has shrunk since the early '90s and never recovered: 41% (1991-96), 34% under the first max, 30% in the supermax era. The 1999 max cut the top 1%'s share (peak 9% in 1997-98), but that money went to the next tier of near-max players, not the middle."
   },
   {
    "claim": "NBA-style max contracts make rosters top-heavy",
-   "verdict": "Challenged",
-   "evidence": "Measured fairly (top 20% of each roster), NBA teams are the LEAST top-heavy: 53% of payroll vs 60% (NFL) and 61% (MLB); the league's top 1% takes the smallest share (5%). The top-heavy look comes from 15-man rosters, where 3 players are a fifth of the team."
+   "verdict": "Partly supported",
+   "evidence": "League-wide, no: measured by the top 20% of each roster, NBA teams are the least top-heavy (53% of payroll vs 60% NFL, 61% MLB). Among contenders, yes: top-quartile NBA teams put 58% of payroll into their top 3 players in 2018-26 vs 52% for bottom teams (up from 52% in the '90s), and 41% carry a top-2% contract vs 17%. The NBA is the only league where winning goes with top-heaviness (NFL: no gap; MLB: the reverse)."
   },
   {
    "claim": "NFL-style (no max) leaves a few rich and most with very little",
@@ -49,8 +59,8 @@
   },
   {
    "league": "MLB",
-   "share": "Roughly 50%, estimated to be drifting down (approximate; unverified)",
-   "basis": "Not guaranteed. Zimbalist, J. Sports Economics (2010): appears lower than the capped leagues"
+   "share": "~38-44% by 2014-15, down from ~56% in 2002 (independent estimates); 48.5-51.7% of 'net revenue' 2006-15 (MLB's own figures)",
+   "basis": "Not guaranteed. Bradbury (2021), Grow (FanGraphs 2015), Swartz (2016); AP from MLB data (2016)"
   }
  ],
  "cap_types": {
@@ -1427,6 +1437,111 @@
   ],
   "NBA": [
    [
+    1991,
+    0.409,
+    0.392,
+    0.227,
+    0.115
+   ],
+   [
+    1992,
+    0.409,
+    0.414,
+    0.21,
+    0.157
+   ],
+   [
+    1993,
+    0.41,
+    0.424,
+    0.197,
+    0.182
+   ],
+   [
+    1994,
+    0.425,
+    0.405,
+    0.21,
+    0.152
+   ],
+   [
+    1995,
+    0.426,
+    0.429,
+    0.189,
+    0.181
+   ],
+   [
+    1996,
+    0.409,
+    0.439,
+    0.19,
+    0.175
+   ],
+   [
+    1997,
+    0.357,
+    0.509,
+    0.156,
+    0.221
+   ],
+   [
+    1998,
+    0.352,
+    0.509,
+    0.156,
+    0.208
+   ],
+   [
+    1999,
+    0.342,
+    0.51,
+    0.153,
+    0.191
+   ],
+   [
+    2000,
+    0.327,
+    0.523,
+    0.147,
+    0.237
+   ],
+   [
+    2001,
+    0.335,
+    0.511,
+    0.155,
+    0.169
+   ],
+   [
+    2002,
+    0.342,
+    0.516,
+    0.145,
+    0.19
+   ],
+   [
+    2003,
+    0.337,
+    0.518,
+    0.139,
+    0.157
+   ],
+   [
+    2004,
+    0.334,
+    0.52,
+    0.135,
+    0.159
+   ],
+   [
+    2005,
+    0.339,
+    0.51,
+    0.143,
+    0.165
+   ],
+   [
     2006,
     0.349,
     0.503,
@@ -1580,5 +1695,1289 @@
   "after": 0.301,
   "gini_before": 0.502,
   "gini_after": 0.536
+ },
+ "nba_eras": [
+  {
+   "era": "1991-96",
+   "label": "Before the max",
+   "gini": 0.417,
+   "top1": 0.045,
+   "next9": 0.226,
+   "top10": 0.271,
+   "middle": 0.414,
+   "bottom50": 0.204,
+   "team_top3": 0.468
+  },
+  {
+   "era": "1997-99",
+   "label": "1996 free-agent boom, no max",
+   "gini": 0.509,
+   "top1": 0.076,
+   "next9": 0.284,
+   "top10": 0.361,
+   "middle": 0.351,
+   "bottom50": 0.155,
+   "team_top3": 0.532
+  },
+  {
+   "era": "2000-05",
+   "label": "First max (1999 CBA)",
+   "gini": 0.517,
+   "top1": 0.054,
+   "next9": 0.3,
+   "top10": 0.354,
+   "middle": 0.336,
+   "bottom50": 0.144,
+   "team_top3": 0.517
+  },
+  {
+   "era": "2006-17",
+   "label": "2005 & 2011 CBAs",
+   "gini": 0.504,
+   "top1": 0.046,
+   "next9": 0.291,
+   "top10": 0.337,
+   "middle": 0.339,
+   "bottom50": 0.149,
+   "team_top3": 0.52
+  },
+  {
+   "era": "2018-26",
+   "label": "Supermax (2017 CBA)",
+   "gini": 0.536,
+   "top1": 0.05,
+   "next9": 0.316,
+   "top10": 0.366,
+   "middle": 0.301,
+   "bottom50": 0.13,
+   "team_top3": 0.549
+  }
+ ],
+ "nba_shape": [
+  [
+   1991,
+   0.038,
+   0.232,
+   0.409,
+   0.392
+  ],
+  [
+   1992,
+   0.048,
+   0.232,
+   0.409,
+   0.414
+  ],
+  [
+   1993,
+   0.04,
+   0.229,
+   0.41,
+   0.424
+  ],
+  [
+   1994,
+   0.038,
+   0.22,
+   0.425,
+   0.405
+  ],
+  [
+   1995,
+   0.042,
+   0.221,
+   0.426,
+   0.429
+  ],
+  [
+   1996,
+   0.065,
+   0.224,
+   0.409,
+   0.439
+  ],
+  [
+   1997,
+   0.084,
+   0.275,
+   0.357,
+   0.509
+  ],
+  [
+   1998,
+   0.086,
+   0.275,
+   0.352,
+   0.509
+  ],
+  [
+   1999,
+   0.059,
+   0.303,
+   0.342,
+   0.51
+  ],
+  [
+   2000,
+   0.06,
+   0.308,
+   0.327,
+   0.523
+  ],
+  [
+   2001,
+   0.048,
+   0.303,
+   0.335,
+   0.511
+  ],
+  [
+   2002,
+   0.052,
+   0.301,
+   0.342,
+   0.516
+  ],
+  [
+   2003,
+   0.054,
+   0.294,
+   0.337,
+   0.518
+  ],
+  [
+   2004,
+   0.052,
+   0.305,
+   0.334,
+   0.52
+  ],
+  [
+   2005,
+   0.056,
+   0.292,
+   0.339,
+   0.51
+  ],
+  [
+   2006,
+   0.05,
+   0.287,
+   0.349,
+   0.503
+  ],
+  [
+   2007,
+   0.05,
+   0.295,
+   0.341,
+   0.51
+  ],
+  [
+   2008,
+   0.041,
+   0.294,
+   0.347,
+   0.501
+  ],
+  [
+   2009,
+   0.041,
+   0.286,
+   0.35,
+   0.496
+  ],
+  [
+   2010,
+   0.043,
+   0.276,
+   0.353,
+   0.49
+  ],
+  [
+   2011,
+   0.041,
+   0.286,
+   0.339,
+   0.501
+  ],
+  [
+   2012,
+   0.045,
+   0.295,
+   0.338,
+   0.501
+  ],
+  [
+   2013,
+   0.043,
+   0.295,
+   0.335,
+   0.5
+  ],
+  [
+   2014,
+   0.048,
+   0.296,
+   0.335,
+   0.5
+  ],
+  [
+   2015,
+   0.052,
+   0.291,
+   0.331,
+   0.508
+  ],
+  [
+   2016,
+   0.051,
+   0.291,
+   0.325,
+   0.511
+  ],
+  [
+   2017,
+   0.047,
+   0.295,
+   0.325,
+   0.526
+  ],
+  [
+   2018,
+   0.048,
+   0.291,
+   0.311,
+   0.528
+  ],
+  [
+   2019,
+   0.049,
+   0.294,
+   0.32,
+   0.521
+  ],
+  [
+   2020,
+   0.051,
+   0.318,
+   0.295,
+   0.538
+  ],
+  [
+   2021,
+   0.054,
+   0.328,
+   0.292,
+   0.542
+  ],
+  [
+   2022,
+   0.054,
+   0.335,
+   0.29,
+   0.544
+  ],
+  [
+   2023,
+   0.052,
+   0.322,
+   0.297,
+   0.541
+  ],
+  [
+   2024,
+   0.05,
+   0.318,
+   0.303,
+   0.533
+  ],
+  [
+   2025,
+   0.041,
+   0.325,
+   0.301,
+   0.537
+  ],
+  [
+   2026,
+   0.05,
+   0.312,
+   0.298,
+   0.539
+  ]
+ ],
+ "contenders": {
+  "nba_eras": [
+   {
+    "era": "1991-99: no max",
+    "c_top3": 0.519,
+    "b_top3": 0.461,
+    "c_top20": 0.493,
+    "b_top20": 0.444,
+    "c_star": 0.435,
+    "b_star": 0.053,
+    "c_payroll": 1.098,
+    "b_payroll": 0.873,
+    "n": 69
+   },
+   {
+    "era": "2000-05: first max",
+    "c_top3": 0.535,
+    "b_top3": 0.5,
+    "c_top20": 0.538,
+    "b_top20": 0.504,
+    "c_star": 0.5,
+    "b_star": 0.31,
+    "c_payroll": 1.082,
+    "b_payroll": 0.936,
+    "n": 46
+   },
+   {
+    "era": "2006-17",
+    "c_top3": 0.561,
+    "b_top3": 0.493,
+    "c_top20": 0.553,
+    "b_top20": 0.505,
+    "c_star": 0.441,
+    "b_star": 0.174,
+    "c_payroll": 1.056,
+    "b_payroll": 0.934,
+    "n": 93
+   },
+   {
+    "era": "2018-26: supermax",
+    "c_top3": 0.583,
+    "b_top3": 0.518,
+    "c_top20": 0.574,
+    "b_top20": 0.548,
+    "c_star": 0.412,
+    "b_star": 0.172,
+    "c_payroll": 1.043,
+    "b_payroll": 0.924,
+    "n": 68
+   }
+  ],
+  "cross": [
+   {
+    "league": "NBA",
+    "window": "2006-2026",
+    "c_top3": 0.57,
+    "b_top3": 0.504,
+    "c_top20": 0.562,
+    "b_top20": 0.523,
+    "c_star": 0.429,
+    "b_star": 0.173,
+    "c_payroll": 1.05,
+    "b_payroll": 0.93,
+    "n": 161
+   },
+   {
+    "league": "NFL",
+    "window": "2014-2025",
+    "c_top3": 0.291,
+    "b_top3": 0.289,
+    "c_top20": 0.611,
+    "b_top20": 0.602,
+    "c_star": 0.787,
+    "b_star": 0.716,
+    "c_payroll": 1.03,
+    "b_payroll": 0.944,
+    "n": 94
+   },
+   {
+    "league": "MLB",
+    "window": "1985-2016",
+    "c_top3": 0.372,
+    "b_top3": 0.416,
+    "c_top20": 0.583,
+    "b_top20": 0.618,
+    "c_star": 0.517,
+    "b_star": 0.303,
+    "c_payroll": 1.174,
+    "b_payroll": 0.834,
+    "n": 238
+   }
+  ],
+  "corr": {
+   "MLB": -0.173,
+   "NBA": 0.197,
+   "NFL": 0.099
+  }
+ },
+ "owners": {
+  "share_cba": [
+   {
+    "league": "NFL",
+    "label": "1993 CBA",
+    "y0": 1993,
+    "y1": 1997,
+    "low": 62.0,
+    "high": 64.0,
+    "basis": "Defined Gross Revenues (DGR: gate + national/local media; excludes most venue revenue)",
+    "source": "https://cdn.vanderbilt.edu/t2-my/my-prd/wp-content/uploads/sites/2119/2016/06/VROOMAN-NFL.pdf"
+   },
+   {
+    "league": "NFL",
+    "label": "1998 extension of 1993 CBA",
+    "y0": 1998,
+    "y1": 2001,
+    "low": 63.0,
+    "high": 63.0,
+    "basis": "DGR",
+    "source": "https://cdn.vanderbilt.edu/t2-my/my-prd/wp-content/uploads/sites/2119/2016/06/VROOMAN-NFL.pdf"
+   },
+   {
+    "league": "NFL",
+    "label": "2002 extension of 1993 CBA",
+    "y0": 2002,
+    "y1": 2005,
+    "low": 63.5,
+    "high": 65.5,
+    "basis": "DGR",
+    "source": "https://cdn.vanderbilt.edu/t2-my/my-prd/wp-content/uploads/sites/2119/2016/06/VROOMAN-NFL.pdf"
+   },
+   {
+    "league": "NFL",
+    "label": "2006 extension",
+    "y0": 2006,
+    "y1": 2010,
+    "low": 57.0,
+    "high": 58.0,
+    "basis": "Total Football Revenue (TR) = all football revenue less stadium/expense credits; base expanded from DGR to include local revenue (suites, signage, naming rights, local media)",
+    "source": "https://cdn.vanderbilt.edu/t2-my/my-prd/wp-content/uploads/sites/2119/2016/06/VROOMAN-NFL.pdf"
+   },
+   {
+    "league": "NFL",
+    "label": "2011 CBA",
+    "y0": 2011,
+    "y1": 2019,
+    "low": 47.0,
+    "high": 48.5,
+    "basis": "All Revenue (AR) - gross, no $1B off-the-top cost credit; 55% of League Media + 45% of NFL Ventures/Postseason + 40% of Local Revenue",
+    "source": "http://web.archive.org/web/20130115064011id_/https://www.nydailynews.com/sports/football/nfl-collective-bargaining-agreement-includes-opt-out-new-revenue-split-salary-cap-rookie-deals-article-1.162495"
+   },
+   {
+    "league": "NFL",
+    "label": "2020 CBA",
+    "y0": 2020,
+    "y1": 2030,
+    "low": 47.0,
+    "high": 48.5,
+    "basis": "All Revenue (AR)",
+    "source": "https://www.espn.com/nfl/story/_/id/28906786/nfl-players-approve-new-cba-2030"
+   },
+   {
+    "league": "NBA",
+    "label": "1995 CBA (signed 1996; owners reopened 1998)",
+    "y0": 1996,
+    "y1": 1998,
+    "low": null,
+    "high": 53.0,
+    "basis": "BRI (Basketball Related Income)",
+    "source": "http://web.archive.org/web/20050107021705id_/http://members.cox.net/lmcoon/salarycap.htm"
+   },
+   {
+    "league": "NBA",
+    "label": "1999 CBA",
+    "y0": 1999,
+    "y1": 2005,
+    "low": 55.0,
+    "high": 57.0,
+    "basis": "BRI",
+    "source": "http://web.archive.org/web/20050107021705id_/http://members.cox.net/lmcoon/salarycap.htm"
+   },
+   {
+    "league": "NBA",
+    "label": "2005 CBA",
+    "y0": 2006,
+    "y1": 2011,
+    "low": 57.0,
+    "high": 58.0,
+    "basis": "BRI",
+    "source": "http://web.archive.org/web/20090113190542id_/http://members.cox.net/lmcoon/salarycap.htm"
+   },
+   {
+    "league": "NBA",
+    "label": "2011 CBA",
+    "y0": 2012,
+    "y1": 2017,
+    "low": 49.0,
+    "high": 51.15,
+    "basis": "BRI",
+    "source": "http://web.archive.org/web/20131225024052id_/http://www.cbafaq.com/salarycap.htm"
+   },
+   {
+    "league": "NBA",
+    "label": "2017 CBA",
+    "y0": 2018,
+    "y1": 2023,
+    "low": 49.0,
+    "high": 51.0,
+    "basis": "BRI",
+    "source": "http://web.archive.org/web/20210102154439id_/http://www.cbafaq.com/salarycap.htm"
+   },
+   {
+    "league": "NBA",
+    "label": "2023 CBA",
+    "y0": 2024,
+    "y1": 2030,
+    "low": 51.0,
+    "high": 51.0,
+    "basis": "BRI (expanded: team & league licensing revenue added)",
+    "source": "https://sports.yahoo.com/nba-players-score-shared-revenue-130000564.html"
+   },
+   {
+    "league": "NHL",
+    "label": "1995 CBA (ended 1994-95 lockout; extended)",
+    "y0": 1995,
+    "y1": 2004,
+    "low": null,
+    "high": null,
+    "basis": "none (no revenue-linked cap)",
+    "source": "https://en.wikipedia.org/wiki/2004%E2%80%9305_NHL_lockout"
+   },
+   {
+    "league": "NHL",
+    "label": "2005 CBA",
+    "y0": 2006,
+    "y1": 2012,
+    "low": 54.0,
+    "high": 57.0,
+    "basis": "League-wide revenues (Hockey Related Revenue, HRR)",
+    "source": "http://web.archive.org/web/20110122203746id_/http://www.nhl.com/ice/page.htm?id=26366"
+   },
+   {
+    "league": "NHL",
+    "label": "2013 CBA",
+    "y0": 2013,
+    "y1": 2020,
+    "low": 50.0,
+    "high": 50.0,
+    "basis": "HRR",
+    "source": "https://www.bls.gov/opub/mlr/2013/article/the-hockey-lockout-of-2012.htm"
+   },
+   {
+    "league": "NHL",
+    "label": "2020 MOU extension (COVID)",
+    "y0": 2021,
+    "y1": 2026,
+    "low": 50.0,
+    "high": 50.0,
+    "basis": "HRR",
+    "source": "https://www.nhl.com/news/nhl-nhlpa-ratify-cba-extension-through-2025-26-season-317377214"
+   },
+   {
+    "league": "NHL",
+    "label": "2025 extension",
+    "y0": 2027,
+    "y1": 2030,
+    "low": 50.0,
+    "high": 50.0,
+    "basis": "HRR",
+    "source": "https://www.nhl.com/news/nhl-nhlpa-agree-on-4-year-extension-to-cba"
+   },
+   {
+    "league": "MLB",
+    "label": "ESTIMATE (2002 Basic Agreement era) - Bradbury",
+    "y0": 2002,
+    "y1": 2002,
+    "low": 54.0,
+    "high": 57.0,
+    "basis": "Total player salaries / total MLB revenue (Forbes & Financial World team revenues, compiled by Ozanian)",
+    "source": "https://campus.kennesaw.edu/colleges-departments/coles/research/docs/spring-2018/spring18-02.pdf"
+   },
+   {
+    "league": "MLB",
+    "label": "ESTIMATE (2012 Basic Agreement era) - Bradbury",
+    "y0": 2015,
+    "y1": 2015,
+    "low": 41.0,
+    "high": 44.0,
+    "basis": "Total player salaries / total MLB revenue (Forbes)",
+    "source": "https://campus.kennesaw.edu/colleges-departments/coles/research/docs/spring-2018/spring18-02.pdf"
+   },
+   {
+    "league": "MLB",
+    "label": "ESTIMATE (2002 Basic Agreement) - Grow/FanGraphs",
+    "y0": 2002,
+    "y1": 2002,
+    "low": 56.0,
+    "high": 56.0,
+    "basis": "MLB player payroll (Cot's Contracts, USA Today) / league revenue (Biz of Baseball)",
+    "source": "https://blogs.fangraphs.com/the-mlbpa-has-a-problem/"
+   },
+   {
+    "league": "MLB",
+    "label": "ESTIMATE (2012 Basic Agreement) - Grow/FanGraphs",
+    "y0": 2014,
+    "y1": 2014,
+    "low": 38.0,
+    "high": 40.0,
+    "basis": "MLB player payroll / league revenue",
+    "source": "https://blogs.fangraphs.com/the-mlbpa-has-a-problem/"
+   },
+   {
+    "league": "MLB",
+    "label": "ESTIMATE - Swartz/Hardball Times",
+    "y0": 2002,
+    "y1": 2002,
+    "low": 56.0,
+    "high": 56.0,
+    "basis": "Player salaries / revenue (author's calculations; method not specified)",
+    "source": "https://sabr.org/latest/swartz-indexing-the-minimum-salary-to-mlbam-and-tv-revenue/"
+   },
+   {
+    "league": "MLB",
+    "label": "ESTIMATE - Swartz/Hardball Times",
+    "y0": 2015,
+    "y1": 2015,
+    "low": 39.0,
+    "high": 39.0,
+    "basis": "Player salaries / revenue",
+    "source": "https://sabr.org/latest/swartz-indexing-the-minimum-salary-to-mlbam-and-tv-revenue/"
+   },
+   {
+    "league": "MLB",
+    "label": "MLB's OWN FIGURES (2007 & 2012 Basic Agreements) via AP",
+    "y0": 2006,
+    "y1": 2015,
+    "low": 48.5,
+    "high": 51.7,
+    "basis": "Major-league player compensation / MLB 'net revenue' (MLB Advanced Media and MLB Network counted net of their costs)",
+    "source": "https://www.theglobeandmail.com/sports/baseball/players-share-of-revenue-steady-but-cuban-prospects-getting-big-deals/article29321879/"
+   },
+   {
+    "league": "MLB",
+    "label": "MLB's OWN CHARACTERIZATION (2022 Basic Agreement) - MLB.com",
+    "y0": 2022,
+    "y1": 2026,
+    "low": null,
+    "high": 50.0,
+    "basis": "MLB-defined 'overall share of revenue' (not specified)",
+    "source": "https://www.mlb.com/news/benefits-of-a-50-50-revenue-split"
+   }
+  ],
+  "values": {
+   "MLB": [
+    [
+     1999,
+     0.839,
+     220
+    ],
+    [
+     2000,
+     0.889,
+     233
+    ],
+    [
+     2001,
+     1.0,
+     262
+    ],
+    [
+     2002,
+     1.093,
+     287
+    ],
+    [
+     2003,
+     1.122,
+     294
+    ],
+    [
+     2004,
+     1.125,
+     295
+    ],
+    [
+     2005,
+     1.265,
+     332
+    ],
+    [
+     2006,
+     1.434,
+     376
+    ],
+    [
+     2007,
+     1.644,
+     432
+    ],
+    [
+     2008,
+     1.797,
+     472
+    ],
+    [
+     2009,
+     1.836,
+     482
+    ],
+    [
+     2010,
+     1.872,
+     491
+    ],
+    [
+     2011,
+     1.991,
+     523
+    ],
+    [
+     2012,
+     2.305,
+     605
+    ],
+    [
+     2013,
+     2.833,
+     744
+    ],
+    [
+     2014,
+     3.089,
+     811
+    ],
+    [
+     2015,
+     4.57,
+     1200
+    ],
+    [
+     2016,
+     4.906,
+     1288
+    ],
+    [
+     2017,
+     5.854,
+     1537
+    ],
+    [
+     2018,
+     6.265,
+     1644
+    ],
+    [
+     2019,
+     6.766,
+     1776
+    ],
+    [
+     2020,
+     7.054,
+     1852
+    ],
+    [
+     2021,
+     7.257,
+     1905
+    ],
+    [
+     2022,
+     7.901,
+     2074
+    ],
+    [
+     2023,
+     8.832,
+     2318
+    ],
+    [
+     2024,
+     9.168,
+     2407
+    ]
+   ],
+   "NBA": [
+    [
+     1999,
+     0.806,
+     167
+    ],
+    [
+     2000,
+     0.883,
+     183
+    ],
+    [
+     2001,
+     1.0,
+     207
+    ],
+    [
+     2002,
+     1.075,
+     223
+    ],
+    [
+     2003,
+     1.195,
+     248
+    ],
+    [
+     2004,
+     1.276,
+     265
+    ],
+    [
+     2005,
+     1.455,
+     302
+    ],
+    [
+     2006,
+     1.572,
+     326
+    ],
+    [
+     2007,
+     1.703,
+     353
+    ],
+    [
+     2008,
+     1.796,
+     372
+    ],
+    [
+     2009,
+     1.83,
+     380
+    ],
+    [
+     2010,
+     1.77,
+     367
+    ],
+    [
+     2011,
+     1.778,
+     369
+    ],
+    [
+     2012,
+     1.892,
+     392
+    ],
+    [
+     2013,
+     2.454,
+     509
+    ],
+    [
+     2014,
+     3.058,
+     634
+    ],
+    [
+     2015,
+     5.334,
+     1106
+    ],
+    [
+     2016,
+     6.004,
+     1245
+    ],
+    [
+     2017,
+     6.535,
+     1355
+    ],
+    [
+     2018,
+     7.963,
+     1652
+    ],
+    [
+     2019,
+     9.008,
+     1868
+    ],
+    [
+     2020,
+     10.236,
+     2123
+    ],
+    [
+     2021,
+     10.616,
+     2202
+    ],
+    [
+     2022,
+     13.807,
+     2864
+    ],
+    [
+     2023,
+     18.586,
+     3855
+    ],
+    [
+     2025,
+     25.824,
+     5356
+    ]
+   ],
+   "NFL": [
+    [
+     1999,
+     0.826,
+     385
+    ],
+    [
+     2000,
+     0.908,
+     424
+    ],
+    [
+     2001,
+     1.0,
+     466
+    ],
+    [
+     2002,
+     1.137,
+     530
+    ],
+    [
+     2003,
+     1.347,
+     628
+    ],
+    [
+     2004,
+     1.571,
+     733
+    ],
+    [
+     2005,
+     1.756,
+     819
+    ],
+    [
+     2006,
+     1.925,
+     898
+    ],
+    [
+     2007,
+     2.053,
+     957
+    ],
+    [
+     2008,
+     2.23,
+     1040
+    ],
+    [
+     2009,
+     2.236,
+     1043
+    ],
+    [
+     2010,
+     2.192,
+     1022
+    ],
+    [
+     2011,
+     2.222,
+     1036
+    ],
+    [
+     2012,
+     2.373,
+     1107
+    ],
+    [
+     2013,
+     2.499,
+     1166
+    ],
+    [
+     2014,
+     3.061,
+     1428
+    ],
+    [
+     2015,
+     4.215,
+     1966
+    ],
+    [
+     2016,
+     5.014,
+     2338
+    ],
+    [
+     2017,
+     5.407,
+     2522
+    ],
+    [
+     2018,
+     5.51,
+     2570
+    ],
+    [
+     2019,
+     6.12,
+     2854
+    ],
+    [
+     2020,
+     6.528,
+     3045
+    ],
+    [
+     2021,
+     7.47,
+     3484
+    ],
+    [
+     2022,
+     9.573,
+     4465
+    ],
+    [
+     2023,
+     10.952,
+     5108
+    ]
+   ],
+   "NHL": [
+    [
+     1999,
+     0.841,
+     125
+    ],
+    [
+     2000,
+     0.909,
+     135
+    ],
+    [
+     2001,
+     1.0,
+     148
+    ],
+    [
+     2002,
+     1.058,
+     157
+    ],
+    [
+     2003,
+     1.106,
+     164
+    ],
+    [
+     2004,
+     1.069,
+     159
+    ],
+    [
+     2005,
+     1.1,
+     163
+    ],
+    [
+     2007,
+     1.212,
+     180
+    ],
+    [
+     2008,
+     1.348,
+     200
+    ],
+    [
+     2009,
+     1.479,
+     220
+    ],
+    [
+     2010,
+     1.5,
+     223
+    ],
+    [
+     2011,
+     1.537,
+     228
+    ],
+    [
+     2012,
+     1.617,
+     240
+    ],
+    [
+     2013,
+     1.898,
+     282
+    ],
+    [
+     2014,
+     2.784,
+     413
+    ],
+    [
+     2015,
+     3.303,
+     490
+    ],
+    [
+     2016,
+     3.404,
+     505
+    ],
+    [
+     2017,
+     3.486,
+     517
+    ],
+    [
+     2018,
+     4.005,
+     594
+    ],
+    [
+     2019,
+     4.245,
+     630
+    ],
+    [
+     2020,
+     4.493,
+     667
+    ],
+    [
+     2021,
+     4.398,
+     653
+    ],
+    [
+     2022,
+     5.832,
+     866
+    ],
+    [
+     2023,
+     6.942,
+     1030
+    ]
+   ]
+  },
+  "growth": {
+   "MLB": {
+    "x": 9.168,
+    "to": 2024
+   },
+   "NBA": {
+    "x": 25.824,
+    "to": 2025
+   },
+   "NFL": {
+    "x": 10.952,
+    "to": 2023
+   },
+   "NHL": {
+    "x": 6.942,
+    "to": 2023
+   }
+  },
+  "events": [
+   {
+    "event": "NHL hard cap (2005)",
+    "league": "NHL",
+    "pre_list": 2005,
+    "post_list": 2007,
+    "value_pre": 163.3,
+    "value_post": 179.8,
+    "growth": 0.101,
+    "mlb_growth": 0.2997,
+    "excess_vs_mlb": -0.1987
+   },
+   {
+    "event": "NBA 2011 CBA",
+    "league": "NBA",
+    "pre_list": 2011,
+    "post_list": 2013,
+    "value_pre": 368.8,
+    "value_post": 509.0,
+    "growth": 0.3802,
+    "mlb_growth": 0.4226,
+    "excess_vs_mlb": -0.0425
+   },
+   {
+    "event": "NFL 2011 CBA",
+    "league": "NFL",
+    "pre_list": 2011,
+    "post_list": 2013,
+    "value_pre": 1036.3,
+    "value_post": 1165.5,
+    "growth": 0.1247,
+    "mlb_growth": 0.4226,
+    "excess_vs_mlb": -0.2979
+   },
+   {
+    "event": "NHL 2013 CBA (50/50)",
+    "league": "NHL",
+    "pre_list": 2012,
+    "post_list": 2014,
+    "value_pre": 239.9,
+    "value_post": 413.2,
+    "growth": 0.7224,
+    "mlb_growth": 0.3401,
+    "excess_vs_mlb": 0.3823
+   }
+  ],
+  "multiples": {
+   "MLB": {
+    "first": [
+     1999,
+     2.48
+    ],
+    "last": [
+     2024,
+     6.36
+    ]
+   },
+   "NBA": {
+    "first": [
+     2000,
+     4.35
+    ],
+    "last": [
+     2025,
+     13.75
+    ]
+   },
+   "NFL": {
+    "first": [
+     2011,
+     3.97
+    ],
+    "last": [
+     2023,
+     8.79
+    ]
+   },
+   "NHL": {
+    "first": [
+     1999,
+     2.43
+    ],
+    "last": [
+     2023,
+     5.56
+    ]
+   }
+  }
  }
 }

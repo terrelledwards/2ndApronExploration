@@ -175,6 +175,7 @@ table.cf th:hover{color:var(--ink-2)}
 table.cf .yr,table.cf .tiercell{font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap}
 table.cf .tradename{font-weight:560;color:var(--ink)}
 table.cf .reason{font-size:12px;color:var(--muted);line-height:1.4}
+table.cf .cdnote{font-size:12.5px;color:var(--ink-2);line-height:1.4}
 table.cf tbody tr:hover{background:var(--surface-2)}
 
 /* roster stage tab */
@@ -419,7 +420,7 @@ table.cf tbody tr:hover{background:var(--surface-2)}
 <section class="panel" data-tab="capdebate">
   <div class="card">
     <h2>Would a salary cap help baseball?</h2>
-    <p class="desc">MLB is the only major U.S. league without a salary cap, and a cap is at the center of the current lockout. Below, six common claims about what a cap does are tested against <b>40 years of standings in four leagues</b> and <b>56,000 full-season player salaries</b> from the NBA, NFL, and MLB.</p>
+    <p class="desc">MLB is the only major U.S. league without a salary cap, and a cap is at the center of the current lockout. Below, eight common claims about what a cap does &mdash; for balance, for players' pay, and for owners &mdash; are tested against <b>40 years of standings in four leagues</b>, <b>62,000 full-season player salaries</b> from the NBA, NFL, and MLB, and <b>30 years of revenue splits and franchise values</b>.</p>
     <div style="overflow-x:auto"><table class="cf" id="cd-claims"></table></div>
   </div>
   <div class="card">
@@ -451,22 +452,51 @@ table.cf tbody tr:hover{background:var(--surface-2)}
   </div>
   <div class="card">
     <h2>The middle class over time</h2>
-    <p class="desc">Share of all player pay going to the middle half of earners (players ranked 25th&ndash;75th percentile). Marked: MLB owner collusion (1985&ndash;87) and the NBA's 2017 CBA, which raised the max (supermax).</p>
+    <p class="desc">Share of all player pay going to the middle half of earners (players ranked 25th&ndash;75th percentile). Marked: MLB owner collusion (1985&ndash;87), the NBA's first max salary (1999 CBA), and the 2017 CBA that raised it (supermax).</p>
     <div class="legend" id="l-cd-mid"></div>
     <div class="chart" id="c-cd-mid"></div>
     <p class="readout" id="r-cd-mid"></p>
     <details class="dtable"><summary>Show data table</summary><div class="dtable-body" id="t-cd-mid"></div></details>
   </div>
   <div class="card">
-    <h2>Players' share of league revenue</h2>
-    <p class="desc">The capped leagues guarantee players a fixed share by contract; MLB guarantees none. Revenue definitions differ by league, so these compare in magnitude, not to the decimal.</p>
+    <h2>Where the NBA's max moved the money, 1991&ndash;2026</h2>
+    <p class="desc">Share of all NBA player pay going to the <b>top 1%</b> of earners (the superstars), the <b>next 9%</b> (near-max players: the 90th&ndash;99th percentile), and the <b>middle half</b> (25th&ndash;75th). Full-season players only.</p>
+    <div class="legend" id="l-cd-shape"></div>
+    <div class="chart" id="c-cd-shape"></div>
+    <div style="overflow-x:auto"><table class="cf" id="cd-eras"></table></div>
+    <p class="readout" id="r-cd-shape"></p>
+  </div>
+  <div class="card">
+    <h2>Are contenders the top-heavy ones?</h2>
+    <p class="desc">Each league-season's teams split into quartiles by winning percentage. <b>Contenders</b> = top quarter, <b>Bottom</b> = bottom quarter. <b>Top-3 share</b> = payroll going to a team's three highest-paid players; <b>star contract</b> = a salary in the league-wide top 2% that season; <b>payroll vs. avg</b> = team payroll &divide; league average.</p>
+    <div style="overflow-x:auto"><table class="cf" id="cd-cont-eras"></table></div>
+    <p class="cap" style="font-size:12px;font-weight:600;color:var(--ink-2);margin:14px 0 6px">Across leagues (top 20% of each roster, so roster size doesn't matter)</p>
+    <div style="overflow-x:auto"><table class="cf" id="cd-cont-cross"></table></div>
+    <p class="readout" id="r-cd-cont"></p>
+  </div>
+  <div class="card">
+    <h2>Players' share of revenue, agreement by agreement</h2>
+    <p class="desc"><b>Lines</b>: the share each capped league's CBA guarantees players (midpoint of the contract range). <b>Dots</b>: measured or estimated actual shares &mdash; MLB has no contractual share, so its dots average independent estimates. Lines start when a comparable, guaranteed share begins: the NFL's pre-2011 splits used narrower revenue bases (63&ndash;65% of DGR, then 57&ndash;58% of &ldquo;Total Revenue&rdquo;), and the NBA's pre-2005 figures were ceilings, not guarantees.</p>
+    <div class="legend" id="l-cd-share"></div>
+    <div class="chart" id="c-cd-share"></div>
+    <p class="readout" id="r-cd-share"></p>
     <div style="overflow-x:auto"><table class="cf" id="cd-labor"></table></div>
+    <details class="dtable"><summary>Show every agreement and source</summary><div class="dtable-body" id="t-cd-share"></div></details>
+  </div>
+  <div class="card">
+    <h2>Franchise values: do caps make teams worth more?</h2>
+    <p class="desc">Forbes average team value by league, indexed so 2001 = 1 (log scale). Forbes lists as transcribed by economist Rodney Fort (Sports Business Data); gaps are years with no usable list. Below: value growth over the two lists after each cap change, next to uncapped MLB over the same span.</p>
+    <div class="legend" id="l-cd-val"></div>
+    <div class="chart" id="c-cd-val"></div>
+    <div style="overflow-x:auto"><table class="cf" id="cd-vevents"></table></div>
+    <p class="readout" id="r-cd-val"></p>
   </div>
   <div class="card">
     <h2>Method &amp; caveats</h2>
-    <p class="desc"><b>Data.</b> Standings: Basketball-Reference (NBA), Hockey-Reference (NHL), Wikipedia validated game-for-game against nflverse (NFL), Lahman (MLB). Salaries: Basketball-Reference cap sheets (NBA 2006&ndash;26), OverTheCap via nflverse (NFL 2014&ndash;25), Lahman (MLB 1985&ndash;2016; no complete public MLB player-salary source exists after 2016).</p>
+    <p class="desc"><b>Data.</b> Standings: Basketball-Reference (NBA), Hockey-Reference (NHL), Wikipedia validated game-for-game against nflverse (NFL), Lahman (MLB). Salaries: Basketball-Reference team salary tables (NBA 1991&ndash;2026), OverTheCap via nflverse (NFL 2014&ndash;25), Lahman (MLB 1985&ndash;2016; no complete public MLB player-salary source exists after 2016).</p>
     <p class="desc"><b>Population.</b> A player-season counts only if pay &ge; that season's league minimum, which drops 10-day deals, two-way contracts, practice squads, and partial-season call-ups. All pay measures are rank-based shares, so leagues with different pay levels and roster sizes compare fairly.</p>
     <p class="desc"><b>Limits.</b> Each cap arrived inside a larger agreement (NFL 1993 also brought true free agency; NHL 2005 added revenue sharing and earlier free agency), so the experiments test the <i>cap package</i>, not the cap alone. Cross-league pay gaps also reflect sport structure &mdash; roster size and MLB's service-time system (pre-arbitration and arbitration years) shape pay as much as any cap does.</p>
+    <p class="desc"><b>Owners.</b> CBA revenue splits come from Larry Coon's NBA CBA FAQ, the NHL's CBA FAQ and NHL.com, John Vrooman's <i>Economic Structure of the NFL</i> (2012), the BLS <i>Monthly Labor Review</i>, and contemporary coverage; MLB estimates from Bradbury (2021), Grow (FanGraphs, 2015), Swartz (2016), and MLB's own figures via AP (2016). Each league defines revenue differently and the NFL changed its base twice, so cross-league shares compare in magnitude, not to the decimal. Franchise values are Forbes estimates, not sale prices; Forbes skipped the NHL in 2006, and its 2024 NBA list is missing from the archive.</p>
   </div>
 </section>
 
@@ -1034,10 +1064,15 @@ function xyChart(mountSel,cfg){
     tx.textContent=ev.label;svg.appendChild(tx);});
   const gap=cfg.gap||1.5, ends=[];
   cfg.series.forEach(s=>{
+    if(s.dots){ // points only (estimates), no connecting line
+      s.pts.forEach(([x,y])=>{if(y!=null)svg.appendChild(E("circle",{cx:xS(x),cy:yS(y),r:4.5,fill:cssv(s.color),stroke:cssv("--surface"),"stroke-width":1.5}));});
+    }else{
     let d="",prev=null;
     s.pts.forEach(([x,y])=>{if(y==null){prev=null;return;}
       d+=(prev!=null&&x-prev<=gap?"L":"M")+xS(x).toFixed(1)+" "+yS(y).toFixed(1)+" ";prev=x;});
     svg.appendChild(E("path",{d,fill:"none",stroke:cssv(s.color),"stroke-width":2.2,"stroke-linejoin":"round","stroke-linecap":"round"}));
+    }
+    if(s.nolabel)return;
     const last=s.pts.filter(p=>p[1]!=null).slice(-1)[0];
     if(last){svg.appendChild(E("circle",{cx:xS(last[0]),cy:yS(last[1]),r:3.5,fill:cssv(s.color),stroke:cssv("--surface"),"stroke-width":1.5}));
       ends.push({x:xS(last[0])+7,y:yS(last[1])+4,t:s.label});}
@@ -1067,7 +1102,7 @@ function renderCapDebate(){
   $("#cd-claims").innerHTML=`<thead><tr><th>Claim</th><th>Verdict</th><th>What the data shows</th></tr></thead><tbody>`+
     C.claims.map(c=>`<tr><td class="tradename" style="min-width:180px">${c.claim}</td>
       <td><span class="verdict ${VERDICT_CLASS[c.verdict]||"v-ruinous"}">${c.verdict}</span></td>
-      <td class="reason" style="font-size:12.5px;color:var(--ink-2);min-width:280px">${c.evidence}</td></tr>`).join("")+`</tbody>`;
+      <td class="cdnote" style="font-size:12.5px;color:var(--ink-2);min-width:280px">${c.evidence}</td></tr>`).join("")+`</tbody>`;
   // balance over time
   const L=["NFL","NHL","MLB","NBA"];
   legend("#l-cd-ns",L.map(l=>({label:`${l} &middot; ${C.cap_types[l]}`,color:CD_COLOR[l]})));
@@ -1109,16 +1144,69 @@ function renderCapDebate(){
   legend("#l-cd-mid",PL.map(l=>({label:l,color:CD_COLOR[l]})));
   xyChart("#c-cd-mid",{x:[1985,2026],y:[.1,.46],yticks:[.1,.2,.3,.4],xticks:[1985,1990,1995,2000,2005,2010,2015,2020,2025],
     xfmt:(v,t)=>t?String(v):"'"+String(v).slice(2),yfmt:v=>Math.round(v*100)+"%",
-    events:[{x:1986,label:"MLB collusion"},{x:2018,label:"NBA supermax"}],
+    events:[{x:1986,label:"MLB collusion"},{x:1999,label:"NBA max"},{x:2018,label:"NBA supermax"}],
     series:PL.map(l=>({label:l,color:CD_COLOR[l],pts:C.pay_trend[l].map(r=>[r[0],r[1]])}))});
-  const s=C.nba_middle_shift;
-  $("#r-cd-mid").innerHTML=`After the 2017 CBA raised the NBA's max (the supermax), its middle half's share fell from <b>${pct(s.before)}</b> (2006&ndash;16) to <b>${pct(s.after)}</b> (2018&ndash;26) and inequality rose (Gini ${s.gini_before.toFixed(2)} &rarr; ${s.gini_after.toFixed(2)}): loosening the ceiling on stars came out of the middle. MLB's most equal pay came during the 1985&ndash;87 owner collusion &mdash; compression by suppressing salaries, not by lifting the middle.`;
+  const s=C.nba_middle_shift, NE=Object.fromEntries(C.nba_eras.map(e=>[e.era,e]));
+  $("#r-cd-mid").innerHTML=`The NBA's middle half took <b>${pct(NE["1991-96"].middle)}</b> of pay in 1991&ndash;96, before any max. It fell to ${pct(NE["1997-99"].middle)} in the free-agent boom of 1996&ndash;99, held near ${pct(NE["2000-05"].middle)} under the first max, and dropped again after the 2017 supermax, to <b>${pct(NE["2018-26"].middle)}</b> (Gini ${s.gini_before.toFixed(2)} &rarr; ${s.gini_after.toFixed(2)} vs. 2006&ndash;16). MLB's most equal pay came during the 1985&ndash;87 owner collusion &mdash; compression by suppressing salaries, not by lifting the middle.`;
   const ys=[...new Set(PL.flatMap(l=>C.pay_trend[l].map(r=>r[0])))].sort((a,b)=>a-b);
   const mid=(l,y)=>{const r=C.pay_trend[l].find(q=>q[0]===y);return r?pct(r[1]):null;};
   fillTable("t-cd-mid",["Season",...PL.map(l=>l+" middle half")],ys.map(y=>[y,...PL.map(l=>mid(l,y))]));
-  // labor share
-  $("#cd-labor").innerHTML=`<thead><tr><th>League</th><th>Players' share</th><th>Basis</th></tr></thead><tbody>`+
-    C.labor_share.map(r=>`<tr><td class="tradename">${r.league}</td><td class="tiercell">${r.share}</td><td class="reason" style="font-size:12.5px;color:var(--ink-2)">${r.basis}</td></tr>`).join("")+`</tbody>`;
+  // NBA pay shape 1991-2026
+  const SH=[["top1","Top 1%","--s1"],["next9","Next 9%","--s4"],["middle","Middle half","--s3"]];
+  legend("#l-cd-shape",SH.map(([,l,c])=>({label:l,color:c})));
+  xyChart("#c-cd-shape",{x:[1990,2026],y:[0,.46],yticks:[0,.1,.2,.3,.4],xticks:[1991,1995,2000,2005,2010,2015,2020,2025],
+    xfmt:(v,t)=>t?`${v-1}-${String(v).slice(2)}`:"'"+String(v).slice(2),yfmt:(v,t)=>t?(v*100).toFixed(1)+"%":Math.round(v*100)+"%",
+    events:[{x:1999,label:"First max (1999 CBA)"},{x:2018,label:"Supermax (2017 CBA)"}],
+    series:SH.map(([k,l,c],i)=>({label:l,color:c,pts:C.nba_shape.map(r=>[r[0],r[1+i]])}))});
+  $("#cd-eras").innerHTML=`<thead><tr><th>Seasons ending</th><th>What changed</th><th>Top 1%</th><th>Next 9%</th><th>Middle half</th><th>Bottom half</th><th>Gini</th></tr></thead><tbody>`+
+    C.nba_eras.map(e=>`<tr><td class="tradename">${e.era.replace("-","&ndash;")}</td><td class="cdnote" style="font-size:12.5px;color:var(--ink-2)">${e.label}</td>
+      <td class="tiercell">${pct(e.top1)}</td><td class="tiercell">${pct(e.next9)}</td><td class="tiercell">${pct(e.middle)}</td><td class="tiercell">${pct(e.bottom50)}</td><td class="tiercell">${e.gini.toFixed(2)}</td></tr>`).join("")+`</tbody>`;
+  const pk=C.nba_shape.reduce((a,b)=>b[1]>a[1]?b:a);
+  $("#r-cd-shape").innerHTML=`The big shift came <b>before</b> the max: the 1996 free-agent boom (Michael Jordan's one-year deals of $30.1M and $33.1M, Patrick Ewing's $20.5M) pushed the top 1% to <b>${(pk[1]*100).toFixed(1)}%</b> of all pay in ${pk[0]-1}&ndash;${String(pk[0]).slice(2)} and cut the middle half from ${pct(NE["1991-96"].middle)} to ${pct(NE["1997-99"].middle)}. The 1999 max then did what it promised at the very top &mdash; the top 1% fell back to ${pct(NE["2000-05"].top1)} &mdash; but the money went to the <b>next 9%</b>, the near-max tier (${pct(NE["1991-96"].next9)} &rarr; ${pct(NE["2000-05"].next9)}). The middle never got its share back, and since the 2017 supermax the next 9% has grown again (${pct(NE["2018-26"].next9)}) while the middle fell to ${pct(NE["2018-26"].middle)}. The max moved money from superstars to <i>complementary stars</i>, not to the middle class.`;
+  // contenders vs bottom teams
+  const CN=C.contenders, x2=v=>v.toFixed(2)+"&times;";
+  $("#cd-cont-eras").innerHTML=`<thead><tr><th>NBA, seasons ending</th><th>Top-3 share: contenders</th><th>Top-3 share: bottom</th><th>Have a star contract: contenders</th><th>&hellip; bottom</th><th>Payroll vs. avg: contenders</th><th>&hellip; bottom</th></tr></thead><tbody>`+
+    CN.nba_eras.map(r=>`<tr><td class="tradename">${r.era.replace("-","&ndash;")}</td><td class="tiercell"><b>${pct(r.c_top3)}</b></td><td class="tiercell">${pct(r.b_top3)}</td>
+      <td class="tiercell"><b>${pct(r.c_star)}</b></td><td class="tiercell">${pct(r.b_star)}</td><td class="tiercell">${x2(r.c_payroll)}</td><td class="tiercell">${x2(r.b_payroll)}</td></tr>`).join("")+`</tbody>`;
+  $("#cd-cont-cross").innerHTML=`<thead><tr><th>League</th><th>Seasons</th><th>Top-20% share: contenders</th><th>&hellip; bottom</th><th>Have a star contract: contenders</th><th>&hellip; bottom</th><th>Payroll vs. avg: contenders</th><th>&hellip; bottom</th><th>Win% vs. top-heaviness (r)</th></tr></thead><tbody>`+
+    CN.cross.map(r=>`<tr><td class="tradename">${r.league}</td><td class="tiercell">${r.window.replace("-","&ndash;")}</td><td class="tiercell"><b>${pct(r.c_top20)}</b></td><td class="tiercell">${pct(r.b_top20)}</td>
+      <td class="tiercell"><b>${pct(r.c_star)}</b></td><td class="tiercell">${pct(r.b_star)}</td><td class="tiercell">${x2(r.c_payroll)}</td><td class="tiercell">${x2(r.b_payroll)}</td><td class="tiercell">${CN.corr[r.league]>0?"+":""}${CN.corr[r.league].toFixed(2)}</td></tr>`).join("")+`</tbody>`;
+  const ce=Object.fromEntries(CN.nba_eras.map(r=>[r.era,r])), cx=Object.fromEntries(CN.cross.map(r=>[r.league,r]));
+  const e90=ce["1991-99: no max"], e18=ce["2018-26: supermax"];
+  $("#r-cd-cont").innerHTML=`Yes &mdash; in the NBA. Contenders put <b>${pct(e18.c_top3)}</b> of payroll into their top three players in 2018&ndash;26, up from ${pct(e90.c_top3)} in the 1990s, and the gap over bottom teams (${pct(e18.b_top3)}) has widened. Only <b>${pct(e18.b_star)}</b> of bottom teams carry a star contract vs. ${pct(e18.c_star)} of contenders, and bottom teams spend ${Math.round((1-e18.b_payroll)*100)}% below the league average &mdash; so the league-wide average understates how concentrated winning rosters are. Contenders' payroll edge has also shrunk (${x2(e90.c_payroll)} &rarr; ${x2(e18.c_payroll)} the average), so they win by concentrating money, not by outspending. <b>This is NBA-specific</b>: NFL contenders look like everyone else (${pct(cx.NFL.c_top20)} vs ${pct(cx.NFL.b_top20)}), and MLB contenders are <i>less</i> top-heavy than bad teams (${pct(cx.MLB.c_top20)} vs ${pct(cx.MLB.b_top20)}) because they outspend them across the roster (${x2(cx.MLB.c_payroll)} vs ${x2(cx.MLB.b_payroll)}).`;
+  // players' share of revenue by CBA
+  const O=C.owners, SC={NFL:"--s2",NBA:"--s1",NHL:"--s5",MLB:"--s3"};
+  const shMid=r=>r.low==null?r.high:(r.low+r.high)/2;
+  const steps=(lg,from)=>O.share_cba.filter(r=>r.league===lg&&r.y0>=from&&shMid(r)!=null).flatMap(r=>[[r.y0,shMid(r)],[r.y1,shMid(r)]]);
+  const isEst=r=>r.league==="MLB"&&!/MLB's OWN/.test(r.label);
+  const mlbYrs=[...new Set(O.share_cba.filter(isEst).map(r=>r.y0))].sort();
+  const mlbDots=mlbYrs.map(y=>{const rs=O.share_cba.filter(r=>isEst(r)&&r.y0===y);return [y,+(rs.reduce((a,r)=>a+shMid(r),0)/rs.length).toFixed(1)];});
+  legend("#l-cd-share",[...["NFL","NBA","NHL"].map(l=>({label:`${l} (guaranteed by CBA)`,color:SC[l]})),{label:"MLB (estimates; no cap)",color:SC.MLB}]);
+  xyChart("#c-cd-share",{x:[1996,2031],y:[35,64],yticks:[40,45,50,55,60],xticks:[1997,2000,2005,2010,2015,2020,2025,2030],gap:11,
+    xfmt:(v,t)=>t?`${v} season`:"'"+String(v).slice(2),yfmt:(v,t)=>t?v.toFixed(1)+"%":v+"%",
+    events:[{x:2011.5,label:"2011-13 round"}],
+    series:[{label:"NFL",color:SC.NFL,pts:steps("NFL",2011)},{label:"NBA",color:SC.NBA,pts:steps("NBA",2005)},{label:"NHL",color:SC.NHL,pts:steps("NHL",2005)},
+      {label:"NBA actual",color:SC.NBA,dots:true,nolabel:true,pts:[[1998,58],[2000,61.1]]},
+      {label:"NFL, all revenue",color:SC.NFL,dots:true,nolabel:true,pts:[[2009,50.6]]},
+      {label:"MLB",color:SC.MLB,dots:true,pts:mlbDots}]});
+  $("#r-cd-share").innerHTML=`Owners in every capped league won <b>one</b> big cut, in the 2011&ndash;13 round: NBA players' guarantee fell from 57% to about 50%, the NHL's from up to 57% to 50%, and the NFL's from about 50.6% of all revenue (2009) to 47&ndash;48.5%. Since then the split has held or tilted slightly back toward players. Meanwhile uncapped <b>MLB</b> players' share fell further with no cap at all &mdash; from about ${mlbDots[0][1]}% in 2002 to about ${mlbDots[mlbDots.length-1][1]}% by 2015 on independent estimates. MLB's current proposal is a 50-50 split of revenue after overhead deductions of 17% (local) and 22% (national), per MLB.com; if those deductions apply across the board, that is roughly 39&ndash;42% of gross revenue &mdash; about where the independent estimates already put MLB players.`;
+  $("#cd-labor").innerHTML=`<thead><tr><th>League</th><th>Players' share today</th><th>Basis</th></tr></thead><tbody>`+
+    C.labor_share.map(r=>`<tr><td class="tradename">${r.league}</td><td class="tiercell">${r.share}</td><td class="cdnote" style="font-size:12.5px;color:var(--ink-2)">${r.basis}</td></tr>`).join("")+`</tbody>`;
+  fillTable("t-cd-share",["League","Agreement","Seasons","Players' share","Revenue basis"],
+    O.share_cba.map(r=>[r.league,`<a href="${r.source}" target="_blank" rel="noopener">${r.label}</a>`,r.y0===r.y1?r.y0:`${r.y0}&ndash;${r.y1}`,
+      r.low==null&&r.high==null?"none":r.low==null?`&le;${r.high}%`:r.low===r.high?`${r.low}%`:`${r.low}&ndash;${r.high}%`,r.basis]));
+  // franchise values
+  const VL=["NBA","NFL","MLB","NHL"];
+  legend("#l-cd-val",VL.map(l=>({label:`${l} &middot; ${C.cap_types[l]}`,color:SC[l]})));
+  xyChart("#c-cd-val",{x:[1999,2026],y:[.55,30],ylog:true,yticks:[1,2,5,10,20],xticks:[2000,2005,2010,2015,2020,2025],gap:2.5,
+    xfmt:(v,t)=>t?`${v} list`:"'"+String(v).slice(2),yfmt:(v,t)=>t?v.toFixed(1)+"&times; 2001":v+"x",
+    events:[{x:2005,label:"NHL hard cap"},{x:2011.5,label:"NBA & NFL CBAs"},{x:2013,label:"NHL 50/50"}],
+    series:VL.map(l=>({label:l,color:SC[l],pts:O.values[l].map(r=>[r[0],r[1]])}))});
+  $("#cd-vevents").innerHTML=`<thead><tr><th>Cap event</th><th>Lists compared</th><th>League's value growth</th><th>Uncapped MLB, same span</th><th>Difference</th></tr></thead><tbody>`+
+    O.events.map(e=>`<tr><td class="tradename">${e.event}</td><td class="tiercell">${e.pre_list} &rarr; ${e.post_list}</td><td class="tiercell">+${pct(e.growth)}</td><td class="tiercell">+${pct(e.mlb_growth)}</td>
+      <td class="tiercell"><b>${e.excess_vs_mlb>0?"+":"&minus;"}${Math.abs(Math.round(e.excess_vs_mlb*100))} pts</b></td></tr>`).join("")+`</tbody>`;
+  const G=O.growth, M=O.multiples;
+  $("#r-cd-val").innerHTML=`Since 2001, average team values grew <b>${Math.round(G.NBA.x)}&times;</b> in the NBA, ${Math.round(G.NFL.x)}&times; in the NFL, ${Math.round(G.MLB.x)}&times; in uncapped MLB, and <b>${Math.round(G.NHL.x)}&times;</b> in the hard-capped NHL &mdash; the league with the strictest cap grew slowest. Three of the four cap events were followed by <i>slower</i> growth than MLB's; the exception, the NHL's 2013 deal, landed alongside a record C$5.2B Canadian TV contract. Value-to-revenue multiples rose everywhere (NBA ${M.NBA.first[1].toFixed(1)}&times; &rarr; ${M.NBA.last[1].toFixed(1)}&times;, MLB ${M.MLB.first[1].toFixed(1)}&times; &rarr; ${M.MLB.last[1].toFixed(1)}&times;, NHL ${M.NHL.first[1].toFixed(1)}&times; &rarr; ${M.NHL.last[1].toFixed(1)}&times;): buyers are paying more for every sports team, capped or not.`;
 }
 
 // ---------- tabs ----------

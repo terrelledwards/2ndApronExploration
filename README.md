@@ -23,7 +23,7 @@ browser; no server needed) with six era-shaded, tabbed, interactive views:
 | **Apron Rules** | Counterfactual trade timeline + ledger; big-spender aggregation rate |
 | **Leagues** | Cross-league balance, spending inequality, and penalty-currency taxonomy |
 | **Roster Stage** | Player archetypes on the pay-vs-production map, a team's stage badge & contract blockers, a franchise stage-timeline (the contention "window"), and stage-vs-wins validation |
-| **Cap Debate** | Would a salary cap help MLB? Six claims scored against 40 years of four-league standings (incl. NFL-1994 / NHL-2005 cap natural experiments) and 55,865 player salaries |
+| **Cap Debate** | Would a salary cap help MLB? Eight claims scored against 40 years of four-league standings (incl. NFL-1994 / NHL-2005 cap natural experiments), 61,996 player salaries (NBA back to 1990-91), contenders vs. bottom teams, CBA revenue splits since 1993, and franchise values since 1999 |
 
 Every chart has a hover layer and an accessible data table; the page is theme-aware and
 responsive. Rebuild its embedded data with `scrape/build_dashboard_data.py`.
@@ -46,8 +46,11 @@ responsive. Rebuild its embedded data with `scrape/build_dashboard_data.py`.
   average 51 wins vs. 26 for Rebuilding; 15 of 21 champions were built as Contenders).
 - **The cap debate (MLB lockout):** a cap doesn't set competitive balance — the capped NBA is the
   least balanced league, uncapped MLB more balanced — though hard caps helped modestly (NHL 2005:
-  spread 1.74 → 1.48, p = 0.018). For pay, the *max salary* is what feeds the middle class (NBA middle
-  half 33% of pay vs 27% NFL, 25% MLB), and the *minimum* is what MLB's bottom quarter is paid.
+  spread 1.74 → 1.48, p = 0.018). Neither the cap nor the max feeds the middle class: the NBA's middle half
+  fell from 41% of pay (1991-96) to 30% (2018-26); the 1999 max moved money from superstars to the
+  near-max tier. NBA contenders are top-heavy (58% of payroll to their top 3 vs 52% for bottom teams).
+  For owners, a cap fixes the split (owners won one cut in 2011-13) but doesn't raise franchise values:
+  since 2001 hard-capped NHL values grew 7x vs 9x in uncapped MLB.
 
 ## Repository layout
 
@@ -84,7 +87,7 @@ scrape/cache/                 raw HTML cache (git-ignored, ~480 MB, regenerable)
 | `counterfactual_trades.csv` / `.json` | 20 landmark trades judged under 2023 apron rules |
 | `apron_team_trades_by_tier_era.csv`, `bigspender_agg_by_season.csv` | Aggregation by spending tier |
 | `cross_league.json` | Title concentration, payroll dispersion, penalty taxonomy (NBA/NFL/MLB/EPL) |
-| `capstudy/` | Cap study: four-league standings, unified NBA/NFL/MLB salary spine (`salaries_all.csv`), balance metrics + natural experiments, pay-distribution measures, scored claims (`capstudy_summary.json`) |
+| `capstudy/` | Cap study: four-league standings, unified NBA/NFL/MLB salary spine (`salaries_all.csv`), balance metrics + natural experiments, pay-distribution measures, NBA salaries 1991-2005, contenders vs. bottom teams, scored claims (`capstudy_summary.json`); `owners/` holds sourced CBA revenue splits, Forbes franchise values and league revenue (each row with source URL + verified flag) |
 | `player_archetypes.csv` | Per player-season archetype (6 types) + overpaid-anchor flag |
 | `team_stages.csv` | Per team-season roster stage + geometry features (stars, surplus, dead weight, core age) |
 | `dashboard_data.json` | Everything above, consolidated for the dashboard |
@@ -119,9 +122,12 @@ python3 -m venv .venv
 
 # 2b. Cap study (needs pyreadr + pyarrow + scipy): sources, spine, balance, pay, scored claims
 .venv/bin/python scrape/capstudy_fetch.py
+.venv/bin/python scrape/capstudy_nba_history.py   # NBA salaries 1990-91..2004-05 (B-Ref, ~25 min)
 .venv/bin/python scrape/capstudy_salaries.py
 .venv/bin/python scrape/capstudy_balance.py
 .venv/bin/python scrape/capstudy_paydist.py
+.venv/bin/python scrape/capstudy_contenders.py
+.venv/bin/python scrape/capstudy_owners.py
 .venv/bin/python scrape/capstudy_summary.py
 
 # 3. Consolidate + render the dashboard
